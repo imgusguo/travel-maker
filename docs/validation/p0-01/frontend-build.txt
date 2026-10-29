@@ -1,0 +1,17 @@
+
+> travel-maker-frontend@0.1.0 build
+> npm run typecheck && vite build
+
+
+> travel-maker-frontend@0.1.0 typecheck
+> tsc --noEmit
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.38 kB │ gzip:  0.30 kB
+dist/assets/index-Cqng47TZ.css    0.77 kB │ gzip:  0.45 kB
+dist/assets/index-D_ovbGlB.js   224.96 kB │ gzip: 70.81 kB
+✓ built in 464ms

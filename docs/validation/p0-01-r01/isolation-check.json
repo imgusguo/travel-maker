@@ -1,0 +1,72 @@
+{
+  "foreign_containers_unchanged": true,
+  "foreign_before": {
+    "bd-k01-evidence-milvus-1": [
+      "4d990c10c01c",
+      "milvusdb/milvus:v3.0.2",
+      "127.0.0.1:9092->9091/tcp, 127.0.0.1:19531->19530/tcp"
+    ],
+    "bd-agent-redis-redis-1": [
+      "1fbd802e6286",
+      "redis:7.4-alpine",
+      "127.0.0.1:16379->6379/tcp"
+    ],
+    "bd-agent-local-postgres-1": [
+      "e8daed70af1b",
+      "postgres:16",
+      "127.0.0.1:15432->5432/tcp"
+    ],
+    "zhanggui-minio": [
+      "11115847bc9b",
+      "zhanggui-minio:RELEASE.2025-10-15T17-29-55Z",
+      "127.0.0.1:9000-9001->9000-9001/tcp"
+    ],
+    "zhanggui-mongo": [
+      "7970ea33e4e9",
+      "mongo:8.0",
+      "127.0.0.1:27017->27017/tcp"
+    ],
+    "milvus-standalone": [
+      "ce5ad6db9c7e",
+      "milvusdb/milvus:v3.0.2",
+      ""
+    ]
+  },
+  "foreign_after": {
+    "bd-k01-evidence-milvus-1": [
+      "4d990c10c01c",
+      "milvusdb/milvus:v3.0.2",
+      "127.0.0.1:9092->9091/tcp, 127.0.0.1:19531->19530/tcp"
+    ],
+    "bd-agent-redis-redis-1": [
+      "1fbd802e6286",
+      "redis:7.4-alpine",
+      "127.0.0.1:16379->6379/tcp"
+    ],
+    "bd-agent-local-postgres-1": [
+      "e8daed70af1b",
+      "postgres:16",
+      "127.0.0.1:15432->5432/tcp"
+    ],
+    "zhanggui-minio": [
+      "11115847bc9b",
+      "zhanggui-minio:RELEASE.2025-10-15T17-29-55Z",
+      "127.0.0.1:9000-9001->9000-9001/tcp"
+    ],
+    "zhanggui-mongo": [
+      "7970ea33e4e9",
+      "mongo:8.0",
+      "127.0.0.1:27017->27017/tcp"
+    ],
+    "milvus-standalone": [
+      "ce5ad6db9c7e",
+      "milvusdb/milvus:v3.0.2",
+      ""
+    ]
+  },
+  "project_backend_pg_redis_container_ids_unchanged": true,
+  "volume_names_unchanged": true,
+  "temporary_containers_remaining": "",
+  "temporary_networks_remaining": "",
+  "result": "PASS"
+}

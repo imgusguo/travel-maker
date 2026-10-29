@@ -1,0 +1,739 @@
+{
+  "result": "PASS",
+  "date": "2026-10-29T18:23:24+08:00",
+  "fault_injection": true,
+  "observations": [
+    {
+      "phase": "healthy",
+      "url": "http://localhost:8000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2051,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "healthy",
+      "url": "http://localhost:8000/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 2042,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "phase": "healthy",
+      "url": "http://localhost:5173/api/health/live",
+      "status": 200,
+      "elapsed_ms": 3,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "healthy",
+      "url": "http://localhost:5173/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 6,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "phase": "healthy",
+      "url": "http://localhost:18000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2053,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "healthy",
+      "url": "http://localhost:18000/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 2034,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "phase": "healthy",
+      "url": "http://localhost:8080/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2029,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "healthy",
+      "url": "http://localhost:8080/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 2021,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "phase": "redis-stopped",
+      "url": "http://localhost:8000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2050,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "redis-stopped",
+      "url": "http://localhost:8000/api/health/ready",
+      "status": 503,
+      "elapsed_ms": 4047,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependencies are unavailable",
+          "retryable": true,
+          "details": [
+            {
+              "path": "postgresql",
+              "reason": "ok",
+              "hint": "Check the isolated project service and configuration"
+            },
+            {
+              "path": "redis",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            }
+          ]
+        },
+        "request_id": "f05ba926-5876-4dd5-a116-56ea9d590c23"
+      }
+    },
+    {
+      "phase": "redis-stopped",
+      "url": "http://localhost:5173/api/health/live",
+      "status": 200,
+      "elapsed_ms": 3,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "redis-stopped",
+      "url": "http://localhost:5173/api/health/ready",
+      "status": 503,
+      "elapsed_ms": 2083,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependencies are unavailable",
+          "retryable": true,
+          "details": [
+            {
+              "path": "postgresql",
+              "reason": "ok",
+              "hint": "Check the isolated project service and configuration"
+            },
+            {
+              "path": "redis",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            }
+          ]
+        },
+        "request_id": "ed728524-12d4-4c90-b22c-5f97b2dbdc67"
+      }
+    },
+    {
+      "phase": "redis-stopped",
+      "url": "http://localhost:18000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2024,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "redis-stopped",
+      "url": "http://localhost:18000/api/health/ready",
+      "status": 503,
+      "elapsed_ms": 4050,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependencies are unavailable",
+          "retryable": true,
+          "details": [
+            {
+              "path": "postgresql",
+              "reason": "ok",
+              "hint": "Check the isolated project service and configuration"
+            },
+            {
+              "path": "redis",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            }
+          ]
+        },
+        "request_id": "b0392a09-5502-43f3-8cb5-0b7a060c2867"
+      }
+    },
+    {
+      "phase": "redis-stopped",
+      "url": "http://localhost:8080/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2023,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "redis-stopped",
+      "url": "http://localhost:8080/api/health/ready",
+      "status": 503,
+      "elapsed_ms": 4048,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependencies are unavailable",
+          "retryable": true,
+          "details": [
+            {
+              "path": "postgresql",
+              "reason": "ok",
+              "hint": "Check the isolated project service and configuration"
+            },
+            {
+              "path": "redis",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            }
+          ]
+        },
+        "request_id": "a07e75d4-351f-4e24-bad2-9888c57a8d06"
+      }
+    },
+    {
+      "phase": "redis-recovered",
+      "url": "http://localhost:8000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2037,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "redis-recovered",
+      "url": "http://localhost:8000/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 2046,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "phase": "redis-recovered",
+      "url": "http://localhost:5173/api/health/live",
+      "status": 200,
+      "elapsed_ms": 3,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "redis-recovered",
+      "url": "http://localhost:5173/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 7,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "phase": "redis-recovered",
+      "url": "http://localhost:18000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2016,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "redis-recovered",
+      "url": "http://localhost:18000/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 2058,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "phase": "redis-recovered",
+      "url": "http://localhost:8080/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2042,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "redis-recovered",
+      "url": "http://localhost:8080/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 2034,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "phase": "postgres-stopped",
+      "url": "http://localhost:8000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2041,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "postgres-stopped",
+      "url": "http://localhost:8000/api/health/ready",
+      "status": 503,
+      "elapsed_ms": 4055,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependencies are unavailable",
+          "retryable": true,
+          "details": [
+            {
+              "path": "postgresql",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            },
+            {
+              "path": "redis",
+              "reason": "ok",
+              "hint": "Check the isolated project service and configuration"
+            }
+          ]
+        },
+        "request_id": "475fb511-f5e4-47df-a2af-00b0d5c97044"
+      }
+    },
+    {
+      "phase": "postgres-stopped",
+      "url": "http://localhost:5173/api/health/live",
+      "status": 200,
+      "elapsed_ms": 3,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "postgres-stopped",
+      "url": "http://localhost:5173/api/health/ready",
+      "status": 503,
+      "elapsed_ms": 2020,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependencies are unavailable",
+          "retryable": true,
+          "details": [
+            {
+              "path": "postgresql",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            },
+            {
+              "path": "redis",
+              "reason": "ok",
+              "hint": "Check the isolated project service and configuration"
+            }
+          ]
+        },
+        "request_id": "a916ddab-5472-44a6-83fe-adcc2dedc312"
+      }
+    },
+    {
+      "phase": "postgres-stopped",
+      "url": "http://localhost:18000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2035,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "postgres-stopped",
+      "url": "http://localhost:18000/api/health/ready",
+      "status": 503,
+      "elapsed_ms": 4038,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependencies are unavailable",
+          "retryable": true,
+          "details": [
+            {
+              "path": "postgresql",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            },
+            {
+              "path": "redis",
+              "reason": "ok",
+              "hint": "Check the isolated project service and configuration"
+            }
+          ]
+        },
+        "request_id": "4033c6c9-a8fa-4e2e-9e7d-eadfe81a7fa7"
+      }
+    },
+    {
+      "phase": "postgres-stopped",
+      "url": "http://localhost:8080/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2038,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "postgres-stopped",
+      "url": "http://localhost:8080/api/health/ready",
+      "status": 503,
+      "elapsed_ms": 4057,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependencies are unavailable",
+          "retryable": true,
+          "details": [
+            {
+              "path": "postgresql",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            },
+            {
+              "path": "redis",
+              "reason": "ok",
+              "hint": "Check the isolated project service and configuration"
+            }
+          ]
+        },
+        "request_id": "c9d54a25-736c-4f25-9acd-189e4ef42099"
+      }
+    },
+    {
+      "phase": "both-stopped",
+      "url": "http://localhost:8000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2037,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "both-stopped",
+      "url": "http://localhost:8000/api/health/ready",
+      "status": 503,
+      "elapsed_ms": 4037,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependencies are unavailable",
+          "retryable": true,
+          "details": [
+            {
+              "path": "postgresql",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            },
+            {
+              "path": "redis",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            }
+          ]
+        },
+        "request_id": "2c896b25-27ca-411c-9fc2-fdd792821f3d"
+      }
+    },
+    {
+      "phase": "both-stopped",
+      "url": "http://localhost:5173/api/health/live",
+      "status": 200,
+      "elapsed_ms": 3,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "both-stopped",
+      "url": "http://localhost:5173/api/health/ready",
+      "status": 503,
+      "elapsed_ms": 2012,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependencies are unavailable",
+          "retryable": true,
+          "details": [
+            {
+              "path": "postgresql",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            },
+            {
+              "path": "redis",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            }
+          ]
+        },
+        "request_id": "f6bfbd87-49d5-4aed-9681-fe745f7d7876"
+      }
+    },
+    {
+      "phase": "both-stopped",
+      "url": "http://localhost:18000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2030,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "both-stopped",
+      "url": "http://localhost:18000/api/health/ready",
+      "status": 503,
+      "elapsed_ms": 4044,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependencies are unavailable",
+          "retryable": true,
+          "details": [
+            {
+              "path": "postgresql",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            },
+            {
+              "path": "redis",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            }
+          ]
+        },
+        "request_id": "0836201b-9a92-4138-aca3-9c44b5ef1f29"
+      }
+    },
+    {
+      "phase": "both-stopped",
+      "url": "http://localhost:8080/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2061,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "both-stopped",
+      "url": "http://localhost:8080/api/health/ready",
+      "status": 503,
+      "elapsed_ms": 4042,
+      "body": {
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Required dependencies are unavailable",
+          "retryable": true,
+          "details": [
+            {
+              "path": "postgresql",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            },
+            {
+              "path": "redis",
+              "reason": "unavailable",
+              "hint": "Check the isolated project service and configuration"
+            }
+          ]
+        },
+        "request_id": "e6b2cc44-fd69-4cf9-89ac-5c8aa27e7b7c"
+      }
+    },
+    {
+      "phase": "recovered",
+      "url": "http://localhost:8000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2038,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "recovered",
+      "url": "http://localhost:8000/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 2059,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "phase": "recovered",
+      "url": "http://localhost:5173/api/health/live",
+      "status": 200,
+      "elapsed_ms": 3,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "recovered",
+      "url": "http://localhost:5173/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 5,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "phase": "recovered",
+      "url": "http://localhost:18000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2022,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "recovered",
+      "url": "http://localhost:18000/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 2034,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "phase": "recovered",
+      "url": "http://localhost:8080/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2027,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "recovered",
+      "url": "http://localhost:8080/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 2058,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    }
+  ]
+}

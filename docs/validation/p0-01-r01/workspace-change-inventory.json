@@ -1,0 +1,528 @@
+{
+  "git_repository": false,
+  "files": [
+    {
+      "path": "scripts/verify-runtime.ps1",
+      "status": "unchanged",
+      "before_sha256": "9bb54a34c59c88e23165c599b92e831fc40f56f7a8ba4fbe7d5ad218abdfa3c6",
+      "after_sha256": "9bb54a34c59c88e23165c599b92e831fc40f56f7a8ba4fbe7d5ad218abdfa3c6"
+    },
+    {
+      "path": "scripts/setup-local.ps1",
+      "status": "unchanged",
+      "before_sha256": "61d128eb43fc0ff7f8bc44626d2254dc7ca876ffe64687d4688f120ff73065db",
+      "after_sha256": "61d128eb43fc0ff7f8bc44626d2254dc7ca876ffe64687d4688f120ff73065db"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "before_sha256": "f3e70b31f47ad807356ea0e8a18c2903457bcd7b007f70e727aee780bdb90e88",
+      "after_sha256": "e9655ecaaabe133375b9acce933e5bd40b4d1045de83490f3bc6ff60164a2c83"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "status": "unchanged",
+      "before_sha256": "8b472266c301c7fd0e59165f0b36166db27ced92eadb19e866c7db847eec8d3c",
+      "after_sha256": "8b472266c301c7fd0e59165f0b36166db27ced92eadb19e866c7db847eec8d3c"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "status": "unchanged",
+      "before_sha256": "849afd1f72e65c507d5f90e312795cfdbafdc8a265a5933ad25a8b8900bdd0e3",
+      "after_sha256": "849afd1f72e65c507d5f90e312795cfdbafdc8a265a5933ad25a8b8900bdd0e3"
+    },
+    {
+      "path": "frontend/src/style.css",
+      "status": "unchanged",
+      "before_sha256": "bf222a4c29ab51d3f9dde99f7721ac86f2c29892b43f43a71f8ccf50fcec3768",
+      "after_sha256": "bf222a4c29ab51d3f9dde99f7721ac86f2c29892b43f43a71f8ccf50fcec3768"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "status": "unchanged",
+      "before_sha256": "559ab2e304bc3a86cc640694d2d958bb280c11084261a612791efe14150bda48",
+      "after_sha256": "559ab2e304bc3a86cc640694d2d958bb280c11084261a612791efe14150bda48"
+    },
+    {
+      "path": "frontend/package.json",
+      "status": "unchanged",
+      "before_sha256": "d88bd6c441806ec2ca8ec74b757763e6a2156394f26aca3d6b256df9db26e367",
+      "after_sha256": "d88bd6c441806ec2ca8ec74b757763e6a2156394f26aca3d6b256df9db26e367"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "status": "unchanged",
+      "before_sha256": "a0b139ba25e5f684691a1398471ca48a9d0ed6bfc0c937ba572b37b6ef14f66a",
+      "after_sha256": "a0b139ba25e5f684691a1398471ca48a9d0ed6bfc0c937ba572b37b6ef14f66a"
+    },
+    {
+      "path": "frontend/nginx.conf",
+      "status": "modified",
+      "before_sha256": "5a643d1058d73bd7cf597192b2f46d3a3594b39c5546d29a1dbc8ec342ebe249",
+      "after_sha256": "60ed4fcfdc0016366a67e77fe501fdb764573f7f691e275afa3252a0357151fa"
+    },
+    {
+      "path": "frontend/index.html",
+      "status": "unchanged",
+      "before_sha256": "bfc3fa4d3654d3a1fef17e98b0780938b49ce0b91b39292f7353e9833fdd2851",
+      "after_sha256": "bfc3fa4d3654d3a1fef17e98b0780938b49ce0b91b39292f7353e9833fdd2851"
+    },
+    {
+      "path": "frontend/Dockerfile",
+      "status": "unchanged",
+      "before_sha256": "4f5c7d3b9a12ecc6dc0ea8d5c23c304a8627901442b56f450b9eb3432b70b0b1",
+      "after_sha256": "4f5c7d3b9a12ecc6dc0ea8d5c23c304a8627901442b56f450b9eb3432b70b0b1"
+    },
+    {
+      "path": "frontend/.node-version",
+      "status": "unchanged",
+      "before_sha256": "55ce66383dffcaf804e6d3b03993b0d332cb5d7c38e26e9f92fb78ab040dc70c",
+      "after_sha256": "55ce66383dffcaf804e6d3b03993b0d332cb5d7c38e26e9f92fb78ab040dc70c"
+    },
+    {
+      "path": "docs/validation/verify_p0_contracts.py",
+      "status": "unchanged",
+      "before_sha256": "58d6fce313a75ecd0fb1645ee0f1268fcf976da9beb8a3a66379b17ecc5874d0",
+      "after_sha256": "58d6fce313a75ecd0fb1645ee0f1268fcf976da9beb8a3a66379b17ecc5874d0"
+    },
+    {
+      "path": ".env.example",
+      "status": "unchanged",
+      "before_sha256": "bd47a8c6551aef370816914c3dd692bb116b16e40bc69d721d9a81c7ee90de55",
+      "after_sha256": "bd47a8c6551aef370816914c3dd692bb116b16e40bc69d721d9a81c7ee90de55"
+    },
+    {
+      "path": "docs/08-本地开发与Compose运行.md",
+      "status": "modified",
+      "before_sha256": "97c292384d16cca7dba2ceec9cd2d192dc5479139bd338087dbbb7d225e6b984",
+      "after_sha256": "edd802b4ecef23dcc89197e834e2492a7c5b0aafcfcbc2195bee2e0ba2e5eb9e"
+    },
+    {
+      "path": "docs/04-外部依赖与开发准入.md",
+      "status": "modified",
+      "before_sha256": "b365cae2928e1c721774240a1bc471cbc4f4f5bcca7a083806722e1819c45494",
+      "after_sha256": "9ed6d86edca7dde30ed051f3eb69bd8d309ea8a51632bc90423920bb601f8ac3"
+    },
+    {
+      "path": "docs/02-开发路线与验收.md",
+      "status": "unchanged",
+      "before_sha256": "263ea6225a94d9046cc60cdddadd49fd3d9ca90fef7a84deb195517e31c2b206",
+      "after_sha256": "263ea6225a94d9046cc60cdddadd49fd3d9ca90fef7a84deb195517e31c2b206"
+    },
+    {
+      "path": "docs/07-P0实施规格与固定样例.md",
+      "status": "unchanged",
+      "before_sha256": "0eff59124f5d7e6309c2e46d16149a48ef46400eb7c690bb4f886036afbf9bd3",
+      "after_sha256": "0eff59124f5d7e6309c2e46d16149a48ef46400eb7c690bb4f886036afbf9bd3"
+    },
+    {
+      "path": ".dockerignore",
+      "status": "unchanged",
+      "before_sha256": "15cbeb482b92b09c360d28ed5941cad7a925553243c85eae03e8b4177f5ef6cf",
+      "after_sha256": "15cbeb482b92b09c360d28ed5941cad7a925553243c85eae03e8b4177f5ef6cf"
+    },
+    {
+      "path": "docs/03-Agent执行与岗位能力设计.md",
+      "status": "unchanged",
+      "before_sha256": "db874b123d035d6f82dfacecac99b81f9e6169039b067ae09c4470e62f561b17",
+      "after_sha256": "db874b123d035d6f82dfacecac99b81f9e6169039b067ae09c4470e62f561b17"
+    },
+    {
+      "path": "docs/01-初版设计方案.md",
+      "status": "unchanged",
+      "before_sha256": "255110808a9116eb908e8087d61f58b021dbaf728f2e875a688a98e41b8951f8",
+      "after_sha256": "255110808a9116eb908e8087d61f58b021dbaf728f2e875a688a98e41b8951f8"
+    },
+    {
+      "path": "docs/06-对话记忆与精选资源入库.md",
+      "status": "unchanged",
+      "before_sha256": "9d95ae0cfbade2fa6a40a45ed8b45b67ac8c2e1ee1e5daa3e903a0564657fc79",
+      "after_sha256": "9d95ae0cfbade2fa6a40a45ed8b45b67ac8c2e1ee1e5daa3e903a0564657fc79"
+    },
+    {
+      "path": ".gitignore",
+      "status": "unchanged",
+      "before_sha256": "78399aa0c26452f5541aa7e6f5ce4a05af2a3981289201498b6acbcb9f8f301e",
+      "after_sha256": "78399aa0c26452f5541aa7e6f5ce4a05af2a3981289201498b6acbcb9f8f301e"
+    },
+    {
+      "path": "docs/05-开发里程碑与进度追踪.md",
+      "status": "modified",
+      "before_sha256": "37c09a8c5b114dbbcb2940c68e1eca13dcabe2fa93f3341f5cd0b015fd5a2d40",
+      "after_sha256": "95c83b191f586c04cecfb13461b70b05c7b7ea5c5508af8fc44400cc503a4377"
+    },
+    {
+      "path": "docs/validation/P0-00-规格校验记录.md",
+      "status": "unchanged",
+      "before_sha256": "1718de2d1bc3cc68c8392d834956cbce285e01c92a40cd4b33745a89f4d2db19",
+      "after_sha256": "1718de2d1bc3cc68c8392d834956cbce285e01c92a40cd4b33745a89f4d2db19"
+    },
+    {
+      "path": "contracts/p0.schema.json",
+      "status": "unchanged",
+      "before_sha256": "ebb95a0c137ed01e7616d891d8dc94c0570f95c4fde7f829b21635f94774ad3e",
+      "after_sha256": "ebb95a0c137ed01e7616d891d8dc94c0570f95c4fde7f829b21635f94774ad3e"
+    },
+    {
+      "path": "docs/reviews/P0-01-代码审查报告.md",
+      "status": "unchanged",
+      "before_sha256": "8b605f567560737922e41bdf36fc23e40a1c3cde8f8affeea8c848be983e0450",
+      "after_sha256": "8b605f567560737922e41bdf36fc23e40a1c3cde8f8affeea8c848be983e0450"
+    },
+    {
+      "path": "backend/uv.lock",
+      "status": "unchanged",
+      "before_sha256": "7eaf7d1bee2f298ce863b23564845183a8c98e2674601f5c40081ec1c7a50f5d",
+      "after_sha256": "7eaf7d1bee2f298ce863b23564845183a8c98e2674601f5c40081ec1c7a50f5d"
+    },
+    {
+      "path": "docs/implementation-reports/P0-01-实施报告.md",
+      "status": "modified",
+      "before_sha256": "51dcd884f6b71b05a04d64aa4378968f410bcdd270c449dbfef50f7f9c9fd547",
+      "after_sha256": "0c0db29ee2d3d28c668d2cf76ccf123050ea7168b2ebd688ecce67790707587d"
+    },
+    {
+      "path": "contracts/fixtures/p0-cases.json",
+      "status": "unchanged",
+      "before_sha256": "a4158458d60f476ebdf16ab14364612de2001845ba48b8675daf1f8b5ede7c08",
+      "after_sha256": "a4158458d60f476ebdf16ab14364612de2001845ba48b8675daf1f8b5ede7c08"
+    },
+    {
+      "path": "compose.yaml",
+      "status": "unchanged",
+      "before_sha256": "6d30869155b10eea263c3a520d15f398db923b839b0b74ae0562f5629c8725e1",
+      "after_sha256": "6d30869155b10eea263c3a520d15f398db923b839b0b74ae0562f5629c8725e1"
+    },
+    {
+      "path": "docs/validation/p0-01/image-digests.txt",
+      "status": "unchanged",
+      "before_sha256": "2bf2bbb80bc11799fffddff3e3747b017644c3c9e0d7cdff43e273bc37175f32",
+      "after_sha256": "2bf2bbb80bc11799fffddff3e3747b017644c3c9e0d7cdff43e273bc37175f32"
+    },
+    {
+      "path": "docs/validation/p0-01/frontend-typecheck.txt",
+      "status": "unchanged",
+      "before_sha256": "bece09500292faab058f6ae3d3d33560ad6490ebf8210c818dd5997099acd423",
+      "after_sha256": "bece09500292faab058f6ae3d3d33560ad6490ebf8210c818dd5997099acd423"
+    },
+    {
+      "path": "docs/validation/p0-01/frontend-dependencies.json",
+      "status": "unchanged",
+      "before_sha256": "3030c4e326620210be4d7f0f4b58ceba51d983478754c893214714faba21e326",
+      "after_sha256": "3030c4e326620210be4d7f0f4b58ceba51d983478754c893214714faba21e326"
+    },
+    {
+      "path": "docs/validation/p0-01/frontend-build.txt",
+      "status": "unchanged",
+      "before_sha256": "ab7c092ee98a05ec18bc14df120ec1feb445d108d4e452feea2d5c695a4cfa2b",
+      "after_sha256": "ab7c092ee98a05ec18bc14df120ec1feb445d108d4e452feea2d5c695a4cfa2b"
+    },
+    {
+      "path": "docs/validation/p0-01/final-services.txt",
+      "status": "unchanged",
+      "before_sha256": "59e4860f55d1a83b1bf81bc04121a1f4e2fae0c7b4876a4c547fa9f0dc082ff1",
+      "after_sha256": "59e4860f55d1a83b1bf81bc04121a1f4e2fae0c7b4876a4c547fa9f0dc082ff1"
+    },
+    {
+      "path": "docs/validation/p0-01/dev-healthy.png",
+      "status": "unchanged",
+      "before_sha256": "b14e0cdb64ae9784ecb038846b172c49a2f09bd71de6f7479754ab218887d99f",
+      "after_sha256": "b14e0cdb64ae9784ecb038846b172c49a2f09bd71de6f7479754ab218887d99f"
+    },
+    {
+      "path": "docs/validation/p0-01/dev-api-unavailable.png",
+      "status": "unchanged",
+      "before_sha256": "1aec1249cf98b75771c96586131de2cd0155882732adc9898615b0f7a2f0749e",
+      "after_sha256": "1aec1249cf98b75771c96586131de2cd0155882732adc9898615b0f7a2f0749e"
+    },
+    {
+      "path": "docs/validation/p0-01/container-missing-config.txt",
+      "status": "unchanged",
+      "before_sha256": "4de1498aa75be0a5dbdaa8616518558c04f2789ce19f8e0223d8e874e9e03af4",
+      "after_sha256": "4de1498aa75be0a5dbdaa8616518558c04f2789ce19f8e0223d8e874e9e03af4"
+    },
+    {
+      "path": "docs/validation/p0-01/compose-redis-unavailable.png",
+      "status": "unchanged",
+      "before_sha256": "648d7440d285aa7fa81c9e503ad998c7e8ec1bb3a8108730669f51ba190ce972",
+      "after_sha256": "648d7440d285aa7fa81c9e503ad998c7e8ec1bb3a8108730669f51ba190ce972"
+    },
+    {
+      "path": "docs/validation/p0-01/compose-healthy.png",
+      "status": "unchanged",
+      "before_sha256": "278432000c3737dc4127c8b6c61f081cc51f4839274b19028beefdb4a99aed87",
+      "after_sha256": "278432000c3737dc4127c8b6c61f081cc51f4839274b19028beefdb4a99aed87"
+    },
+    {
+      "path": "docs/validation/p0-01/p0-00-regression.json",
+      "status": "unchanged",
+      "before_sha256": "6f91fb7eaf16b4c94cd96fc0d7d4c0932229b4ff9bc6db56d4d5f0fb6237f51d",
+      "after_sha256": "6f91fb7eaf16b4c94cd96fc0d7d4c0932229b4ff9bc6db56d4d5f0fb6237f51d"
+    },
+    {
+      "path": "docs/validation/p0-01/openapi.json",
+      "status": "unchanged",
+      "before_sha256": "c4ba28942a0a186273e488e552210cc34a8fcbb1f1617f39201d292520f7e7f6",
+      "after_sha256": "c4ba28942a0a186273e488e552210cc34a8fcbb1f1617f39201d292520f7e7f6"
+    },
+    {
+      "path": "docs/validation/p0-01/npm-audit.json",
+      "status": "unchanged",
+      "before_sha256": "25c1aacf0a9eaa6d48a3257a741b1f6d6942361725012b7e35d686fbb571a927",
+      "after_sha256": "25c1aacf0a9eaa6d48a3257a741b1f6d6942361725012b7e35d686fbb571a927"
+    },
+    {
+      "path": "docs/validation/p0-01/migration.txt",
+      "status": "unchanged",
+      "before_sha256": "5300b9cdf1dfac2318792b0e9e00e8f685823339f8c49f599bec339ab112f253",
+      "after_sha256": "5300b9cdf1dfac2318792b0e9e00e8f685823339f8c49f599bec339ab112f253"
+    },
+    {
+      "path": "docs/validation/p0-01/isolation-check.json",
+      "status": "unchanged",
+      "before_sha256": "8341f2e5c228301e05e6dba70dc04e75267eae430e11896d4bf1537ffad9a32c",
+      "after_sha256": "8341f2e5c228301e05e6dba70dc04e75267eae430e11896d4bf1537ffad9a32c"
+    },
+    {
+      "path": "docs/validation/p0-01/redis-config.txt",
+      "status": "unchanged",
+      "before_sha256": "9cb95457a49446224e32cccb27ef7ac0f10084007465bd23bdafb50a1886115a",
+      "after_sha256": "9cb95457a49446224e32cccb27ef7ac0f10084007465bd23bdafb50a1886115a"
+    },
+    {
+      "path": "docs/validation/p0-01/python-environment.json",
+      "status": "unchanged",
+      "before_sha256": "782e757542ed046bf645e43552daa6c9962c1639364a1e015977d8ee7792c80b",
+      "after_sha256": "782e757542ed046bf645e43552daa6c9962c1639364a1e015977d8ee7792c80b"
+    },
+    {
+      "path": "docs/validation/p0-01/pytest.txt",
+      "status": "unchanged",
+      "before_sha256": "69055410fb5e0f7dbeb36005bc9eff66497dcb3fb42363b9524c33ac1b7b8a97",
+      "after_sha256": "69055410fb5e0f7dbeb36005bc9eff66497dcb3fb42363b9524c33ac1b7b8a97"
+    },
+    {
+      "path": "docs/validation/p0-01/runtime-command.txt",
+      "status": "unchanged",
+      "before_sha256": "9e985f026e034b658f2a0317a947b2563944cdd160f0d184c157745fe395de43",
+      "after_sha256": "9e985f026e034b658f2a0317a947b2563944cdd160f0d184c157745fe395de43"
+    },
+    {
+      "path": "docs/validation/p0-01/runtime-verification.json",
+      "status": "unchanged",
+      "before_sha256": "03f25f1cee7179e6365036941eb734a423d1ac3ef84d17acf66dac238c8d9805",
+      "after_sha256": "03f25f1cee7179e6365036941eb734a423d1ac3ef84d17acf66dac238c8d9805"
+    },
+    {
+      "path": "docs/reviews/evidence/P0-01-dns-reproduction.json",
+      "status": "unchanged",
+      "before_sha256": "1aa817ee7f1bf1ccbe4f6c6e74e3d6d740d619dd31668d4c47b460527af1d387",
+      "after_sha256": "1aa817ee7f1bf1ccbe4f6c6e74e3d6d740d619dd31668d4c47b460527af1d387"
+    },
+    {
+      "path": "docs/validation/p0-01/secret-scan.json",
+      "status": "unchanged",
+      "before_sha256": "c6b3492d167958a4f7887629ed954474c44bb35809c9c3ac8ca4b7bcdcfa16a0",
+      "after_sha256": "c6b3492d167958a4f7887629ed954474c44bb35809c9c3ac8ca4b7bcdcfa16a0"
+    },
+    {
+      "path": "docs/reviews/evidence/P0-01-runtime-verification.json",
+      "status": "unchanged",
+      "before_sha256": "2076c74779541d2a2968abac1ef63161c976429c34c619f023283763a534ed9a",
+      "after_sha256": "2076c74779541d2a2968abac1ef63161c976429c34c619f023283763a534ed9a"
+    },
+    {
+      "path": "backend/.python-version",
+      "status": "unchanged",
+      "before_sha256": "845c494b4a7e1a741db19fd42eda239d3ee03b65f08276008943349a3055c9cc",
+      "after_sha256": "845c494b4a7e1a741db19fd42eda239d3ee03b65f08276008943349a3055c9cc"
+    },
+    {
+      "path": "backend/alembic.ini",
+      "status": "unchanged",
+      "before_sha256": "fa12779adb7c500965a1988e7e42b418122f83cbbd6143adc8b8557189de6c8c",
+      "after_sha256": "fa12779adb7c500965a1988e7e42b418122f83cbbd6143adc8b8557189de6c8c"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "status": "unchanged",
+      "before_sha256": "ac7c91d23cb7f4043e21f41f857c2cddd8a3123bc150e23ce378c0e1093a58f7",
+      "after_sha256": "ac7c91d23cb7f4043e21f41f857c2cddd8a3123bc150e23ce378c0e1093a58f7"
+    },
+    {
+      "path": "backend/Dockerfile",
+      "status": "unchanged",
+      "before_sha256": "9dd84c645de9db9a92cae61ccba7fd01e5caefec0e31f6e03fe9508eee38f9ea",
+      "after_sha256": "9dd84c645de9db9a92cae61ccba7fd01e5caefec0e31f6e03fe9508eee38f9ea"
+    },
+    {
+      "path": "docs/validation/p0-01/workspace-change-inventory.json",
+      "status": "unchanged",
+      "before_sha256": "b6fa8103f87069f6e8c8d15fbd0667175e378047ff3cecc0ff49cdacb1991750",
+      "after_sha256": "b6fa8103f87069f6e8c8d15fbd0667175e378047ff3cecc0ff49cdacb1991750"
+    },
+    {
+      "path": "backend/tests/test_config.py",
+      "status": "unchanged",
+      "before_sha256": "4fd27d697540ac0668fabbdced5323231b99ccb8d19cb54a183c13bec47b0363",
+      "after_sha256": "4fd27d697540ac0668fabbdced5323231b99ccb8d19cb54a183c13bec47b0363"
+    },
+    {
+      "path": "backend/tests/test_health_integration.py",
+      "status": "unchanged",
+      "before_sha256": "0f1a4be98eaea5a3d34a10e30ecb175c4246acc45b0ea02a60ba7e9f18516b54",
+      "after_sha256": "0f1a4be98eaea5a3d34a10e30ecb175c4246acc45b0ea02a60ba7e9f18516b54"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "status": "unchanged",
+      "before_sha256": "ad6290e0021f454dc08a94c9397692a28bf6314e2fd8dd0aad84c950da2a40a2",
+      "after_sha256": "ad6290e0021f454dc08a94c9397692a28bf6314e2fd8dd0aad84c950da2a40a2"
+    },
+    {
+      "path": "backend/app/serve.py",
+      "status": "unchanged",
+      "before_sha256": "0f5cc9ab601305b3ba82ad22a1ffe3379a1ef0eb791b482e977f47661d350a0a",
+      "after_sha256": "0f5cc9ab601305b3ba82ad22a1ffe3379a1ef0eb791b482e977f47661d350a0a"
+    },
+    {
+      "path": "backend/app/resources.py",
+      "status": "unchanged",
+      "before_sha256": "55edcce97c1e2122cec794abcbd2a863c77a787402b8b767cedfaab6471493d7",
+      "after_sha256": "55edcce97c1e2122cec794abcbd2a863c77a787402b8b767cedfaab6471493d7"
+    },
+    {
+      "path": "backend/app/main.py",
+      "status": "unchanged",
+      "before_sha256": "b7e91559b98045a8b902d3908701e46b97698f22bb374d9ea7bcbd0329f6f11b",
+      "after_sha256": "b7e91559b98045a8b902d3908701e46b97698f22bb374d9ea7bcbd0329f6f11b"
+    },
+    {
+      "path": "backend/app/health.py",
+      "status": "unchanged",
+      "before_sha256": "de9a2dc70fe5941a42109b99ffb02bb422f6d487b0c170f79e573779f12a5286",
+      "after_sha256": "de9a2dc70fe5941a42109b99ffb02bb422f6d487b0c170f79e573779f12a5286"
+    },
+    {
+      "path": "backend/app/config.py",
+      "status": "unchanged",
+      "before_sha256": "4f337f3a6c8141da8781379dbb4658b35516f9dedc5e2f8a3362003d359dea29",
+      "after_sha256": "4f337f3a6c8141da8781379dbb4658b35516f9dedc5e2f8a3362003d359dea29"
+    },
+    {
+      "path": "backend/migrations/env.py",
+      "status": "unchanged",
+      "before_sha256": "fbca6a00745c30721e0ed111b3b828914cec03a2199fcc162f579eb091540ac5",
+      "after_sha256": "fbca6a00745c30721e0ed111b3b828914cec03a2199fcc162f579eb091540ac5"
+    },
+    {
+      "path": "backend/migrations/script.py.mako",
+      "status": "unchanged",
+      "before_sha256": "037c526a0a40c7460495dd3e8aafe71e4f52164e8985f8598a49733cbb6ca2c1",
+      "after_sha256": "037c526a0a40c7460495dd3e8aafe71e4f52164e8985f8598a49733cbb6ca2c1"
+    },
+    {
+      "path": "backend/migrations/versions/0001_baseline.py",
+      "status": "unchanged",
+      "before_sha256": "b90710a36260df099bffe9653fec0b0f66f639d49206d787fdcc91eca99435b4",
+      "after_sha256": "b90710a36260df099bffe9653fec0b0f66f639d49206d787fdcc91eca99435b4"
+    },
+    {
+      "path": "scripts/verify_proxy_dns.py",
+      "status": "added"
+    },
+    {
+      "path": "docs/implementation-reports/P0-01-R01-修复报告.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/compose-fault-recovery.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/compose-fault-recovery.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/compose-healthy.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/control-image-cleanup.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/deployment-verification.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/dns-after-fix.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/dns-before-fix.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/dns-harness-initial-failure.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/dns-harness-old-image-failure.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/final-services.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/frontend-build.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/frontend-deploy.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/frontend-image-build.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/frontend-typecheck.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/isolation-check.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/nginx-config-check.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/nginx-version.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/p0-00-regression.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/pytest.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/secret-scan.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01-r01/workspace-change-inventory.json",
+      "status": "added"
+    },
+    {
+      "path": "scripts/fixtures/dns_http_stub.py",
+      "status": "added"
+    }
+  ],
+  "reference_contracts_and_review_materials_unchanged": true
+}

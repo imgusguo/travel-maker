@@ -1,0 +1,2 @@
+Untagged: travel-maker-frontend:r01-static-control
+Deleted: sha256:9b36c38819e5f859a6b868d007fe9e81128b4cabfe265b875e7de04ff47ced0d

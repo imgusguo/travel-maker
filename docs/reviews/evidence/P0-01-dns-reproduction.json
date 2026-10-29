@@ -1,0 +1,14 @@
+{
+  "scenario": "isolated-backend-address-change",
+  "real_application_test": false,
+  "initial_proxy": "fixture",
+  "initial_proxy_exit": 0,
+  "old_ip": "172.23.0.2",
+  "new_ip": "172.23.0.4",
+  "direct_service_name": "fixture",
+  "direct_service_exit": 0,
+  "proxy_after_change": "Connecting to 127.0.0.1 (127.0.0.1:80)\nwget: server returned error: HTTP/1.1 504 Gateway Time-out",
+  "proxy_after_change_exit": 1,
+  "proxy_after_nginx_reload": "fixture",
+  "proxy_after_nginx_reload_exit": 0
+}

@@ -1,0 +1,8 @@
+{
+  "image_id": "sha256:fd7c477c6326eeb2ab3c4815e0212ee8b41c9457d0f79eb064402b8f6dfe7b5e",
+  "running_image_id": "sha256:fd7c477c6326eeb2ab3c4815e0212ee8b41c9457d0f79eb064402b8f6dfe7b5e",
+  "dns_test_image_id": "sha256:fd7c477c6326eeb2ab3c4815e0212ee8b41c9457d0f79eb064402b8f6dfe7b5e",
+  "source_config_sha256": "60ed4fcfdc0016366a67e77fe501fdb764573f7f691e275afa3252a0357151fa",
+  "running_config_sha256": "60ed4fcfdc0016366a67e77fe501fdb764573f7f691e275afa3252a0357151fa",
+  "result": "PASS"
+}

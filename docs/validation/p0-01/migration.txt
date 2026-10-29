@@ -1,0 +1,11 @@
+  version_num  
+---------------
+ 0001_baseline
+(1 row)
+
+                List of relations
+ Schema |      Name       | Type  |    Owner     
+--------+-----------------+-------+--------------
+ public | alembic_version | table | travel_maker
+(1 row)
+

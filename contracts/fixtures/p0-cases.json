@@ -1,0 +1,2589 @@
+{
+  "contract_version": "p0.v1",
+  "data_origin": "FIXTURE",
+  "reference_now": "2026-10-29T02:00:00Z",
+  "reference_timezone": "Asia/Shanghai",
+  "notice": "All places, routes, evidence and example credentials are fabricated contract fixtures. JSON Schema validation is not business/API/provider acceptance. Every scenario remains NOT_RUN until its implementation node is exercised.",
+  "examples": [
+    {
+      "id": "normalized_hangzhou_3d",
+      "schema": "TripRequirements",
+      "valid": true,
+      "value": {
+        "city": "杭州",
+        "timezone": "Asia/Shanghai",
+        "start_date": "2026-11-02",
+        "days": 3,
+        "arrival_at": "2026-11-02T09:00:00+08:00",
+        "departure_at": "2026-11-04T18:00:00+08:00",
+        "party": {
+          "adults": 2,
+          "children": 0,
+          "seniors": 1
+        },
+        "budget": {
+          "amount_minor": 300000,
+          "currency": "CNY",
+          "basis": "PER_PERSON",
+          "included_categories": [
+            "local_transport",
+            "attractions",
+            "meals"
+          ]
+        },
+        "lodging": {
+          "label": "杭州测试住宿区域，仅为契约样例",
+          "place_ref": null
+        },
+        "travel_modes": [
+          "walk",
+          "public_transit",
+          "taxi"
+        ],
+        "constraints": {
+          "pace": "RELAXED",
+          "max_walk_minutes_per_day": 60,
+          "dietary_restrictions": [],
+          "must_visit": [
+            "测试景点A"
+          ],
+          "accessibility_notes": [
+            "含一位老人"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sparse_requires_clarification",
+      "schema": "RunRequest",
+      "valid": true,
+      "value": {
+        "kind": "GENERATE",
+        "client_message_id": "00000000-0000-4000-8000-00000000000a",
+        "text": "下周一带老人去杭州，玩三天，每人3000元，少走路。",
+        "requirements": {
+          "city": "杭州",
+          "timezone": "Asia/Shanghai"
+        }
+      }
+    },
+    {
+      "id": "generate",
+      "schema": "RunRequest",
+      "valid": true,
+      "value": {
+        "kind": "GENERATE",
+        "client_message_id": "00000000-0000-4000-8000-00000000000a",
+        "text": "杭州三天，每人3000元，带老人，少走路。日期与抵离信息见需求面板。",
+        "requirements": {
+          "city": "杭州",
+          "timezone": "Asia/Shanghai",
+          "start_date": "2026-11-02",
+          "days": 3,
+          "arrival_at": "2026-11-02T09:00:00+08:00",
+          "departure_at": "2026-11-04T18:00:00+08:00",
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "seniors": 1
+          },
+          "budget": {
+            "amount_minor": 300000,
+            "currency": "CNY",
+            "basis": "PER_PERSON",
+            "included_categories": [
+              "local_transport",
+              "attractions",
+              "meals"
+            ]
+          },
+          "lodging": {
+            "label": "杭州测试住宿区域，仅为契约样例",
+            "place_ref": null
+          },
+          "travel_modes": [
+            "walk",
+            "public_transit",
+            "taxi"
+          ],
+          "constraints": {
+            "pace": "RELAXED",
+            "max_walk_minutes_per_day": 60,
+            "dietary_restrictions": [],
+            "must_visit": [
+              "测试景点A"
+            ],
+            "accessibility_notes": [
+              "含一位老人"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "modify_day2",
+      "schema": "RunRequest",
+      "valid": true,
+      "value": {
+        "kind": "MODIFY",
+        "client_message_id": "00000000-0000-4000-8000-00000000000b",
+        "text": "第二天改为室内。",
+        "trip_id": "00000000-0000-4000-8000-000000000014",
+        "expected_revision": 1,
+        "target_days": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "register",
+      "schema": "RegisterRequest",
+      "valid": true,
+      "value": {
+        "username": "demo_a",
+        "password": "example-only-passphrase-42"
+      }
+    },
+    {
+      "id": "login",
+      "schema": "LoginRequest",
+      "valid": true,
+      "value": {
+        "username": "demo_a",
+        "password": "example-only-passphrase-42"
+      }
+    },
+    {
+      "id": "change_password",
+      "schema": "ChangePasswordRequest",
+      "valid": true,
+      "value": {
+        "old_password": "example-only-passphrase-42",
+        "new_password": "another-example-passphrase-43"
+      }
+    },
+    {
+      "id": "create_thread",
+      "schema": "CreateThreadRequest",
+      "valid": true,
+      "value": {
+        "title": "杭州三天"
+      }
+    },
+    {
+      "id": "check_revision",
+      "schema": "CheckRequest",
+      "valid": true,
+      "value": {
+        "revision": 1
+      }
+    },
+    {
+      "id": "confirm_proposal",
+      "schema": "ConfirmProposalRequest",
+      "valid": true,
+      "value": {
+        "expected_revision": 1,
+        "content_hash": "27fc2ae63de9020d81b8c4c9918904f30b34d6d4eb674e6f2701228a57921ed8"
+      }
+    },
+    {
+      "id": "preference_write",
+      "schema": "PreferenceWrite",
+      "valid": true,
+      "value": {
+        "expected_version": 0,
+        "value": 60,
+        "scope": "GLOBAL"
+      }
+    },
+    {
+      "id": "preference",
+      "schema": "Preference",
+      "valid": true,
+      "value": {
+        "key": "max_walk_minutes_per_day",
+        "value": 60,
+        "version": 1,
+        "scope": "GLOBAL",
+        "confirmed": true,
+        "source": "MANUAL",
+        "updated_at": "2026-10-29T02:00:00Z"
+      }
+    },
+    {
+      "id": "api_conflict",
+      "schema": "ApiError",
+      "valid": true,
+      "value": {
+        "error": {
+          "code": "REVISION_CONFLICT",
+          "message": "行程已更新，请重新生成修改提案。",
+          "retryable": false,
+          "details": [
+            {
+              "path": "/expected_revision",
+              "reason": "STALE_VERSION",
+              "hint": "读取最新行程版本。"
+            }
+          ]
+        },
+        "request_id": "00000000-0000-4000-8000-00000000003c"
+      }
+    },
+    {
+      "id": "coordinate",
+      "schema": "Coordinate",
+      "valid": true,
+      "value": {
+        "longitude": 120,
+        "latitude": 30,
+        "coordinate_system": "GCJ02"
+      }
+    },
+    {
+      "id": "evidence_0",
+      "schema": "Evidence",
+      "valid": true,
+      "value": {
+        "evidence_id": "00000000-0000-4000-8000-0000000000d2",
+        "kind": "FIXTURE",
+        "source": "fixture_places",
+        "source_url": null,
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": "2026-11-05T00:00:00Z",
+        "data_origin": "FIXTURE",
+        "content_excerpt": "测试景点A 为虚构点位，仅验证契约。",
+        "subject_refs": [
+          "fixture_poi_1_0"
+        ],
+        "missing_fields": [
+          "opening_hours"
+        ]
+      }
+    },
+    {
+      "id": "evidence_1",
+      "schema": "Evidence",
+      "valid": true,
+      "value": {
+        "evidence_id": "00000000-0000-4000-8000-0000000000d3",
+        "kind": "FIXTURE",
+        "source": "fixture_places",
+        "source_url": null,
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": "2026-11-05T00:00:00Z",
+        "data_origin": "FIXTURE",
+        "content_excerpt": "测试景点B 为虚构点位，仅验证契约。",
+        "subject_refs": [
+          "fixture_poi_1_1"
+        ],
+        "missing_fields": [
+          "opening_hours"
+        ]
+      }
+    },
+    {
+      "id": "evidence_2",
+      "schema": "Evidence",
+      "valid": true,
+      "value": {
+        "evidence_id": "00000000-0000-4000-8000-0000000000dc",
+        "kind": "FIXTURE",
+        "source": "fixture_places",
+        "source_url": null,
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": "2026-11-05T00:00:00Z",
+        "data_origin": "FIXTURE",
+        "content_excerpt": "测试景点C 为虚构点位，仅验证契约。",
+        "subject_refs": [
+          "fixture_poi_2_0"
+        ],
+        "missing_fields": [
+          "opening_hours"
+        ]
+      }
+    },
+    {
+      "id": "evidence_3",
+      "schema": "Evidence",
+      "valid": true,
+      "value": {
+        "evidence_id": "00000000-0000-4000-8000-0000000000dd",
+        "kind": "FIXTURE",
+        "source": "fixture_places",
+        "source_url": null,
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": "2026-11-05T00:00:00Z",
+        "data_origin": "FIXTURE",
+        "content_excerpt": "测试景点D 为虚构点位，仅验证契约。",
+        "subject_refs": [
+          "fixture_poi_2_1"
+        ],
+        "missing_fields": [
+          "opening_hours"
+        ]
+      }
+    },
+    {
+      "id": "evidence_4",
+      "schema": "Evidence",
+      "valid": true,
+      "value": {
+        "evidence_id": "00000000-0000-4000-8000-0000000000e6",
+        "kind": "FIXTURE",
+        "source": "fixture_places",
+        "source_url": null,
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": "2026-11-05T00:00:00Z",
+        "data_origin": "FIXTURE",
+        "content_excerpt": "测试景点E 为虚构点位，仅验证契约。",
+        "subject_refs": [
+          "fixture_poi_3_0"
+        ],
+        "missing_fields": [
+          "opening_hours"
+        ]
+      }
+    },
+    {
+      "id": "evidence_5",
+      "schema": "Evidence",
+      "valid": true,
+      "value": {
+        "evidence_id": "00000000-0000-4000-8000-0000000000e7",
+        "kind": "FIXTURE",
+        "source": "fixture_places",
+        "source_url": null,
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": "2026-11-05T00:00:00Z",
+        "data_origin": "FIXTURE",
+        "content_excerpt": "测试景点F 为虚构点位，仅验证契约。",
+        "subject_refs": [
+          "fixture_poi_3_1"
+        ],
+        "missing_fields": [
+          "opening_hours"
+        ]
+      }
+    },
+    {
+      "id": "evidence_6",
+      "schema": "Evidence",
+      "valid": true,
+      "value": {
+        "evidence_id": "00000000-0000-4000-8000-0000000000fb",
+        "kind": "FIXTURE",
+        "source": "fixture_routes",
+        "source_url": null,
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": "2026-11-05T00:00:00Z",
+        "data_origin": "FIXTURE",
+        "content_excerpt": "虚构路线：20 分钟、2000 米，仅用于规则样例。",
+        "subject_refs": [
+          "00000000-0000-4000-8000-00000000006e",
+          "00000000-0000-4000-8000-00000000006f"
+        ],
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "evidence_7",
+      "schema": "Evidence",
+      "valid": true,
+      "value": {
+        "evidence_id": "00000000-0000-4000-8000-0000000000fc",
+        "kind": "FIXTURE",
+        "source": "fixture_routes",
+        "source_url": null,
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": "2026-11-05T00:00:00Z",
+        "data_origin": "FIXTURE",
+        "content_excerpt": "虚构路线：20 分钟、2000 米，仅用于规则样例。",
+        "subject_refs": [
+          "00000000-0000-4000-8000-000000000078",
+          "00000000-0000-4000-8000-000000000079"
+        ],
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "evidence_8",
+      "schema": "Evidence",
+      "valid": true,
+      "value": {
+        "evidence_id": "00000000-0000-4000-8000-0000000000fd",
+        "kind": "FIXTURE",
+        "source": "fixture_routes",
+        "source_url": null,
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": "2026-11-05T00:00:00Z",
+        "data_origin": "FIXTURE",
+        "content_excerpt": "虚构路线：20 分钟、2000 米，仅用于规则样例。",
+        "subject_refs": [
+          "00000000-0000-4000-8000-000000000082",
+          "00000000-0000-4000-8000-000000000083"
+        ],
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "evidence_9",
+      "schema": "Evidence",
+      "valid": true,
+      "value": {
+        "evidence_id": "00000000-0000-4000-8000-00000000012d",
+        "kind": "FIXTURE",
+        "source": "fixture_web",
+        "source_url": null,
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": null,
+        "data_origin": "FIXTURE",
+        "content_excerpt": "测试研究片段：按区域减少跨区移动。不是实际旅游攻略。",
+        "subject_refs": [],
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "tool_hit",
+      "schema": "ToolResult",
+      "valid": true,
+      "value": {
+        "status": "hit",
+        "data": {
+          "items": [
+            {
+              "name": "测试结果"
+            }
+          ]
+        },
+        "source": "fixture",
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": null,
+        "evidence_id": "00000000-0000-4000-8000-00000000012d",
+        "error": null
+      }
+    },
+    {
+      "id": "tool_miss",
+      "schema": "ToolResult",
+      "valid": true,
+      "value": {
+        "status": "miss",
+        "data": {
+          "items": []
+        },
+        "source": "fixture",
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": null,
+        "evidence_id": null,
+        "error": null
+      }
+    },
+    {
+      "id": "tool_error",
+      "schema": "ToolResult",
+      "valid": true,
+      "value": {
+        "status": "error",
+        "data": null,
+        "source": "fixture",
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": null,
+        "evidence_id": null,
+        "error": {
+          "code": "TIMEOUT",
+          "message": "测试超时",
+          "retryable": true
+        }
+      }
+    },
+    {
+      "id": "unknown_cost",
+      "schema": "Cost",
+      "valid": true,
+      "value": {
+        "category": "meals",
+        "amount_minor": null,
+        "currency": "CNY",
+        "basis": "PER_PERSON",
+        "status": "UNKNOWN",
+        "evidence_ids": []
+      }
+    },
+    {
+      "id": "itinerary",
+      "schema": "Itinerary",
+      "valid": true,
+      "value": {
+        "schema_version": "p0.v1",
+        "title": "杭州三天契约样例（全为虚构测试点位）",
+        "requirements": {
+          "city": "杭州",
+          "timezone": "Asia/Shanghai",
+          "start_date": "2026-11-02",
+          "days": 3,
+          "arrival_at": "2026-11-02T09:00:00+08:00",
+          "departure_at": "2026-11-04T18:00:00+08:00",
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "seniors": 1
+          },
+          "budget": {
+            "amount_minor": 300000,
+            "currency": "CNY",
+            "basis": "PER_PERSON",
+            "included_categories": [
+              "local_transport",
+              "attractions",
+              "meals"
+            ]
+          },
+          "lodging": {
+            "label": "杭州测试住宿区域，仅为契约样例",
+            "place_ref": null
+          },
+          "travel_modes": [
+            "walk",
+            "public_transit",
+            "taxi"
+          ],
+          "constraints": {
+            "pace": "RELAXED",
+            "max_walk_minutes_per_day": 60,
+            "dietary_restrictions": [],
+            "must_visit": [
+              "测试景点A"
+            ],
+            "accessibility_notes": [
+              "含一位老人"
+            ]
+          }
+        },
+        "days": [
+          {
+            "day_index": 1,
+            "date": "2026-11-02",
+            "stops": [
+              {
+                "stop_id": "00000000-0000-4000-8000-00000000006e",
+                "kind": "VISIT",
+                "label": "测试景点A",
+                "place_ref": {
+                  "provider": "fixture",
+                  "place_id": "fixture_poi_1_0"
+                },
+                "environment": "OUTDOOR",
+                "start_at": "2026-11-02T10:00:00+08:00",
+                "end_at": "2026-11-02T11:00:00+08:00",
+                "costs": [
+                  {
+                    "category": "attractions",
+                    "amount_minor": 5000,
+                    "currency": "CNY",
+                    "basis": "PER_PERSON",
+                    "status": "ESTIMATED",
+                    "evidence_ids": []
+                  }
+                ],
+                "evidence_ids": [
+                  "00000000-0000-4000-8000-0000000000d2"
+                ],
+                "recommendation_evidence_ids": [
+                  "00000000-0000-4000-8000-00000000012d"
+                ]
+              },
+              {
+                "stop_id": "00000000-0000-4000-8000-00000000006f",
+                "kind": "VISIT",
+                "label": "测试景点B",
+                "place_ref": {
+                  "provider": "fixture",
+                  "place_id": "fixture_poi_1_1"
+                },
+                "environment": "INDOOR",
+                "start_at": "2026-11-02T11:30:00+08:00",
+                "end_at": "2026-11-02T12:30:00+08:00",
+                "costs": [
+                  {
+                    "category": "attractions",
+                    "amount_minor": 7000,
+                    "currency": "CNY",
+                    "basis": "PER_PERSON",
+                    "status": "ESTIMATED",
+                    "evidence_ids": []
+                  }
+                ],
+                "evidence_ids": [
+                  "00000000-0000-4000-8000-0000000000d3"
+                ],
+                "recommendation_evidence_ids": [
+                  "00000000-0000-4000-8000-00000000012d"
+                ]
+              }
+            ],
+            "route_legs": [
+              {
+                "leg_id": "00000000-0000-4000-8000-000000000191",
+                "from_stop_id": "00000000-0000-4000-8000-00000000006e",
+                "to_stop_id": "00000000-0000-4000-8000-00000000006f",
+                "mode": "public_transit",
+                "duration_minutes": 20,
+                "distance_meters": 2000,
+                "status": "VERIFIED",
+                "costs": [
+                  {
+                    "category": "local_transport",
+                    "amount_minor": 1000,
+                    "currency": "CNY",
+                    "basis": "PER_PERSON",
+                    "status": "ESTIMATED",
+                    "evidence_ids": []
+                  }
+                ],
+                "evidence_ids": [
+                  "00000000-0000-4000-8000-0000000000fb"
+                ]
+              }
+            ]
+          },
+          {
+            "day_index": 2,
+            "date": "2026-11-03",
+            "stops": [
+              {
+                "stop_id": "00000000-0000-4000-8000-000000000078",
+                "kind": "VISIT",
+                "label": "测试景点C",
+                "place_ref": {
+                  "provider": "fixture",
+                  "place_id": "fixture_poi_2_0"
+                },
+                "environment": "OUTDOOR",
+                "start_at": "2026-11-03T10:00:00+08:00",
+                "end_at": "2026-11-03T11:00:00+08:00",
+                "costs": [
+                  {
+                    "category": "attractions",
+                    "amount_minor": 5000,
+                    "currency": "CNY",
+                    "basis": "PER_PERSON",
+                    "status": "ESTIMATED",
+                    "evidence_ids": []
+                  }
+                ],
+                "evidence_ids": [
+                  "00000000-0000-4000-8000-0000000000dc"
+                ],
+                "recommendation_evidence_ids": [
+                  "00000000-0000-4000-8000-00000000012d"
+                ]
+              },
+              {
+                "stop_id": "00000000-0000-4000-8000-000000000079",
+                "kind": "VISIT",
+                "label": "测试景点D",
+                "place_ref": {
+                  "provider": "fixture",
+                  "place_id": "fixture_poi_2_1"
+                },
+                "environment": "INDOOR",
+                "start_at": "2026-11-03T11:30:00+08:00",
+                "end_at": "2026-11-03T12:30:00+08:00",
+                "costs": [
+                  {
+                    "category": "attractions",
+                    "amount_minor": 7000,
+                    "currency": "CNY",
+                    "basis": "PER_PERSON",
+                    "status": "ESTIMATED",
+                    "evidence_ids": []
+                  }
+                ],
+                "evidence_ids": [
+                  "00000000-0000-4000-8000-0000000000dd"
+                ],
+                "recommendation_evidence_ids": [
+                  "00000000-0000-4000-8000-00000000012d"
+                ]
+              }
+            ],
+            "route_legs": [
+              {
+                "leg_id": "00000000-0000-4000-8000-000000000192",
+                "from_stop_id": "00000000-0000-4000-8000-000000000078",
+                "to_stop_id": "00000000-0000-4000-8000-000000000079",
+                "mode": "public_transit",
+                "duration_minutes": 20,
+                "distance_meters": 2000,
+                "status": "VERIFIED",
+                "costs": [
+                  {
+                    "category": "local_transport",
+                    "amount_minor": 1000,
+                    "currency": "CNY",
+                    "basis": "PER_PERSON",
+                    "status": "ESTIMATED",
+                    "evidence_ids": []
+                  }
+                ],
+                "evidence_ids": [
+                  "00000000-0000-4000-8000-0000000000fc"
+                ]
+              }
+            ]
+          },
+          {
+            "day_index": 3,
+            "date": "2026-11-04",
+            "stops": [
+              {
+                "stop_id": "00000000-0000-4000-8000-000000000082",
+                "kind": "VISIT",
+                "label": "测试景点E",
+                "place_ref": {
+                  "provider": "fixture",
+                  "place_id": "fixture_poi_3_0"
+                },
+                "environment": "OUTDOOR",
+                "start_at": "2026-11-04T10:00:00+08:00",
+                "end_at": "2026-11-04T11:00:00+08:00",
+                "costs": [
+                  {
+                    "category": "attractions",
+                    "amount_minor": 5000,
+                    "currency": "CNY",
+                    "basis": "PER_PERSON",
+                    "status": "ESTIMATED",
+                    "evidence_ids": []
+                  }
+                ],
+                "evidence_ids": [
+                  "00000000-0000-4000-8000-0000000000e6"
+                ],
+                "recommendation_evidence_ids": [
+                  "00000000-0000-4000-8000-00000000012d"
+                ]
+              },
+              {
+                "stop_id": "00000000-0000-4000-8000-000000000083",
+                "kind": "VISIT",
+                "label": "测试景点F",
+                "place_ref": {
+                  "provider": "fixture",
+                  "place_id": "fixture_poi_3_1"
+                },
+                "environment": "INDOOR",
+                "start_at": "2026-11-04T11:30:00+08:00",
+                "end_at": "2026-11-04T12:30:00+08:00",
+                "costs": [
+                  {
+                    "category": "attractions",
+                    "amount_minor": 7000,
+                    "currency": "CNY",
+                    "basis": "PER_PERSON",
+                    "status": "ESTIMATED",
+                    "evidence_ids": []
+                  }
+                ],
+                "evidence_ids": [
+                  "00000000-0000-4000-8000-0000000000e7"
+                ],
+                "recommendation_evidence_ids": [
+                  "00000000-0000-4000-8000-00000000012d"
+                ]
+              }
+            ],
+            "route_legs": [
+              {
+                "leg_id": "00000000-0000-4000-8000-000000000193",
+                "from_stop_id": "00000000-0000-4000-8000-000000000082",
+                "to_stop_id": "00000000-0000-4000-8000-000000000083",
+                "mode": "public_transit",
+                "duration_minutes": 20,
+                "distance_meters": 2000,
+                "status": "VERIFIED",
+                "costs": [
+                  {
+                    "category": "local_transport",
+                    "amount_minor": 1000,
+                    "currency": "CNY",
+                    "basis": "PER_PERSON",
+                    "status": "ESTIMATED",
+                    "evidence_ids": []
+                  }
+                ],
+                "evidence_ids": [
+                  "00000000-0000-4000-8000-0000000000fd"
+                ]
+              }
+            ]
+          }
+        ],
+        "cost_summary": {
+          "known_minor": 0,
+          "estimated_minor": 39000,
+          "unknown_item_count": 3,
+          "currency": "CNY",
+          "basis": "PER_PERSON"
+        },
+        "data_origin": "FIXTURE"
+      }
+    },
+    {
+      "id": "verification_report",
+      "schema": "VerificationReport",
+      "valid": true,
+      "value": {
+        "report_id": "00000000-0000-4000-8000-0000000001f5",
+        "engine_version": "p0.v1",
+        "checked_at": "2026-10-29T02:00:00Z",
+        "structure_status": "WARN",
+        "fact_status": "PARTIAL",
+        "issues": [
+          {
+            "issue_id": "00000000-0000-4000-8000-0000000001f6",
+            "axis": "STRUCTURE",
+            "severity": "WARNING",
+            "rule_code": "BUDGET_INCOMPLETE",
+            "paths": [
+              "/cost_summary"
+            ],
+            "message": "三天餐饮费用未知，已知及估算小计不能证明完整预算合规。",
+            "evidence_ids": []
+          }
+        ],
+        "unverified_items": [
+          "住宿到首末点位路线未核验",
+          "仅测试夹具，不代表真实地图或营业信息"
+        ],
+        "cost_summary": {
+          "known_minor": 0,
+          "estimated_minor": 39000,
+          "unknown_item_count": 3,
+          "currency": "CNY",
+          "basis": "PER_PERSON"
+        }
+      }
+    },
+    {
+      "id": "trip_revision",
+      "schema": "TripRevision",
+      "valid": true,
+      "value": {
+        "trip_id": "00000000-0000-4000-8000-000000000014",
+        "revision": 1,
+        "source_run_id": "00000000-0000-4000-8000-00000000001e",
+        "submission_key": "create_trip",
+        "itinerary": {
+          "schema_version": "p0.v1",
+          "title": "杭州三天契约样例（全为虚构测试点位）",
+          "requirements": {
+            "city": "杭州",
+            "timezone": "Asia/Shanghai",
+            "start_date": "2026-11-02",
+            "days": 3,
+            "arrival_at": "2026-11-02T09:00:00+08:00",
+            "departure_at": "2026-11-04T18:00:00+08:00",
+            "party": {
+              "adults": 2,
+              "children": 0,
+              "seniors": 1
+            },
+            "budget": {
+              "amount_minor": 300000,
+              "currency": "CNY",
+              "basis": "PER_PERSON",
+              "included_categories": [
+                "local_transport",
+                "attractions",
+                "meals"
+              ]
+            },
+            "lodging": {
+              "label": "杭州测试住宿区域，仅为契约样例",
+              "place_ref": null
+            },
+            "travel_modes": [
+              "walk",
+              "public_transit",
+              "taxi"
+            ],
+            "constraints": {
+              "pace": "RELAXED",
+              "max_walk_minutes_per_day": 60,
+              "dietary_restrictions": [],
+              "must_visit": [
+                "测试景点A"
+              ],
+              "accessibility_notes": [
+                "含一位老人"
+              ]
+            }
+          },
+          "days": [
+            {
+              "day_index": 1,
+              "date": "2026-11-02",
+              "stops": [
+                {
+                  "stop_id": "00000000-0000-4000-8000-00000000006e",
+                  "kind": "VISIT",
+                  "label": "测试景点A",
+                  "place_ref": {
+                    "provider": "fixture",
+                    "place_id": "fixture_poi_1_0"
+                  },
+                  "environment": "OUTDOOR",
+                  "start_at": "2026-11-02T10:00:00+08:00",
+                  "end_at": "2026-11-02T11:00:00+08:00",
+                  "costs": [
+                    {
+                      "category": "attractions",
+                      "amount_minor": 5000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000d2"
+                  ],
+                  "recommendation_evidence_ids": [
+                    "00000000-0000-4000-8000-00000000012d"
+                  ]
+                },
+                {
+                  "stop_id": "00000000-0000-4000-8000-00000000006f",
+                  "kind": "VISIT",
+                  "label": "测试景点B",
+                  "place_ref": {
+                    "provider": "fixture",
+                    "place_id": "fixture_poi_1_1"
+                  },
+                  "environment": "INDOOR",
+                  "start_at": "2026-11-02T11:30:00+08:00",
+                  "end_at": "2026-11-02T12:30:00+08:00",
+                  "costs": [
+                    {
+                      "category": "attractions",
+                      "amount_minor": 7000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000d3"
+                  ],
+                  "recommendation_evidence_ids": [
+                    "00000000-0000-4000-8000-00000000012d"
+                  ]
+                }
+              ],
+              "route_legs": [
+                {
+                  "leg_id": "00000000-0000-4000-8000-000000000191",
+                  "from_stop_id": "00000000-0000-4000-8000-00000000006e",
+                  "to_stop_id": "00000000-0000-4000-8000-00000000006f",
+                  "mode": "public_transit",
+                  "duration_minutes": 20,
+                  "distance_meters": 2000,
+                  "status": "VERIFIED",
+                  "costs": [
+                    {
+                      "category": "local_transport",
+                      "amount_minor": 1000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000fb"
+                  ]
+                }
+              ]
+            },
+            {
+              "day_index": 2,
+              "date": "2026-11-03",
+              "stops": [
+                {
+                  "stop_id": "00000000-0000-4000-8000-000000000078",
+                  "kind": "VISIT",
+                  "label": "测试景点C",
+                  "place_ref": {
+                    "provider": "fixture",
+                    "place_id": "fixture_poi_2_0"
+                  },
+                  "environment": "OUTDOOR",
+                  "start_at": "2026-11-03T10:00:00+08:00",
+                  "end_at": "2026-11-03T11:00:00+08:00",
+                  "costs": [
+                    {
+                      "category": "attractions",
+                      "amount_minor": 5000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000dc"
+                  ],
+                  "recommendation_evidence_ids": [
+                    "00000000-0000-4000-8000-00000000012d"
+                  ]
+                },
+                {
+                  "stop_id": "00000000-0000-4000-8000-000000000079",
+                  "kind": "VISIT",
+                  "label": "测试景点D",
+                  "place_ref": {
+                    "provider": "fixture",
+                    "place_id": "fixture_poi_2_1"
+                  },
+                  "environment": "INDOOR",
+                  "start_at": "2026-11-03T11:30:00+08:00",
+                  "end_at": "2026-11-03T12:30:00+08:00",
+                  "costs": [
+                    {
+                      "category": "attractions",
+                      "amount_minor": 7000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000dd"
+                  ],
+                  "recommendation_evidence_ids": [
+                    "00000000-0000-4000-8000-00000000012d"
+                  ]
+                }
+              ],
+              "route_legs": [
+                {
+                  "leg_id": "00000000-0000-4000-8000-000000000192",
+                  "from_stop_id": "00000000-0000-4000-8000-000000000078",
+                  "to_stop_id": "00000000-0000-4000-8000-000000000079",
+                  "mode": "public_transit",
+                  "duration_minutes": 20,
+                  "distance_meters": 2000,
+                  "status": "VERIFIED",
+                  "costs": [
+                    {
+                      "category": "local_transport",
+                      "amount_minor": 1000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000fc"
+                  ]
+                }
+              ]
+            },
+            {
+              "day_index": 3,
+              "date": "2026-11-04",
+              "stops": [
+                {
+                  "stop_id": "00000000-0000-4000-8000-000000000082",
+                  "kind": "VISIT",
+                  "label": "测试景点E",
+                  "place_ref": {
+                    "provider": "fixture",
+                    "place_id": "fixture_poi_3_0"
+                  },
+                  "environment": "OUTDOOR",
+                  "start_at": "2026-11-04T10:00:00+08:00",
+                  "end_at": "2026-11-04T11:00:00+08:00",
+                  "costs": [
+                    {
+                      "category": "attractions",
+                      "amount_minor": 5000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000e6"
+                  ],
+                  "recommendation_evidence_ids": [
+                    "00000000-0000-4000-8000-00000000012d"
+                  ]
+                },
+                {
+                  "stop_id": "00000000-0000-4000-8000-000000000083",
+                  "kind": "VISIT",
+                  "label": "测试景点F",
+                  "place_ref": {
+                    "provider": "fixture",
+                    "place_id": "fixture_poi_3_1"
+                  },
+                  "environment": "INDOOR",
+                  "start_at": "2026-11-04T11:30:00+08:00",
+                  "end_at": "2026-11-04T12:30:00+08:00",
+                  "costs": [
+                    {
+                      "category": "attractions",
+                      "amount_minor": 7000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000e7"
+                  ],
+                  "recommendation_evidence_ids": [
+                    "00000000-0000-4000-8000-00000000012d"
+                  ]
+                }
+              ],
+              "route_legs": [
+                {
+                  "leg_id": "00000000-0000-4000-8000-000000000193",
+                  "from_stop_id": "00000000-0000-4000-8000-000000000082",
+                  "to_stop_id": "00000000-0000-4000-8000-000000000083",
+                  "mode": "public_transit",
+                  "duration_minutes": 20,
+                  "distance_meters": 2000,
+                  "status": "VERIFIED",
+                  "costs": [
+                    {
+                      "category": "local_transport",
+                      "amount_minor": 1000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000fd"
+                  ]
+                }
+              ]
+            }
+          ],
+          "cost_summary": {
+            "known_minor": 0,
+            "estimated_minor": 39000,
+            "unknown_item_count": 3,
+            "currency": "CNY",
+            "basis": "PER_PERSON"
+          },
+          "data_origin": "FIXTURE"
+        },
+        "verification_report": {
+          "report_id": "00000000-0000-4000-8000-0000000001f5",
+          "engine_version": "p0.v1",
+          "checked_at": "2026-10-29T02:00:00Z",
+          "structure_status": "WARN",
+          "fact_status": "PARTIAL",
+          "issues": [
+            {
+              "issue_id": "00000000-0000-4000-8000-0000000001f6",
+              "axis": "STRUCTURE",
+              "severity": "WARNING",
+              "rule_code": "BUDGET_INCOMPLETE",
+              "paths": [
+                "/cost_summary"
+              ],
+              "message": "三天餐饮费用未知，已知及估算小计不能证明完整预算合规。",
+              "evidence_ids": []
+            }
+          ],
+          "unverified_items": [
+            "住宿到首末点位路线未核验",
+            "仅测试夹具，不代表真实地图或营业信息"
+          ],
+          "cost_summary": {
+            "known_minor": 0,
+            "estimated_minor": 39000,
+            "unknown_item_count": 3,
+            "currency": "CNY",
+            "basis": "PER_PERSON"
+          }
+        },
+        "created_at": "2026-10-29T02:00:00Z"
+      }
+    },
+    {
+      "id": "proposal",
+      "schema": "Proposal",
+      "valid": true,
+      "value": {
+        "proposal_id": "00000000-0000-4000-8000-000000000028",
+        "trip_id": "00000000-0000-4000-8000-000000000014",
+        "base_revision": 1,
+        "source_run_id": "00000000-0000-4000-8000-00000000001f",
+        "status": "READY",
+        "content_hash": "27fc2ae63de9020d81b8c4c9918904f30b34d6d4eb674e6f2701228a57921ed8",
+        "impact_days": [
+          2
+        ],
+        "itinerary": {
+          "schema_version": "p0.v1",
+          "title": "杭州三天契约样例（全为虚构测试点位）",
+          "requirements": {
+            "city": "杭州",
+            "timezone": "Asia/Shanghai",
+            "start_date": "2026-11-02",
+            "days": 3,
+            "arrival_at": "2026-11-02T09:00:00+08:00",
+            "departure_at": "2026-11-04T18:00:00+08:00",
+            "party": {
+              "adults": 2,
+              "children": 0,
+              "seniors": 1
+            },
+            "budget": {
+              "amount_minor": 300000,
+              "currency": "CNY",
+              "basis": "PER_PERSON",
+              "included_categories": [
+                "local_transport",
+                "attractions",
+                "meals"
+              ]
+            },
+            "lodging": {
+              "label": "杭州测试住宿区域，仅为契约样例",
+              "place_ref": null
+            },
+            "travel_modes": [
+              "walk",
+              "public_transit",
+              "taxi"
+            ],
+            "constraints": {
+              "pace": "RELAXED",
+              "max_walk_minutes_per_day": 60,
+              "dietary_restrictions": [],
+              "must_visit": [
+                "测试景点A"
+              ],
+              "accessibility_notes": [
+                "含一位老人"
+              ]
+            }
+          },
+          "days": [
+            {
+              "day_index": 1,
+              "date": "2026-11-02",
+              "stops": [
+                {
+                  "stop_id": "00000000-0000-4000-8000-00000000006e",
+                  "kind": "VISIT",
+                  "label": "测试景点A",
+                  "place_ref": {
+                    "provider": "fixture",
+                    "place_id": "fixture_poi_1_0"
+                  },
+                  "environment": "OUTDOOR",
+                  "start_at": "2026-11-02T10:00:00+08:00",
+                  "end_at": "2026-11-02T11:00:00+08:00",
+                  "costs": [
+                    {
+                      "category": "attractions",
+                      "amount_minor": 5000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000d2"
+                  ],
+                  "recommendation_evidence_ids": [
+                    "00000000-0000-4000-8000-00000000012d"
+                  ]
+                },
+                {
+                  "stop_id": "00000000-0000-4000-8000-00000000006f",
+                  "kind": "VISIT",
+                  "label": "测试景点B",
+                  "place_ref": {
+                    "provider": "fixture",
+                    "place_id": "fixture_poi_1_1"
+                  },
+                  "environment": "INDOOR",
+                  "start_at": "2026-11-02T11:30:00+08:00",
+                  "end_at": "2026-11-02T12:30:00+08:00",
+                  "costs": [
+                    {
+                      "category": "attractions",
+                      "amount_minor": 7000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000d3"
+                  ],
+                  "recommendation_evidence_ids": [
+                    "00000000-0000-4000-8000-00000000012d"
+                  ]
+                }
+              ],
+              "route_legs": [
+                {
+                  "leg_id": "00000000-0000-4000-8000-000000000191",
+                  "from_stop_id": "00000000-0000-4000-8000-00000000006e",
+                  "to_stop_id": "00000000-0000-4000-8000-00000000006f",
+                  "mode": "public_transit",
+                  "duration_minutes": 20,
+                  "distance_meters": 2000,
+                  "status": "VERIFIED",
+                  "costs": [
+                    {
+                      "category": "local_transport",
+                      "amount_minor": 1000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000fb"
+                  ]
+                }
+              ]
+            },
+            {
+              "day_index": 2,
+              "date": "2026-11-03",
+              "stops": [
+                {
+                  "stop_id": "00000000-0000-4000-8000-000000000078",
+                  "kind": "VISIT",
+                  "label": "测试室内替代点",
+                  "place_ref": {
+                    "provider": "fixture",
+                    "place_id": "fixture_poi_2_0"
+                  },
+                  "environment": "INDOOR",
+                  "start_at": "2026-11-03T10:00:00+08:00",
+                  "end_at": "2026-11-03T11:00:00+08:00",
+                  "costs": [
+                    {
+                      "category": "attractions",
+                      "amount_minor": 5000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000dc"
+                  ],
+                  "recommendation_evidence_ids": [
+                    "00000000-0000-4000-8000-00000000012d"
+                  ]
+                },
+                {
+                  "stop_id": "00000000-0000-4000-8000-000000000079",
+                  "kind": "VISIT",
+                  "label": "测试景点D",
+                  "place_ref": {
+                    "provider": "fixture",
+                    "place_id": "fixture_poi_2_1"
+                  },
+                  "environment": "INDOOR",
+                  "start_at": "2026-11-03T11:30:00+08:00",
+                  "end_at": "2026-11-03T12:30:00+08:00",
+                  "costs": [
+                    {
+                      "category": "attractions",
+                      "amount_minor": 7000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000dd"
+                  ],
+                  "recommendation_evidence_ids": [
+                    "00000000-0000-4000-8000-00000000012d"
+                  ]
+                }
+              ],
+              "route_legs": [
+                {
+                  "leg_id": "00000000-0000-4000-8000-000000000192",
+                  "from_stop_id": "00000000-0000-4000-8000-000000000078",
+                  "to_stop_id": "00000000-0000-4000-8000-000000000079",
+                  "mode": "public_transit",
+                  "duration_minutes": 20,
+                  "distance_meters": 2000,
+                  "status": "VERIFIED",
+                  "costs": [
+                    {
+                      "category": "local_transport",
+                      "amount_minor": 1000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000fc"
+                  ]
+                }
+              ]
+            },
+            {
+              "day_index": 3,
+              "date": "2026-11-04",
+              "stops": [
+                {
+                  "stop_id": "00000000-0000-4000-8000-000000000082",
+                  "kind": "VISIT",
+                  "label": "测试景点E",
+                  "place_ref": {
+                    "provider": "fixture",
+                    "place_id": "fixture_poi_3_0"
+                  },
+                  "environment": "OUTDOOR",
+                  "start_at": "2026-11-04T10:00:00+08:00",
+                  "end_at": "2026-11-04T11:00:00+08:00",
+                  "costs": [
+                    {
+                      "category": "attractions",
+                      "amount_minor": 5000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000e6"
+                  ],
+                  "recommendation_evidence_ids": [
+                    "00000000-0000-4000-8000-00000000012d"
+                  ]
+                },
+                {
+                  "stop_id": "00000000-0000-4000-8000-000000000083",
+                  "kind": "VISIT",
+                  "label": "测试景点F",
+                  "place_ref": {
+                    "provider": "fixture",
+                    "place_id": "fixture_poi_3_1"
+                  },
+                  "environment": "INDOOR",
+                  "start_at": "2026-11-04T11:30:00+08:00",
+                  "end_at": "2026-11-04T12:30:00+08:00",
+                  "costs": [
+                    {
+                      "category": "attractions",
+                      "amount_minor": 7000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000e7"
+                  ],
+                  "recommendation_evidence_ids": [
+                    "00000000-0000-4000-8000-00000000012d"
+                  ]
+                }
+              ],
+              "route_legs": [
+                {
+                  "leg_id": "00000000-0000-4000-8000-000000000193",
+                  "from_stop_id": "00000000-0000-4000-8000-000000000082",
+                  "to_stop_id": "00000000-0000-4000-8000-000000000083",
+                  "mode": "public_transit",
+                  "duration_minutes": 20,
+                  "distance_meters": 2000,
+                  "status": "VERIFIED",
+                  "costs": [
+                    {
+                      "category": "local_transport",
+                      "amount_minor": 1000,
+                      "currency": "CNY",
+                      "basis": "PER_PERSON",
+                      "status": "ESTIMATED",
+                      "evidence_ids": []
+                    }
+                  ],
+                  "evidence_ids": [
+                    "00000000-0000-4000-8000-0000000000fd"
+                  ]
+                }
+              ]
+            }
+          ],
+          "cost_summary": {
+            "known_minor": 0,
+            "estimated_minor": 39000,
+            "unknown_item_count": 3,
+            "currency": "CNY",
+            "basis": "PER_PERSON"
+          },
+          "data_origin": "FIXTURE"
+        },
+        "verification_report": {
+          "report_id": "00000000-0000-4000-8000-0000000001f5",
+          "engine_version": "p0.v1",
+          "checked_at": "2026-10-29T02:00:00Z",
+          "structure_status": "WARN",
+          "fact_status": "PARTIAL",
+          "issues": [
+            {
+              "issue_id": "00000000-0000-4000-8000-0000000001f6",
+              "axis": "STRUCTURE",
+              "severity": "WARNING",
+              "rule_code": "BUDGET_INCOMPLETE",
+              "paths": [
+                "/cost_summary"
+              ],
+              "message": "三天餐饮费用未知，已知及估算小计不能证明完整预算合规。",
+              "evidence_ids": []
+            }
+          ],
+          "unverified_items": [
+            "住宿到首末点位路线未核验",
+            "仅测试夹具，不代表真实地图或营业信息"
+          ],
+          "cost_summary": {
+            "known_minor": 0,
+            "estimated_minor": 39000,
+            "unknown_item_count": 3,
+            "currency": "CNY",
+            "basis": "PER_PERSON"
+          }
+        },
+        "expires_at": "2026-10-30T02:00:00Z",
+        "confirmed_revision": null
+      }
+    },
+    {
+      "id": "message",
+      "schema": "Message",
+      "valid": true,
+      "value": {
+        "message_id": "00000000-0000-4000-8000-00000000000c",
+        "thread_id": "00000000-0000-4000-8000-000000000015",
+        "sequence": 2,
+        "role": "assistant",
+        "content": "已保存测试草稿；餐饮费用、住宿接驳和营业事实仍有缺口。",
+        "status": "COMPLETED",
+        "run_id": "00000000-0000-4000-8000-00000000001e",
+        "references": [
+          {
+            "kind": "TRIP_REVISION",
+            "id": "00000000-0000-4000-8000-000000000014",
+            "revision": 1
+          }
+        ],
+        "created_at": "2026-10-29T02:00:00Z",
+        "updated_at": "2026-10-29T02:00:00Z"
+      }
+    },
+    {
+      "id": "run_succeeded",
+      "schema": "RunView",
+      "valid": true,
+      "value": {
+        "run_id": "00000000-0000-4000-8000-00000000001e",
+        "thread_id": "00000000-0000-4000-8000-000000000015",
+        "kind": "GENERATE",
+        "status": "SUCCEEDED",
+        "stage": "FINISHED",
+        "requirements_version": 1,
+        "result": {
+          "kind": "TRIP_DRAFT",
+          "trip_id": "00000000-0000-4000-8000-000000000014",
+          "revision": 1,
+          "proposal_id": null
+        },
+        "error": null,
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "estimated_cost_minor": null,
+          "currency": "CNY",
+          "accounting_status": "UNKNOWN"
+        },
+        "created_at": "2026-10-29T02:00:00Z",
+        "updated_at": "2026-10-29T02:00:00Z"
+      }
+    },
+    {
+      "id": "run_failed",
+      "schema": "RunView",
+      "valid": true,
+      "value": {
+        "run_id": "00000000-0000-4000-8000-00000000001e",
+        "thread_id": "00000000-0000-4000-8000-000000000015",
+        "kind": "GENERATE",
+        "status": "FAILED",
+        "stage": "FINISHED",
+        "requirements_version": 1,
+        "result": null,
+        "error": {
+          "error": {
+            "code": "REVISION_CONFLICT",
+            "message": "行程已更新，请重新生成修改提案。",
+            "retryable": false,
+            "details": [
+              {
+                "path": "/expected_revision",
+                "reason": "STALE_VERSION",
+                "hint": "读取最新行程版本。"
+              }
+            ]
+          },
+          "request_id": "00000000-0000-4000-8000-00000000003c"
+        },
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "estimated_cost_minor": null,
+          "currency": "CNY",
+          "accounting_status": "UNKNOWN"
+        },
+        "created_at": "2026-10-29T02:00:00Z",
+        "updated_at": "2026-10-29T02:00:00Z"
+      }
+    },
+    {
+      "id": "event",
+      "schema": "Event",
+      "valid": true,
+      "value": {
+        "event_id": "00000000-0000-4000-8000-000000000046",
+        "run_id": "00000000-0000-4000-8000-00000000001e",
+        "sequence": 1,
+        "type": "run.started",
+        "timestamp": "2026-10-29T02:00:00Z",
+        "payload": {
+          "stage": "NORMALIZING"
+        }
+      }
+    },
+    {
+      "id": "reserved_delegation",
+      "schema": "SubtaskDelegation",
+      "valid": true,
+      "value": {
+        "parent_run_id": "00000000-0000-4000-8000-00000000001e",
+        "subtask_id": "00000000-0000-4000-8000-000000000050",
+        "attempt": 1,
+        "execution_epoch": 1,
+        "agent_role": "WEB_RESEARCH",
+        "agent_instance_id": "00000000-0000-4000-8000-000000000051",
+        "phase": "RESEARCH",
+        "requirements_version": 1,
+        "base_revision": null,
+        "task_description": "研究杭州分区域安排，返回片段与缺口。",
+        "input_ref": "00000000-0000-4000-8000-000000000052",
+        "policy_ref": "00000000-0000-4000-8000-000000000053",
+        "retrieval_scope_ref": null,
+        "budget_ref": "00000000-0000-4000-8000-000000000054",
+        "deadline_at": "2026-10-29T02:08:00Z",
+        "output_schema_version": "p0.v1"
+      }
+    },
+    {
+      "id": "reserved_subtask_result",
+      "schema": "SubtaskResult",
+      "valid": true,
+      "value": {
+        "subtask_id": "00000000-0000-4000-8000-000000000050",
+        "attempt": 1,
+        "execution_epoch": 1,
+        "requirements_version": 1,
+        "status": "PARTIAL",
+        "output_ref": "00000000-0000-4000-8000-000000000055",
+        "evidence_ids": [
+          "00000000-0000-4000-8000-00000000012d"
+        ],
+        "missing_items": [
+          "部分网页正文不可提取"
+        ],
+        "conflicts": [],
+        "error": null,
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "estimated_cost_minor": null,
+          "currency": "CNY",
+          "accounting_status": "UNKNOWN"
+        },
+        "started_at": "2026-10-29T02:00:00Z",
+        "finished_at": "2026-10-29T02:01:00Z"
+      }
+    },
+    {
+      "id": "reject_client_user_id",
+      "schema": "GenerateRunRequest",
+      "valid": false,
+      "expected_error_keyword": "additionalProperties",
+      "value": {
+        "kind": "GENERATE",
+        "client_message_id": "00000000-0000-4000-8000-00000000000a",
+        "text": "杭州三天，每人3000元，带老人，少走路。日期与抵离信息见需求面板。",
+        "requirements": {
+          "city": "杭州",
+          "timezone": "Asia/Shanghai",
+          "start_date": "2026-11-02",
+          "days": 3,
+          "arrival_at": "2026-11-02T09:00:00+08:00",
+          "departure_at": "2026-11-04T18:00:00+08:00",
+          "party": {
+            "adults": 2,
+            "children": 0,
+            "seniors": 1
+          },
+          "budget": {
+            "amount_minor": 300000,
+            "currency": "CNY",
+            "basis": "PER_PERSON",
+            "included_categories": [
+              "local_transport",
+              "attractions",
+              "meals"
+            ]
+          },
+          "lodging": {
+            "label": "杭州测试住宿区域，仅为契约样例",
+            "place_ref": null
+          },
+          "travel_modes": [
+            "walk",
+            "public_transit",
+            "taxi"
+          ],
+          "constraints": {
+            "pace": "RELAXED",
+            "max_walk_minutes_per_day": 60,
+            "dietary_restrictions": [],
+            "must_visit": [
+              "测试景点A"
+            ],
+            "accessibility_notes": [
+              "含一位老人"
+            ]
+          }
+        },
+        "user_id": "00000000-0000-4000-8000-000000000001"
+      }
+    },
+    {
+      "id": "reject_four_days",
+      "schema": "TripRequirements",
+      "valid": false,
+      "expected_error_keyword": "maximum",
+      "value": {
+        "city": "杭州",
+        "timezone": "Asia/Shanghai",
+        "start_date": "2026-11-02",
+        "days": 4,
+        "arrival_at": "2026-11-02T09:00:00+08:00",
+        "departure_at": "2026-11-04T18:00:00+08:00",
+        "party": {
+          "adults": 2,
+          "children": 0,
+          "seniors": 1
+        },
+        "budget": {
+          "amount_minor": 300000,
+          "currency": "CNY",
+          "basis": "PER_PERSON",
+          "included_categories": [
+            "local_transport",
+            "attractions",
+            "meals"
+          ]
+        },
+        "lodging": {
+          "label": "杭州测试住宿区域，仅为契约样例",
+          "place_ref": null
+        },
+        "travel_modes": [
+          "walk",
+          "public_transit",
+          "taxi"
+        ],
+        "constraints": {
+          "pace": "RELAXED",
+          "max_walk_minutes_per_day": 60,
+          "dietary_restrictions": [],
+          "must_visit": [
+            "测试景点A"
+          ],
+          "accessibility_notes": [
+            "含一位老人"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reject_negative_budget",
+      "schema": "Budget",
+      "valid": false,
+      "expected_error_keyword": "minimum",
+      "value": {
+        "amount_minor": -1,
+        "currency": "CNY",
+        "basis": "PER_PERSON",
+        "included_categories": [
+          "local_transport",
+          "attractions",
+          "meals"
+        ]
+      }
+    },
+    {
+      "id": "reject_float_minor",
+      "schema": "Budget",
+      "valid": false,
+      "expected_error_keyword": "type",
+      "value": {
+        "amount_minor": 12.5,
+        "currency": "CNY",
+        "basis": "PER_PERSON",
+        "included_categories": [
+          "local_transport",
+          "attractions",
+          "meals"
+        ]
+      }
+    },
+    {
+      "id": "reject_other_currency",
+      "schema": "Budget",
+      "valid": false,
+      "expected_error_keyword": "const",
+      "value": {
+        "amount_minor": 300000,
+        "currency": "USD",
+        "basis": "PER_PERSON",
+        "included_categories": [
+          "local_transport",
+          "attractions",
+          "meals"
+        ]
+      }
+    },
+    {
+      "id": "reject_invalid_date",
+      "schema": "TripRequirements",
+      "valid": false,
+      "expected_error_keyword": "format",
+      "value": {
+        "city": "杭州",
+        "timezone": "Asia/Shanghai",
+        "start_date": "2026-02-30",
+        "days": 3,
+        "arrival_at": "2026-11-02T09:00:00+08:00",
+        "departure_at": "2026-11-04T18:00:00+08:00",
+        "party": {
+          "adults": 2,
+          "children": 0,
+          "seniors": 1
+        },
+        "budget": {
+          "amount_minor": 300000,
+          "currency": "CNY",
+          "basis": "PER_PERSON",
+          "included_categories": [
+            "local_transport",
+            "attractions",
+            "meals"
+          ]
+        },
+        "lodging": {
+          "label": "杭州测试住宿区域，仅为契约样例",
+          "place_ref": null
+        },
+        "travel_modes": [
+          "walk",
+          "public_transit",
+          "taxi"
+        ],
+        "constraints": {
+          "pace": "RELAXED",
+          "max_walk_minutes_per_day": 60,
+          "dietary_restrictions": [],
+          "must_visit": [
+            "测试景点A"
+          ],
+          "accessibility_notes": [
+            "含一位老人"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reject_short_password",
+      "schema": "RegisterRequest",
+      "valid": false,
+      "expected_error_keyword": "minLength",
+      "value": {
+        "username": "demo_a",
+        "password": "123"
+      }
+    },
+    {
+      "id": "reject_missing_revision",
+      "schema": "ModifyRunRequest",
+      "valid": false,
+      "expected_error_keyword": "required",
+      "value": {
+        "kind": "MODIFY",
+        "client_message_id": "00000000-0000-4000-8000-00000000000b",
+        "text": "第二天改为室内。",
+        "trip_id": "00000000-0000-4000-8000-000000000014",
+        "target_days": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "reject_known_unknown_cost",
+      "schema": "Cost",
+      "valid": false,
+      "expected_error_keyword": "type",
+      "value": {
+        "category": "meals",
+        "amount_minor": 0,
+        "currency": "CNY",
+        "basis": "PER_PERSON",
+        "status": "UNKNOWN",
+        "evidence_ids": []
+      }
+    },
+    {
+      "id": "reject_error_without_error_detail",
+      "schema": "ToolResult",
+      "valid": false,
+      "expected_error_keyword": "type",
+      "value": {
+        "status": "error",
+        "data": null,
+        "source": "fixture",
+        "observed_at": "2026-10-29T02:00:00Z",
+        "expires_at": null,
+        "evidence_id": null,
+        "error": null
+      }
+    },
+    {
+      "id": "reject_success_without_result",
+      "schema": "RunView",
+      "valid": false,
+      "expected_error_keyword": "type",
+      "value": {
+        "run_id": "00000000-0000-4000-8000-00000000001e",
+        "thread_id": "00000000-0000-4000-8000-000000000015",
+        "kind": "GENERATE",
+        "status": "SUCCEEDED",
+        "stage": "FINISHED",
+        "requirements_version": 1,
+        "result": null,
+        "error": null,
+        "usage": {
+          "model_calls": 0,
+          "tool_calls": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "estimated_cost_minor": null,
+          "currency": "CNY",
+          "accounting_status": "UNKNOWN"
+        },
+        "created_at": "2026-10-29T02:00:00Z",
+        "updated_at": "2026-10-29T02:00:00Z"
+      }
+    },
+    {
+      "id": "reject_invalid_id",
+      "schema": "Message",
+      "valid": false,
+      "expected_error_keyword": "format",
+      "value": {
+        "message_id": "message_1",
+        "thread_id": "00000000-0000-4000-8000-000000000015",
+        "sequence": 2,
+        "role": "assistant",
+        "content": "已保存测试草稿；餐饮费用、住宿接驳和营业事实仍有缺口。",
+        "status": "COMPLETED",
+        "run_id": "00000000-0000-4000-8000-00000000001e",
+        "references": [
+          {
+            "kind": "TRIP_REVISION",
+            "id": "00000000-0000-4000-8000-000000000014",
+            "revision": 1
+          }
+        ],
+        "created_at": "2026-10-29T02:00:00Z",
+        "updated_at": "2026-10-29T02:00:00Z"
+      }
+    },
+    {
+      "id": "reject_empty_confirm_hash",
+      "schema": "ConfirmProposalRequest",
+      "valid": false,
+      "expected_error_keyword": "pattern",
+      "value": {
+        "expected_revision": 1,
+        "content_hash": ""
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "case_id": "P0-C01",
+      "node": "P0-05",
+      "layer": "DOMAIN",
+      "description": "预算和路线缺口必须可见",
+      "input_ref": "itinerary",
+      "changes": [],
+      "expected": {
+        "structure_status": "WARN",
+        "fact_status": "PARTIAL",
+        "rule_codes": [
+          "BUDGET_INCOMPLETE"
+        ],
+        "real_provider_verified": false
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C02",
+      "node": "P0-05",
+      "layer": "DOMAIN",
+      "description": "第二天时间重叠",
+      "input_ref": "itinerary",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/days/1/stops/1/start_at",
+          "value": "2026-11-03T10:30:00+08:00"
+        }
+      ],
+      "expected": {
+        "rule_codes": [
+          "TIME_OVERLAP"
+        ]
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C03",
+      "node": "P0-05",
+      "layer": "DOMAIN",
+      "description": "相邻路线所需时间超过空隙",
+      "input_ref": "itinerary",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/days/0/route_legs/0/duration_minutes",
+          "value": 45
+        }
+      ],
+      "expected": {
+        "rule_codes": [
+          "ROUTE_GAP_TOO_SHORT"
+        ]
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C04",
+      "node": "P0-05",
+      "layer": "DOMAIN",
+      "description": "路线未知不能当0分钟",
+      "input_ref": "itinerary",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/days/0/route_legs/0/duration_minutes",
+          "value": null
+        },
+        {
+          "op": "replace",
+          "path": "/days/0/route_legs/0/status",
+          "value": "UNKNOWN"
+        },
+        {
+          "op": "replace",
+          "path": "/days/0/route_legs/0/evidence_ids",
+          "value": []
+        }
+      ],
+      "expected": {
+        "rule_codes": [
+          "ROUTE_UNKNOWN"
+        ],
+        "fact_status": "PARTIAL"
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C05",
+      "node": "P0-05",
+      "layer": "DOMAIN",
+      "description": "仅已知和估算费用就超预算",
+      "input_ref": "itinerary",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/requirements/budget/amount_minor",
+          "value": 10000
+        }
+      ],
+      "expected": {
+        "rule_codes": [
+          "BUDGET_EXCEEDED"
+        ]
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C06",
+      "node": "P0-05",
+      "layer": "DOMAIN",
+      "description": "跨天重复POI",
+      "input_ref": "itinerary",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/days/1/stops/0/place_ref",
+          "value": {
+            "provider": "fixture",
+            "place_id": "fixture_poi_1_0"
+          }
+        }
+      ],
+      "expected": {
+        "rule_codes": [
+          "DUPLICATE_PLACE"
+        ]
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C07",
+      "node": "P0-05",
+      "layer": "DOMAIN",
+      "description": "必游地未安排",
+      "input_ref": "itinerary",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/requirements/constraints/must_visit",
+          "value": [
+            "测试必游地X"
+          ]
+        }
+      ],
+      "expected": {
+        "rule_codes": [
+          "MUST_VISIT_MISSING"
+        ]
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C08",
+      "node": "P0-05",
+      "layer": "DOMAIN",
+      "description": "老人是成人子集",
+      "input_ref": "normalized_hangzhou_3d",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/party/seniors",
+          "value": 3
+        }
+      ],
+      "expected": {
+        "error_code": "INVALID_REQUEST"
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C09",
+      "node": "P0-07",
+      "layer": "DOMAIN",
+      "description": "只给相对日期，抵离时间等必要条件未补齐",
+      "input_ref": "sparse_requires_clarification",
+      "changes": [],
+      "expected": {
+        "run_status": "FAILED",
+        "error_code": "CLARIFICATION_REQUIRED",
+        "trip_created": false,
+        "assistant_question_saved": true
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C10",
+      "node": "P0-05",
+      "layer": "DOMAIN",
+      "description": "点位超出离开窗口",
+      "input_ref": "itinerary",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/days/2/stops/1/end_at",
+          "value": "2026-11-04T19:00:00+08:00"
+        }
+      ],
+      "expected": {
+        "rule_codes": [
+          "OUTSIDE_TRAVEL_WINDOW"
+        ]
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C11",
+      "node": "P0-04",
+      "layer": "RUNTIME",
+      "description": "刷新及API重启后查看历史消息",
+      "input_ref": "message",
+      "changes": [],
+      "expected": {
+        "message_count_unchanged": true,
+        "sequence_order": "ASC",
+        "unfinished_run_resumed": false
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C12",
+      "node": "P0-07",
+      "layer": "RUNTIME",
+      "description": "相同幂等键和相同生成请求重发",
+      "input_ref": "generate",
+      "changes": [],
+      "expected": {
+        "same_run_id": true,
+        "user_message_count": 1
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C13",
+      "node": "P0-07",
+      "layer": "RUNTIME",
+      "description": "同幂等键更换正文",
+      "input_ref": "generate",
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/text",
+          "value": "改为两天"
+        }
+      ],
+      "expected": {
+        "http_status": 409,
+        "error_code": "IDEMPOTENCY_CONFLICT"
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C14",
+      "node": "P0-04",
+      "layer": "RUNTIME",
+      "description": "用户B读取用户A的thread/trip/run/proposal/message",
+      "input_ref": "message",
+      "changes": [],
+      "expected": {
+        "http_status": 404,
+        "error_code": "NOT_FOUND",
+        "other_user_content_returned": false
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C15",
+      "node": "P0-03",
+      "layer": "RUNTIME",
+      "description": "改密后旧Session及恢复的Redis旧快照",
+      "input_ref": "change_password",
+      "changes": [],
+      "expected": {
+        "old_session_http_status": 401,
+        "new_login_required": true
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C16",
+      "node": "P0-03",
+      "layer": "RUNTIME",
+      "description": "退出后恢复Redis旧Session",
+      "input_ref": "login",
+      "changes": [],
+      "expected": {
+        "old_session_http_status": 401,
+        "durable_revocation_checked": true
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C17",
+      "node": "P0-03",
+      "layer": "RUNTIME",
+      "description": "Redis不可用时访问受保护接口",
+      "input_ref": "login",
+      "changes": [],
+      "expected": {
+        "http_status": 503,
+        "error_code": "DEPENDENCY_UNAVAILABLE",
+        "authenticated": false
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C18",
+      "node": "P0-03",
+      "layer": "RUNTIME",
+      "description": "Cookie认证的写请求缺CSRF或Origin不可信",
+      "input_ref": "generate",
+      "changes": [],
+      "expected": {
+        "http_status": 403,
+        "error_code": "FORBIDDEN",
+        "business_write": false
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C19",
+      "node": "P0-08",
+      "layer": "RUNTIME",
+      "description": "两个提案基于同一revision依次确认",
+      "input_ref": "confirm_proposal",
+      "changes": [],
+      "expected": {
+        "first_revision": 2,
+        "second_http_status": 409,
+        "second_error_code": "REVISION_CONFLICT"
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C20",
+      "node": "P0-08",
+      "layer": "RUNTIME",
+      "description": "确认响应丢失后相同请求重发",
+      "input_ref": "confirm_proposal",
+      "changes": [],
+      "expected": {
+        "result_revision": 2,
+        "created_revision_count": 1
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C21",
+      "node": "P0-08",
+      "layer": "RUNTIME",
+      "description": "提案内容哈希被替换或已过期",
+      "input_ref": "confirm_proposal",
+      "changes": [],
+      "expected": {
+        "business_write": false,
+        "allowed_errors": [
+          "REVISION_CONFLICT",
+          "PROPOSAL_EXPIRED"
+        ]
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C22",
+      "node": "P0-06",
+      "layer": "PROVIDER",
+      "description": "高德无命中和上游故障分别表达",
+      "input_ref": "tool_miss",
+      "changes": [],
+      "expected": {
+        "miss_does_not_prove_absence": true,
+        "error_does_not_become_miss": true
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C23",
+      "node": "P0-06",
+      "layer": "PROVIDER",
+      "description": "Tavily部分提取失败或平台正文不可访问",
+      "input_ref": "tool_hit",
+      "changes": [],
+      "expected": {
+        "available_evidence_kept": true,
+        "coverage_limit_visible": true,
+        "private_content_access_claimed": false
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C24",
+      "node": "P0-06",
+      "layer": "RUNTIME",
+      "description": "缓存命中不得刷新证据采集与失效时间",
+      "input_ref": "evidence_0",
+      "changes": [],
+      "expected": {
+        "observed_at_unchanged": true,
+        "expires_at_unchanged": true
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C25",
+      "node": "P0-07",
+      "layer": "RUNTIME",
+      "description": "API进程中断后重新启动",
+      "input_ref": "run_succeeded",
+      "changes": [],
+      "expected": {
+        "unfinished_run_status": "FAILED",
+        "error_code": "EXECUTION_INTERRUPTED",
+        "new_run_requires_new_key": true,
+        "already_committed_result_reconciled": true
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C26",
+      "node": "P0-07",
+      "layer": "RUNTIME",
+      "description": "运行期间同thread提交第二个新run",
+      "input_ref": "generate",
+      "changes": [],
+      "expected": {
+        "http_status": 409,
+        "error_code": "RUN_CONFLICT"
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C27",
+      "node": "P0-07",
+      "layer": "RUNTIME",
+      "description": "取消与保存结果发生竞争",
+      "input_ref": "run_succeeded",
+      "changes": [],
+      "expected": {
+        "cancel_or_commit_serialized": true,
+        "cancel_before_commit_prevents_late_write": true,
+        "finished_cancel_error": "CANCEL_TOO_LATE"
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C28",
+      "node": "P0-07",
+      "layer": "RUNTIME",
+      "description": "达到调用预算或修复无进展",
+      "input_ref": "generate",
+      "changes": [],
+      "expected": {
+        "additional_calls_stopped": true,
+        "finite_repair_rounds": true,
+        "no_success_claim_without_result": true
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C29",
+      "node": "P0-04",
+      "layer": "RUNTIME",
+      "description": "两个页面同时修改同一个偏好",
+      "input_ref": "preference_write",
+      "changes": [],
+      "expected": {
+        "first_write_succeeds": true,
+        "second_http_status": 409,
+        "error_code": "PREFERENCE_CONFLICT"
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C30",
+      "node": "P0-09",
+      "layer": "EVALUATION",
+      "description": "同输入仅LLM与LLM+Web固定流程对照",
+      "input_ref": "generate",
+      "changes": [],
+      "expected": {
+        "same_requirements_and_model": true,
+        "evidence_mode_recorded": true,
+        "quality_latency_usage_reported": true,
+        "improvement_preclaimed": false
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C31",
+      "node": "P0-08",
+      "layer": "DOMAIN",
+      "description": "室内替换后仍检查全程预算重复与必游",
+      "input_ref": "proposal",
+      "changes": [],
+      "expected": {
+        "recheck_scope": "WHOLE_ITINERARY",
+        "direct_commit_by_model": false
+      },
+      "execution_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P0-C32",
+      "node": "P0-07",
+      "layer": "RUNTIME",
+      "description": "重复发布同一run的助手输出",
+      "input_ref": "message",
+      "changes": [],
+      "expected": {
+        "same_message_id": true,
+        "unique_key": "run_id + emission_key"
+      },
+      "execution_status": "NOT_RUN"
+    }
+  ]
+}

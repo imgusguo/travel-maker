@@ -1,0 +1,2354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:travel-maker:contracts:p0:v1",
+  "title": "Travel Maker P0 reference contracts",
+  "description": "P0-00 reference contracts only. Cross-field business invariants are specified in docs/07-P0实施规格与固定样例.md. These definitions do not implement an API or validate permissions.",
+  "$comment": "Validate fixtures against #/$defs/<definition>; top-level is a definition catalog, not an API payload. Pydantic/OpenAPI alignment is required in P0-01 and later implementation.",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Party": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "adults": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "children": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "seniors": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "adults",
+        "children",
+        "seniors"
+      ]
+    },
+    "Budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000000
+        },
+        "currency": {
+          "const": "CNY"
+        },
+        "basis": {
+          "const": "PER_PERSON"
+        },
+        "included_categories": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "local_transport",
+              "attractions",
+              "meals",
+              "lodging"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "amount_minor",
+        "currency",
+        "basis",
+        "included_categories"
+      ]
+    },
+    "PlaceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "amap",
+            "fixture"
+          ]
+        },
+        "place_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "provider",
+        "place_id"
+      ]
+    },
+    "LocationHint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "place_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlaceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "place_ref"
+      ]
+    },
+    "Constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pace": {
+          "enum": [
+            "RELAXED",
+            "BALANCED",
+            "COMPACT"
+          ]
+        },
+        "max_walk_minutes_per_day": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 720
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dietary_restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "minItems": 0,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "must_visit": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "accessibility_notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "minItems": 0,
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "pace",
+        "max_walk_minutes_per_day",
+        "dietary_restrictions",
+        "must_visit",
+        "accessibility_notes"
+      ]
+    },
+    "RequirementsInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "const": "杭州"
+        },
+        "timezone": {
+          "const": "Asia/Shanghai"
+        },
+        "start_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "arrival_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "departure_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "party": {
+          "$ref": "#/$defs/Party"
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "lodging": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocationHint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "travel_modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "walk",
+              "public_transit",
+              "taxi"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "constraints": {
+          "$ref": "#/$defs/Constraints"
+        }
+      },
+      "required": [
+        "city",
+        "timezone"
+      ]
+    },
+    "TripRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "const": "杭州"
+        },
+        "timezone": {
+          "const": "Asia/Shanghai"
+        },
+        "start_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "arrival_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "departure_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "party": {
+          "$ref": "#/$defs/Party"
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "lodging": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocationHint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "travel_modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "walk",
+              "public_transit",
+              "taxi"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "constraints": {
+          "$ref": "#/$defs/Constraints"
+        }
+      },
+      "required": [
+        "city",
+        "timezone",
+        "start_date",
+        "days",
+        "arrival_at",
+        "departure_at",
+        "party",
+        "budget",
+        "lodging",
+        "travel_modes",
+        "constraints"
+      ]
+    },
+    "GenerateRunRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "GENERATE"
+        },
+        "client_message_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "requirements": {
+          "$ref": "#/$defs/RequirementsInput"
+        }
+      },
+      "required": [
+        "kind",
+        "client_message_id",
+        "text",
+        "requirements"
+      ]
+    },
+    "ModifyRunRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "MODIFY"
+        },
+        "client_message_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "trip_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "target_days": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "client_message_id",
+        "text",
+        "trip_id",
+        "expected_revision",
+        "target_days"
+      ]
+    },
+    "RunRequest": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/GenerateRunRequest"
+        },
+        {
+          "$ref": "#/$defs/ModifyRunRequest"
+        }
+      ]
+    },
+    "RegisterRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "password": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "username",
+        "password"
+      ]
+    },
+    "LoginRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "password": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "username",
+        "password"
+      ]
+    },
+    "ChangePasswordRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "old_password": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "new_password": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "old_password",
+        "new_password"
+      ]
+    },
+    "CreateThreadRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "required": [
+        "title"
+      ]
+    },
+    "CheckRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "revision"
+      ]
+    },
+    "ConfirmProposalRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "content_hash"
+      ]
+    },
+    "PreferenceWrite": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 720
+            },
+            {
+              "enum": [
+                "RELAXED",
+                "BALANCED",
+                "COMPACT"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "minItems": 0,
+              "maxItems": 20,
+              "uniqueItems": true
+            }
+          ]
+        },
+        "scope": {
+          "const": "GLOBAL"
+        }
+      },
+      "required": [
+        "expected_version",
+        "value",
+        "scope"
+      ]
+    },
+    "Preference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "enum": [
+            "pace",
+            "max_walk_minutes_per_day",
+            "dietary_restrictions",
+            "prefer_indoor"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 720
+            },
+            {
+              "enum": [
+                "RELAXED",
+                "BALANCED",
+                "COMPACT"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "minItems": 0,
+              "maxItems": 20,
+              "uniqueItems": true
+            }
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scope": {
+          "const": "GLOBAL"
+        },
+        "confirmed": {
+          "const": true
+        },
+        "source": {
+          "enum": [
+            "MANUAL",
+            "EXPLICIT_CONVERSATION"
+          ]
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "key",
+        "value",
+        "version",
+        "scope",
+        "confirmed",
+        "source",
+        "updated_at"
+      ]
+    },
+    "ErrorDetail": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "path",
+        "reason",
+        "hint"
+      ]
+    },
+    "ApiError": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_REQUEST",
+                "AUTH_REQUIRED",
+                "INVALID_CREDENTIALS",
+                "USERNAME_TAKEN",
+                "FORBIDDEN",
+                "NOT_FOUND",
+                "RATE_LIMITED",
+                "DEPENDENCY_UNAVAILABLE",
+                "RUN_CONFLICT",
+                "REVISION_CONFLICT",
+                "PREFERENCE_CONFLICT",
+                "IDEMPOTENCY_CONFLICT",
+                "PROPOSAL_EXPIRED",
+                "PROPOSAL_BLOCKED",
+                "CANCEL_TOO_LATE",
+                "CLARIFICATION_REQUIRED",
+                "UPSTREAM_TIMEOUT",
+                "UPSTREAM_ERROR",
+                "BUDGET_EXHAUSTED",
+                "INVALID_MODEL_OUTPUT",
+                "EXECUTION_INTERRUPTED",
+                "CANCELLED"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "retryable": {
+              "type": "boolean"
+            },
+            "details": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ErrorDetail"
+              },
+              "minItems": 0,
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "retryable",
+            "details"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "error",
+        "request_id"
+      ]
+    },
+    "MessageReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "TRIP_REVISION",
+            "PROPOSAL",
+            "EVIDENCE"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "revision"
+      ]
+    },
+    "Message": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "message_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "thread_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "status": {
+          "enum": [
+            "PENDING",
+            "COMPLETED",
+            "FAILED",
+            "CANCELLED"
+          ]
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MessageReference"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "message_id",
+        "thread_id",
+        "sequence",
+        "role",
+        "content",
+        "status",
+        "run_id",
+        "references",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "RunStatus": {
+      "enum": [
+        "QUEUED",
+        "RUNNING",
+        "WAITING_INPUT",
+        "SUCCEEDED",
+        "FAILED",
+        "CANCEL_REQUESTED",
+        "CANCELLED"
+      ]
+    },
+    "RunStage": {
+      "enum": [
+        "ACCEPTED",
+        "NORMALIZING",
+        "READING_PREFERENCES",
+        "RESEARCHING",
+        "GROUNDING",
+        "BUILDING_CONTEXT",
+        "PLANNING",
+        "CHECKING",
+        "REPAIRING",
+        "SAVING",
+        "FINISHED"
+      ]
+    },
+    "Usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "estimated_cost_minor": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currency": {
+          "const": "CNY"
+        },
+        "accounting_status": {
+          "enum": [
+            "KNOWN",
+            "PARTIAL",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "model_calls",
+        "tool_calls",
+        "input_tokens",
+        "output_tokens",
+        "estimated_cost_minor",
+        "currency",
+        "accounting_status"
+      ]
+    },
+    "RunResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "TRIP_DRAFT",
+            "PROPOSAL"
+          ]
+        },
+        "trip_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "proposal_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "trip_id",
+        "revision",
+        "proposal_id"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "TRIP_DRAFT"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "trip_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "proposal_id": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "PROPOSAL"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "trip_id": {
+                "$ref": "#/$defs/Id"
+              },
+              "revision": {
+                "type": "null"
+              },
+              "proposal_id": {
+                "$ref": "#/$defs/Id"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RunView": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "thread_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "enum": [
+            "GENERATE",
+            "MODIFY"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/RunStatus"
+        },
+        "stage": {
+          "$ref": "#/$defs/RunStage"
+        },
+        "requirements_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ApiError"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "usage": {
+          "$ref": "#/$defs/Usage"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "run_id",
+        "thread_id",
+        "kind",
+        "status",
+        "stage",
+        "requirements_version",
+        "result",
+        "error",
+        "usage",
+        "created_at",
+        "updated_at"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "SUCCEEDED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "$ref": "#/$defs/RunResult"
+              },
+              "error": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "FAILED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/ApiError"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "QUEUED",
+                  "RUNNING",
+                  "WAITING_INPUT",
+                  "CANCEL_REQUESTED"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "type": "null"
+              },
+              "error": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "not": {
+                  "const": "SUCCEEDED"
+                }
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "run_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "enum": [
+            "run.started",
+            "stage.changed",
+            "day.ready",
+            "verification.completed",
+            "input.required",
+            "proposal.ready",
+            "run.completed",
+            "run.failed",
+            "run.cancelled"
+          ]
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "event_id",
+        "run_id",
+        "sequence",
+        "type",
+        "timestamp",
+        "payload"
+      ]
+    },
+    "Coordinate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "coordinate_system": {
+          "const": "GCJ02"
+        }
+      },
+      "required": [
+        "longitude",
+        "latitude",
+        "coordinate_system"
+      ]
+    },
+    "Evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "enum": [
+            "WEB",
+            "PLACE",
+            "ROUTE",
+            "OPENING",
+            "WEATHER",
+            "FIXTURE"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "data_origin": {
+          "enum": [
+            "REAL",
+            "FIXTURE"
+          ]
+        },
+        "content_excerpt": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "subject_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "minItems": 0,
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "evidence_id",
+        "kind",
+        "source",
+        "source_url",
+        "observed_at",
+        "expires_at",
+        "data_origin",
+        "content_excerpt",
+        "subject_refs",
+        "missing_fields"
+      ]
+    },
+    "ToolError": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "TIMEOUT",
+            "RATE_LIMITED",
+            "UNAUTHORIZED",
+            "UNAVAILABLE",
+            "INVALID_RESPONSE",
+            "BUDGET_EXHAUSTED"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ]
+    },
+    "ToolResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "hit",
+            "miss",
+            "error"
+          ]
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ToolError"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "data",
+        "source",
+        "observed_at",
+        "expires_at",
+        "evidence_id",
+        "error"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "error"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "$ref": "#/$defs/ToolError"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "error": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "hit"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object"
+              },
+              "evidence_id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "local_transport",
+            "attractions",
+            "meals",
+            "lodging"
+          ]
+        },
+        "amount_minor": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currency": {
+          "const": "CNY"
+        },
+        "basis": {
+          "const": "PER_PERSON"
+        },
+        "status": {
+          "enum": [
+            "KNOWN",
+            "ESTIMATED",
+            "UNKNOWN"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 10,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "category",
+        "amount_minor",
+        "currency",
+        "basis",
+        "status",
+        "evidence_ids"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "UNKNOWN"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "amount_minor": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "amount_minor": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "TripStop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stop_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "enum": [
+            "VISIT",
+            "MEAL",
+            "REST"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "place_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlaceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "environment": {
+          "enum": [
+            "INDOOR",
+            "OUTDOOR",
+            "MIXED",
+            "UNKNOWN"
+          ]
+        },
+        "start_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Cost"
+          },
+          "minItems": 0,
+          "maxItems": 10
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "recommendation_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 20,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "stop_id",
+        "kind",
+        "label",
+        "place_ref",
+        "environment",
+        "start_at",
+        "end_at",
+        "costs",
+        "evidence_ids",
+        "recommendation_evidence_ids"
+      ]
+    },
+    "RouteLeg": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "leg_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "from_stop_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "to_stop_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "mode": {
+          "enum": [
+            "walk",
+            "public_transit",
+            "taxi"
+          ]
+        },
+        "duration_minutes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1440
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distance_meters": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "VERIFIED",
+            "UNKNOWN",
+            "CONFLICT",
+            "NOT_CHECKED"
+          ]
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Cost"
+          },
+          "minItems": 0,
+          "maxItems": 5
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 10,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "leg_id",
+        "from_stop_id",
+        "to_stop_id",
+        "mode",
+        "duration_minutes",
+        "distance_meters",
+        "status",
+        "costs",
+        "evidence_ids"
+      ]
+    },
+    "TripDay": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "day_index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "stops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TripStop"
+          },
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "route_legs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RouteLeg"
+          },
+          "minItems": 0,
+          "maxItems": 11
+        }
+      },
+      "required": [
+        "day_index",
+        "date",
+        "stops",
+        "route_legs"
+      ]
+    },
+    "CostSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "known_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "estimated_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown_item_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "const": "CNY"
+        },
+        "basis": {
+          "const": "PER_PERSON"
+        }
+      },
+      "required": [
+        "known_minor",
+        "estimated_minor",
+        "unknown_item_count",
+        "currency",
+        "basis"
+      ]
+    },
+    "Itinerary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "p0.v1"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "requirements": {
+          "$ref": "#/$defs/TripRequirements"
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TripDay"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "cost_summary": {
+          "$ref": "#/$defs/CostSummary"
+        },
+        "data_origin": {
+          "enum": [
+            "REAL",
+            "FIXTURE"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "title",
+        "requirements",
+        "days",
+        "cost_summary",
+        "data_origin"
+      ]
+    },
+    "Issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "issue_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "axis": {
+          "enum": [
+            "STRUCTURE",
+            "FACT"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "ERROR",
+            "WARNING",
+            "INFO"
+          ]
+        },
+        "rule_code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^/"
+          },
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 20,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "issue_id",
+        "axis",
+        "severity",
+        "rule_code",
+        "paths",
+        "message",
+        "evidence_ids"
+      ]
+    },
+    "VerificationReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "report_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "engine_version": {
+          "const": "p0.v1"
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "structure_status": {
+          "enum": [
+            "PASS",
+            "WARN",
+            "FAIL"
+          ]
+        },
+        "fact_status": {
+          "enum": [
+            "VERIFIED",
+            "PARTIAL",
+            "UNKNOWN",
+            "CONFLICT"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "minItems": 0,
+          "maxItems": 200
+        },
+        "unverified_items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "cost_summary": {
+          "$ref": "#/$defs/CostSummary"
+        }
+      },
+      "required": [
+        "report_id",
+        "engine_version",
+        "checked_at",
+        "structure_status",
+        "fact_status",
+        "issues",
+        "unverified_items",
+        "cost_summary"
+      ]
+    },
+    "TripRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trip_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_run_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "submission_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "itinerary": {
+          "$ref": "#/$defs/Itinerary"
+        },
+        "verification_report": {
+          "$ref": "#/$defs/VerificationReport"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "trip_id",
+        "revision",
+        "source_run_id",
+        "submission_key",
+        "itinerary",
+        "verification_report",
+        "created_at"
+      ]
+    },
+    "Proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proposal_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "trip_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "base_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_run_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "enum": [
+            "READY",
+            "CONFIRMED",
+            "EXPIRED",
+            "REJECTED"
+          ]
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "impact_days": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "itinerary": {
+          "$ref": "#/$defs/Itinerary"
+        },
+        "verification_report": {
+          "$ref": "#/$defs/VerificationReport"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confirmed_revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "proposal_id",
+        "trip_id",
+        "base_revision",
+        "source_run_id",
+        "status",
+        "content_hash",
+        "impact_days",
+        "itinerary",
+        "verification_report",
+        "expires_at",
+        "confirmed_revision"
+      ]
+    },
+    "SubtaskDelegation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "parent_run_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "subtask_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "execution_epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "agent_role": {
+          "enum": [
+            "WEB_RESEARCH",
+            "RAG_RESEARCH",
+            "PLANNING"
+          ]
+        },
+        "agent_instance_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "phase": {
+          "enum": [
+            "RESEARCH",
+            "INITIAL",
+            "FINAL"
+          ]
+        },
+        "requirements_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "base_revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "task_description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "input_ref": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "policy_ref": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "retrieval_scope_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget_ref": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "deadline_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "output_schema_version": {
+          "const": "p0.v1"
+        }
+      },
+      "required": [
+        "parent_run_id",
+        "subtask_id",
+        "attempt",
+        "execution_epoch",
+        "agent_role",
+        "agent_instance_id",
+        "phase",
+        "requirements_version",
+        "base_revision",
+        "task_description",
+        "input_ref",
+        "policy_ref",
+        "retrieval_scope_ref",
+        "budget_ref",
+        "deadline_at",
+        "output_schema_version"
+      ]
+    },
+    "SubtaskResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subtask_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "execution_epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "requirements_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "SUCCEEDED",
+            "PARTIAL",
+            "FAILED",
+            "TIMED_OUT",
+            "CANCELLED"
+          ]
+        },
+        "output_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "missing_items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ToolError"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "usage": {
+          "$ref": "#/$defs/Usage"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "subtask_id",
+        "attempt",
+        "execution_epoch",
+        "requirements_version",
+        "status",
+        "output_ref",
+        "evidence_ids",
+        "missing_items",
+        "conflicts",
+        "error",
+        "usage",
+        "started_at",
+        "finished_at"
+      ]
+    }
+  }
+}

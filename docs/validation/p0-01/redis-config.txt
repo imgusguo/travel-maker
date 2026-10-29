@@ -1,0 +1,6 @@
+appendonly
+yes
+maxmemory-policy
+noeviction
+maxmemory
+134217728

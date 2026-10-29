@@ -1,0 +1,112 @@
+{
+  "scenario": "isolated-backend-address-change",
+  "result": "PASS",
+  "timestamp_utc": "2026-10-29T15:07:25.461630+00:00",
+  "real_application_test": false,
+  "request_target": "/api/dns/probe%2Fkeep?tag=first&tag=second&encoded=a%2Fb%20c&empty=&plus=a+b",
+  "recovery_window_seconds": 15,
+  "frontend_image": "travel-maker-frontend:p0-01",
+  "fixture_image": "travel-maker-backend:p0-01",
+  "temporary_network": "tm-r01-c4cd33a92fa8",
+  "temporary_containers": [
+    "tm-r01-c4cd33a92fa8-old",
+    "tm-r01-c4cd33a92fa8-new",
+    "tm-r01-c4cd33a92fa8-frontend"
+  ],
+  "restart_or_reload_commands_sent": 0,
+  "attempts": [
+    {
+      "http_status": 200,
+      "body": {
+        "data_origin": "FIXTURE",
+        "business_end_to_end": false,
+        "instance": "new",
+        "request_target": "/api/dns/probe%2Fkeep?tag=first&tag=second&encoded=a%2Fb%20c&empty=&plus=a+b"
+      },
+      "elapsed_ms_from_direct_ready": 32.0
+    }
+  ],
+  "published_ports": {
+    "80/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "4358"
+      }
+    ]
+  },
+  "proxy_url": "http://127.0.0.1:4358/api/dns/probe%2Fkeep?tag=first&tag=second&encoded=a%2Fb%20c&empty=&plus=a+b",
+  "initial_proxy": {
+    "http_status": 200,
+    "body": {
+      "data_origin": "FIXTURE",
+      "business_end_to_end": false,
+      "instance": "old",
+      "request_target": "/api/dns/probe%2Fkeep?tag=first&tag=second&encoded=a%2Fb%20c&empty=&plus=a+b"
+    }
+  },
+  "nginx_version": "nginx version: nginx/1.28.0",
+  "nginx_config_check": {
+    "exit_code": 0,
+    "output": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+  },
+  "config_sha256": {
+    "source": "60ed4fcfdc0016366a67e77fe501fdb764573f7f691e275afa3252a0357151fa",
+    "running_container": "60ed4fcfdc0016366a67e77fe501fdb764573f7f691e275afa3252a0357151fa"
+  },
+  "frontend_before": {
+    "image": "sha256:fd7c477c6326eeb2ab3c4815e0212ee8b41c9457d0f79eb064402b8f6dfe7b5e",
+    "started_at": "2026-10-29T15:07:26.550961583Z",
+    "pid": 8507,
+    "restart_count": 0
+  },
+  "nginx_processes_before": "PID                 PPID                COMMAND\n8507                8482                nginx: master process nginx -g daemon off;\n8563                8507                nginx: worker process\n8564                8507                nginx: worker process\n8565                8507                nginx: worker process\n8566                8507                nginx: worker process\n8567                8507                nginx: worker process\n8568                8507                nginx: worker process\n8569                8507                nginx: worker process\n8570                8507                nginx: worker process\n8571                8507                nginx: worker process\n8572                8507                nginx: worker process\n8573                8507                nginx: worker process\n8574                8507                nginx: worker process\n8575                8507                nginx: worker process\n8576                8507                nginx: worker process\n8577                8507                nginx: worker process\n8578                8507                nginx: worker process",
+  "old_ip": "172.24.0.2",
+  "new_ip": "172.24.0.4",
+  "direct_service_name": {
+    "exit_code": 0,
+    "http_status": 200,
+    "body": {
+      "data_origin": "FIXTURE",
+      "business_end_to_end": false,
+      "instance": "new",
+      "request_target": "/api/dns/probe%2Fkeep?tag=first&tag=second&encoded=a%2Fb%20c&empty=&plus=a+b"
+    }
+  },
+  "direct_ready_ms_after_removal": 797.0,
+  "recovery_ms_from_direct_ready": 32.0,
+  "recovery_ms_from_old_removal": 829.0,
+  "recovered_proxy": {
+    "http_status": 200,
+    "body": {
+      "data_origin": "FIXTURE",
+      "business_end_to_end": false,
+      "instance": "new",
+      "request_target": "/api/dns/probe%2Fkeep?tag=first&tag=second&encoded=a%2Fb%20c&empty=&plus=a+b"
+    },
+    "elapsed_ms_from_direct_ready": 32.0
+  },
+  "stable_followup_successes": 3,
+  "frontend_after": {
+    "image": "sha256:fd7c477c6326eeb2ab3c4815e0212ee8b41c9457d0f79eb064402b8f6dfe7b5e",
+    "started_at": "2026-10-29T15:07:26.550961583Z",
+    "pid": 8507,
+    "restart_count": 0
+  },
+  "nginx_processes_after": "PID                 PPID                COMMAND\n8507                8482                nginx: master process nginx -g daemon off;\n8563                8507                nginx: worker process\n8564                8507                nginx: worker process\n8565                8507                nginx: worker process\n8566                8507                nginx: worker process\n8567                8507                nginx: worker process\n8568                8507                nginx: worker process\n8569                8507                nginx: worker process\n8570                8507                nginx: worker process\n8571                8507                nginx: worker process\n8572                8507                nginx: worker process\n8573                8507                nginx: worker process\n8574                8507                nginx: worker process\n8575                8507                nginx: worker process\n8576                8507                nginx: worker process\n8577                8507                nginx: worker process\n8578                8507                nginx: worker process",
+  "path_and_query_preserved": true,
+  "cleanup": [
+    {
+      "resource": "tm-r01-c4cd33a92fa8-new",
+      "exit_code": 0
+    },
+    {
+      "resource": "tm-r01-c4cd33a92fa8-frontend",
+      "exit_code": 0
+    },
+    {
+      "resource": "tm-r01-c4cd33a92fa8",
+      "exit_code": 0
+    }
+  ],
+  "cleanup_complete": true
+}

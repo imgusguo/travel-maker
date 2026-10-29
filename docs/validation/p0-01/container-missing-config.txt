@@ -1,0 +1,4 @@
+ Container travel-maker-backend-run-d4a066342f6d Creating 
+ Container travel-maker-backend-run-d4a066342f6d Created 
+Invalid or missing configuration fields: database_url
+

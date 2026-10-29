@@ -1,0 +1,302 @@
+{
+  "git_repository": false,
+  "original_files": 12,
+  "files": [
+    {
+      "path": "README.md",
+      "status": "modified",
+      "before_sha256": "2299a9bc2c7ed4fe49e4f32f6b9c18e985096012a88f853fbbc45840d8a4b42c",
+      "after_sha256": "17114a090ea10f1e986dce3adcbce77a0dd2efff147e5644871ac0b03300bf41"
+    },
+    {
+      "path": "docs/01-初版设计方案.md",
+      "status": "unchanged",
+      "before_sha256": "255110808a9116eb908e8087d61f58b021dbaf728f2e875a688a98e41b8951f8",
+      "after_sha256": "255110808a9116eb908e8087d61f58b021dbaf728f2e875a688a98e41b8951f8"
+    },
+    {
+      "path": "docs/02-开发路线与验收.md",
+      "status": "unchanged",
+      "before_sha256": "263ea6225a94d9046cc60cdddadd49fd3d9ca90fef7a84deb195517e31c2b206",
+      "after_sha256": "263ea6225a94d9046cc60cdddadd49fd3d9ca90fef7a84deb195517e31c2b206"
+    },
+    {
+      "path": "docs/03-Agent执行与岗位能力设计.md",
+      "status": "unchanged",
+      "before_sha256": "db874b123d035d6f82dfacecac99b81f9e6169039b067ae09c4470e62f561b17",
+      "after_sha256": "db874b123d035d6f82dfacecac99b81f9e6169039b067ae09c4470e62f561b17"
+    },
+    {
+      "path": "docs/04-外部依赖与开发准入.md",
+      "status": "modified",
+      "before_sha256": "104de135909638ba622b310a9daed6831ecfb304915477d9615c6c4419f8c19e",
+      "after_sha256": "0873f4bcb791feed28fcf399d269ec77696be820411bea35797a3e2325401ad5"
+    },
+    {
+      "path": "docs/05-开发里程碑与进度追踪.md",
+      "status": "modified",
+      "before_sha256": "66ea2bf811786ce69f54679547a22a0ec902a49d884d67f2cb2fbfc5de688f88",
+      "after_sha256": "7e50a9631d0ceabd8f303d34e2105d48ed088bf119f100559a8cb322e995dbd5"
+    },
+    {
+      "path": "docs/06-对话记忆与精选资源入库.md",
+      "status": "unchanged",
+      "before_sha256": "9d95ae0cfbade2fa6a40a45ed8b45b67ac8c2e1ee1e5daa3e903a0564657fc79",
+      "after_sha256": "9d95ae0cfbade2fa6a40a45ed8b45b67ac8c2e1ee1e5daa3e903a0564657fc79"
+    },
+    {
+      "path": "docs/07-P0实施规格与固定样例.md",
+      "status": "unchanged",
+      "before_sha256": "0eff59124f5d7e6309c2e46d16149a48ef46400eb7c690bb4f886036afbf9bd3",
+      "after_sha256": "0eff59124f5d7e6309c2e46d16149a48ef46400eb7c690bb4f886036afbf9bd3"
+    },
+    {
+      "path": "docs/validation/P0-00-规格校验记录.md",
+      "status": "unchanged",
+      "before_sha256": "1718de2d1bc3cc68c8392d834956cbce285e01c92a40cd4b33745a89f4d2db19",
+      "after_sha256": "1718de2d1bc3cc68c8392d834956cbce285e01c92a40cd4b33745a89f4d2db19"
+    },
+    {
+      "path": "docs/validation/verify_p0_contracts.py",
+      "status": "unchanged",
+      "before_sha256": "58d6fce313a75ecd0fb1645ee0f1268fcf976da9beb8a3a66379b17ecc5874d0",
+      "after_sha256": "58d6fce313a75ecd0fb1645ee0f1268fcf976da9beb8a3a66379b17ecc5874d0"
+    },
+    {
+      "path": "contracts/p0.schema.json",
+      "status": "unchanged",
+      "before_sha256": "ebb95a0c137ed01e7616d891d8dc94c0570f95c4fde7f829b21635f94774ad3e",
+      "after_sha256": "ebb95a0c137ed01e7616d891d8dc94c0570f95c4fde7f829b21635f94774ad3e"
+    },
+    {
+      "path": "contracts/fixtures/p0-cases.json",
+      "status": "unchanged",
+      "before_sha256": "a4158458d60f476ebdf16ab14364612de2001845ba48b8675daf1f8b5ede7c08",
+      "after_sha256": "a4158458d60f476ebdf16ab14364612de2001845ba48b8675daf1f8b5ede7c08"
+    },
+    {
+      "path": ".dockerignore",
+      "status": "added"
+    },
+    {
+      "path": ".env.example",
+      "status": "added"
+    },
+    {
+      "path": ".gitignore",
+      "status": "added"
+    },
+    {
+      "path": "compose.yaml",
+      "status": "added"
+    },
+    {
+      "path": "backend/.python-version",
+      "status": "added"
+    },
+    {
+      "path": "backend/alembic.ini",
+      "status": "added"
+    },
+    {
+      "path": "backend/Dockerfile",
+      "status": "added"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "status": "added"
+    },
+    {
+      "path": "backend/uv.lock",
+      "status": "added"
+    },
+    {
+      "path": "docs/08-本地开发与Compose运行.md",
+      "status": "added"
+    },
+    {
+      "path": "frontend/.node-version",
+      "status": "added"
+    },
+    {
+      "path": "frontend/Dockerfile",
+      "status": "added"
+    },
+    {
+      "path": "frontend/index.html",
+      "status": "added"
+    },
+    {
+      "path": "frontend/nginx.conf",
+      "status": "added"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "status": "added"
+    },
+    {
+      "path": "frontend/package.json",
+      "status": "added"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "status": "added"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "status": "added"
+    },
+    {
+      "path": "scripts/setup-local.ps1",
+      "status": "added"
+    },
+    {
+      "path": "scripts/verify-runtime.ps1",
+      "status": "added"
+    },
+    {
+      "path": "backend/app/config.py",
+      "status": "added"
+    },
+    {
+      "path": "backend/app/health.py",
+      "status": "added"
+    },
+    {
+      "path": "backend/app/main.py",
+      "status": "added"
+    },
+    {
+      "path": "backend/app/resources.py",
+      "status": "added"
+    },
+    {
+      "path": "backend/app/serve.py",
+      "status": "added"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "status": "added"
+    },
+    {
+      "path": "backend/migrations/env.py",
+      "status": "added"
+    },
+    {
+      "path": "backend/migrations/script.py.mako",
+      "status": "added"
+    },
+    {
+      "path": "backend/tests/test_config.py",
+      "status": "added"
+    },
+    {
+      "path": "backend/tests/test_health_integration.py",
+      "status": "added"
+    },
+    {
+      "path": "backend/migrations/versions/0001_baseline.py",
+      "status": "added"
+    },
+    {
+      "path": "docs/implementation-reports/P0-01-实施报告.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/compose-healthy.png",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/compose-redis-unavailable.png",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/container-missing-config.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/dev-api-unavailable.png",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/dev-healthy.png",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/final-services.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/frontend-build.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/frontend-dependencies.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/frontend-typecheck.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/image-digests.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/isolation-check.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/migration.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/npm-audit.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/openapi.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/p0-00-regression.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/pytest.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/python-environment.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/redis-config.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/runtime-command.txt",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/runtime-verification.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/secret-scan.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/validation/p0-01/workspace-change-inventory.json",
+      "status": "added"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "status": "added"
+    },
+    {
+      "path": "frontend/src/style.css",
+      "status": "added"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "before_name_image_ports": {
+    "bd-k01-evidence-milvus-1": [
+      "milvusdb/milvus:v3.0.2",
+      ""
+    ],
+    "bd-agent-redis-redis-1": [
+      "redis:7.4-alpine",
+      "127.0.0.1:16379->6379/tcp"
+    ],
+    "bd-agent-local-postgres-1": [
+      "postgres:16",
+      "127.0.0.1:15432->5432/tcp"
+    ],
+    "zhanggui-minio": [
+      "zhanggui-minio:RELEASE.2025-10-15T17-29-55Z",
+      "127.0.0.1:9000-9001->9000-9001/tcp"
+    ],
+    "zhanggui-mongo": [
+      "mongo:8.0",
+      "127.0.0.1:27017->27017/tcp"
+    ],
+    "milvus-standalone": [
+      "milvusdb/milvus:v3.0.2",
+      ""
+    ]
+  },
+  "after_name_image_ports": {
+    "bd-k01-evidence-milvus-1": [
+      "milvusdb/milvus:v3.0.2",
+      ""
+    ],
+    "bd-agent-redis-redis-1": [
+      "redis:7.4-alpine",
+      "127.0.0.1:16379->6379/tcp"
+    ],
+    "bd-agent-local-postgres-1": [
+      "postgres:16",
+      "127.0.0.1:15432->5432/tcp"
+    ],
+    "zhanggui-minio": [
+      "zhanggui-minio:RELEASE.2025-10-15T17-29-55Z",
+      "127.0.0.1:9000-9001->9000-9001/tcp"
+    ],
+    "zhanggui-mongo": [
+      "mongo:8.0",
+      "127.0.0.1:27017->27017/tcp"
+    ],
+    "milvus-standalone": [
+      "milvusdb/milvus:v3.0.2",
+      ""
+    ]
+  },
+  "note": "Restart counters/status of existing unhealthy services may change independently; no commands mutated these services."
+}

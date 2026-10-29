@@ -1,0 +1,107 @@
+{
+  "scenario": "isolated-backend-address-change",
+  "result": "FAIL",
+  "timestamp_utc": "2026-10-29T15:07:16.101230+00:00",
+  "real_application_test": false,
+  "request_target": "/api/dns/probe%2Fkeep?tag=first&tag=second&encoded=a%2Fb%20c&empty=&plus=a+b",
+  "recovery_window_seconds": 15,
+  "frontend_image": "travel-maker-frontend:r01-static-control",
+  "fixture_image": "travel-maker-backend:p0-01",
+  "temporary_network": "tm-r01-884ef2a29684",
+  "temporary_containers": [
+    "tm-r01-884ef2a29684-old",
+    "tm-r01-884ef2a29684-new",
+    "tm-r01-884ef2a29684-frontend"
+  ],
+  "restart_or_reload_commands_sent": 0,
+  "attempts": [
+    {
+      "http_status": 504,
+      "body": "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.28.0</center>\r\n</body>\r\n</html>\r\n",
+      "elapsed_ms_from_direct_ready": 3031.0
+    },
+    {
+      "http_status": 504,
+      "body": "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.28.0</center>\r\n</body>\r\n</html>\r\n",
+      "elapsed_ms_from_direct_ready": 6250.0
+    },
+    {
+      "http_status": 504,
+      "body": "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.28.0</center>\r\n</body>\r\n</html>\r\n",
+      "elapsed_ms_from_direct_ready": 9485.0
+    },
+    {
+      "http_status": 504,
+      "body": "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.28.0</center>\r\n</body>\r\n</html>\r\n",
+      "elapsed_ms_from_direct_ready": 12703.0
+    },
+    {
+      "http_status": null,
+      "error": "TimeoutError",
+      "elapsed_ms_from_direct_ready": 15047.0
+    }
+  ],
+  "published_ports": {
+    "80/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "4316"
+      }
+    ]
+  },
+  "proxy_url": "http://127.0.0.1:4316/api/dns/probe%2Fkeep?tag=first&tag=second&encoded=a%2Fb%20c&empty=&plus=a+b",
+  "initial_proxy": {
+    "http_status": 200,
+    "body": {
+      "data_origin": "FIXTURE",
+      "business_end_to_end": false,
+      "instance": "old",
+      "request_target": "/api/dns/probe%2Fkeep?tag=first&tag=second&encoded=a%2Fb%20c&empty=&plus=a+b"
+    }
+  },
+  "nginx_version": "nginx version: nginx/1.28.0",
+  "nginx_config_check": {
+    "exit_code": 0,
+    "output": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+  },
+  "config_sha256": {
+    "source": "5a643d1058d73bd7cf597192b2f46d3a3594b39c5546d29a1dbc8ec342ebe249",
+    "running_container": "5a643d1058d73bd7cf597192b2f46d3a3594b39c5546d29a1dbc8ec342ebe249"
+  },
+  "frontend_before": {
+    "image": "sha256:9b36c38819e5f859a6b868d007fe9e81128b4cabfe265b875e7de04ff47ced0d",
+    "started_at": "2026-10-29T15:07:17.222835961Z",
+    "pid": 7868,
+    "restart_count": 0
+  },
+  "nginx_processes_before": "PID                 PPID                COMMAND\n7868                7843                nginx: master process nginx -g daemon off;\n7923                7868                nginx: worker process\n7924                7868                nginx: worker process\n7925                7868                nginx: worker process\n7926                7868                nginx: worker process\n7927                7868                nginx: worker process\n7928                7868                nginx: worker process\n7929                7868                nginx: worker process\n7930                7868                nginx: worker process\n7931                7868                nginx: worker process\n7932                7868                nginx: worker process\n7933                7868                nginx: worker process\n7934                7868                nginx: worker process\n7935                7868                nginx: worker process\n7936                7868                nginx: worker process\n7937                7868                nginx: worker process\n7938                7868                nginx: worker process",
+  "old_ip": "172.23.0.2",
+  "new_ip": "172.23.0.4",
+  "direct_service_name": {
+    "exit_code": 0,
+    "http_status": 200,
+    "body": {
+      "data_origin": "FIXTURE",
+      "business_end_to_end": false,
+      "instance": "new",
+      "request_target": "/api/dns/probe%2Fkeep?tag=first&tag=second&encoded=a%2Fb%20c&empty=&plus=a+b"
+    }
+  },
+  "direct_ready_ms_after_removal": 2281.0,
+  "error": "AssertionError: Proxy did not recover within 15s after direct service success",
+  "cleanup": [
+    {
+      "resource": "tm-r01-884ef2a29684-new",
+      "exit_code": 0
+    },
+    {
+      "resource": "tm-r01-884ef2a29684-frontend",
+      "exit_code": 0
+    },
+    {
+      "resource": "tm-r01-884ef2a29684",
+      "exit_code": 0
+    }
+  ],
+  "cleanup_complete": true
+}

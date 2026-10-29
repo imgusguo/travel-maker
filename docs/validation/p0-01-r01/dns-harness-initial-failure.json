@@ -1,0 +1,34 @@
+{
+  "scenario": "isolated-backend-address-change",
+  "result": "FAIL",
+  "timestamp_utc": "2026-10-29T15:05:49.150030+00:00",
+  "real_application_test": false,
+  "request_target": "/api/dns/probe%2Fkeep?tag=first&tag=second&encoded=a%2Fb%20c&empty=&plus=a+b",
+  "recovery_window_seconds": 15,
+  "frontend_image": "sha256:c15d45846b6d7c4978ca8bd8cca3c0fa532b85daaa98d118442f442e22054f33",
+  "fixture_image": "travel-maker-backend:p0-01",
+  "temporary_network": "tm-r01-f969192cf09e",
+  "temporary_containers": [
+    "tm-r01-f969192cf09e-old",
+    "tm-r01-f969192cf09e-new",
+    "tm-r01-f969192cf09e-frontend"
+  ],
+  "restart_or_reload_commands_sent": 0,
+  "attempts": [],
+  "error": "IndexError: list index out of range",
+  "cleanup": [
+    {
+      "resource": "tm-r01-f969192cf09e-frontend",
+      "exit_code": 0
+    },
+    {
+      "resource": "tm-r01-f969192cf09e-old",
+      "exit_code": 0
+    },
+    {
+      "resource": "tm-r01-f969192cf09e",
+      "exit_code": 0
+    }
+  ],
+  "cleanup_complete": true
+}

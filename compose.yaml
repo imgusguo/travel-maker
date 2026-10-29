@@ -1,0 +1,69 @@
+name: travel-maker
+services:
+  postgres:
+    image: postgres:16.13-alpine3.23
+    container_name: travel-maker-postgres
+    environment:
+      POSTGRES_USER: travel_maker
+      POSTGRES_DB: travel_maker
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/setup-local.ps1 first}
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U travel_maker -d travel_maker"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+  redis:
+    image: redis:7.4.8-alpine3.21
+    container_name: travel-maker-redis
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Run scripts/setup-local.ps1 first}
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?Run scripts/setup-local.ps1 first}
+    command: ["sh", "-c", "umask 077; printf 'requirepass %s\n' \"$$REDIS_PASSWORD\" > /tmp/redis-auth.conf; exec redis-server /tmp/redis-auth.conf --appendonly yes --maxmemory 128mb --maxmemory-policy noeviction"]
+    ports: ["127.0.0.1:56379:6379"]
+    volumes: ["redisdata:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+  backend:
+    profiles: ["full"]
+    image: travel-maker-backend:p0-01
+    container_name: travel-maker-backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: development
+      DATA_MODE: REAL
+      FRONTEND_ORIGIN: http://localhost:8080
+      DATABASE_URL: postgresql+psycopg://travel_maker:${POSTGRES_PASSWORD:?Run setup}@postgres:5432/travel_maker
+      REDIS_URL: redis://:${REDIS_PASSWORD:?Run setup}@redis:6379/0
+    ports: ["127.0.0.1:18000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health/ready', timeout=5)"]
+      interval: 5s
+      timeout: 6s
+      retries: 12
+  frontend:
+    profiles: ["full"]
+    image: travel-maker-frontend:p0-01
+    container_name: travel-maker-frontend
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports: ["127.0.0.1:8080:80"]
+    depends_on:
+      backend: { condition: service_healthy }
+volumes:
+  pgdata:
+    name: travel-maker-pgdata
+  redisdata:
+    name: travel-maker-redisdata
