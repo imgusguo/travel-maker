@@ -1,0 +1,10 @@
+{
+  "scope": "real HTTP auth fixture; not planning or production acceptance",
+  "base_url": "http://localhost:5173",
+  "observations": [],
+  "created_users": [],
+  "cleanup_complete": true,
+  "result": "FAIL",
+  "deleted_owned_redis_keys": 0,
+  "shared_ip_rate_counters": "retained until their normal TTL; never reset shared quotas"
+}

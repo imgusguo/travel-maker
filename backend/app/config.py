@@ -3,8 +3,8 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
-from pydantic import Field, SecretStr, ValidationError, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import Field, SecretStr, ValidationError, field_validator, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict, SettingsError
 from sqlalchemy.engine import make_url
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,6 +25,26 @@ class Settings(BaseSettings):
     redis_url: SecretStr
     dependency_timeout_seconds: float = Field(default=2, ge=0.2, le=10)
     postgres_query_timeout: int = Field(default=2000, ge=100, le=10000)
+    session_absolute_seconds: int = Field(default=604800, ge=1, le=604800)
+    session_idle_seconds: int = Field(default=1800, ge=1, le=1800)
+    cookie_secure: bool = False
+    allowed_origins: list[str] | None = None
+
+    @property
+    def browser_origins(self):
+        return self.allowed_origins if self.allowed_origins is not None else [self.frontend_origin]
+
+    @model_validator(mode="after")
+    def authentication_policy(self):
+        if not self.browser_origins or len(set(self.browser_origins)) != len(self.browser_origins):
+            raise ValueError("Exact unique origins required")
+        for origin in self.browser_origins:
+            self.exact_origin(origin)
+        if self.app_env == "production" and (
+            not self.cookie_secure or any(not origin.startswith("https://") for origin in self.browser_origins)
+        ):
+            raise ValueError("Production requires secure cookies and HTTPS origins")
+        return self
 
     @field_validator("database_url")
     @classmethod
@@ -83,5 +103,7 @@ def load_settings() -> Settings:
     try:
         return Settings(_env_file=env_file, _env_file_encoding="utf-8")
     except ValidationError as exc:
-        fields = sorted({str(item["loc"][0]) for item in exc.errors()})
+        fields = sorted({str(item["loc"][0]) if item["loc"] else "authentication_policy" for item in exc.errors()})
         raise ConfigurationError("Invalid or missing configuration fields: " + ", ".join(fields)) from None
+    except SettingsError:
+        raise ConfigurationError("Invalid configuration encoding") from None

@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -42,5 +43,8 @@ def pytest_sessionfinish(session, exitstatus):
     path.write_text(json.dumps({'pytest_exit':int(exitstatus),'real_postgresql':True,
         'migration_runs':MIGRATIONS,'created_databases':CREATED,'cleaned_databases':CLEANED,
         'cleanup_complete':sorted(CREATED)==sorted(CLEANED),'tests':REPORTS,'concurrency':RACES,
-        'review_result_references':REFERENCE_RESULTS,'schema':SCHEMA},
+        'review_result_references':REFERENCE_RESULTS,
+        'authentication_cleanup':getattr(sys.modules.get('tests.test_auth'), 'AUTH_RESULTS', []),
+        'authentication_observations':getattr(sys.modules.get('tests.test_auth'), 'AUTH_OBSERVATIONS', []),
+        'schema':SCHEMA},
         ensure_ascii=False,indent=2,default=str)+'\n',encoding='utf-8')

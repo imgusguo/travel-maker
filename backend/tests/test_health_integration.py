@@ -30,7 +30,9 @@ def test_real_health_and_cors():
         assert response.headers["access-control-allow-origin"] == settings.frontend_origin
         response = client.get("/api/health/live", headers={"Origin": "https://untrusted.example"})
         assert "access-control-allow-origin" not in response.headers
-        assert set(client.get("/openapi.json").json()["paths"]) == {"/api/health/live", "/api/health/ready"}
+        assert set(client.get("/openapi.json").json()["paths"]) == {
+            "/api/health/live", "/api/health/ready", "/api/auth/register",
+            "/api/auth/login", "/api/auth/logout", "/api/me", "/api/me/password"}
 
 
 @pytest.mark.parametrize("dependency", ["postgresql", "redis"])

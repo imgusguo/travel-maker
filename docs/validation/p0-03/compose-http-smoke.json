@@ -1,0 +1,100 @@
+{
+  "scope": "real HTTP auth fixture; not planning or production acceptance",
+  "base_url": "http://localhost:8080",
+  "observations": [
+    {
+      "operation": "initial unauthenticated",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "operation": "/api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "operation": "/api/auth/login",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "operation": "/api/me",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "operation": "/api/auth/login",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "operation": "valid session survives actual API restart",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "operation": "/api/me/password",
+      "expected": 403,
+      "actual": 403
+    },
+    {
+      "operation": "/api/me/password",
+      "expected": 204,
+      "actual": 204
+    },
+    {
+      "operation": "current old cookie invalid after change",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "operation": "other old session invalid after change",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "operation": "/api/auth/login",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "operation": "/api/auth/logout",
+      "expected": 204,
+      "actual": 204
+    },
+    {
+      "operation": "restored Redis snapshot rejected",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "operation": "durable revocation survives actual API restart",
+      "expected": 401,
+      "actual": 401
+    },
+    {
+      "operation": "spoofed forwarding headers do not authenticate",
+      "expected": 401,
+      "actual": 401
+    }
+  ],
+  "created_users": [
+    "035cf6d4-9de8-4000-9a96-0a289dc7fe2a"
+  ],
+  "cleanup_complete": true,
+  "api_restarts": [
+    {
+      "before_pid": 54971,
+      "after_pid": 55989,
+      "changed": true
+    },
+    {
+      "before_pid": 55989,
+      "after_pid": 56811,
+      "changed": true
+    }
+  ],
+  "result": "PASS",
+  "deleted_owned_redis_keys": 5,
+  "shared_ip_rate_counters": "retained until their normal TTL; never reset shared quotas"
+}

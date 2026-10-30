@@ -1,0 +1,110 @@
+{
+  "business_row_counts": {
+    "auth_sessions": 0,
+    "change_proposals": 0,
+    "context_snapshots": 0,
+    "conversation_messages": 0,
+    "evidence_items": 0,
+    "idempotency_records": 0,
+    "run_artifacts": 0,
+    "run_events": 0,
+    "runs": 0,
+    "threads": 0,
+    "trip_revisions": 0,
+    "trips": 0,
+    "usage_records": 0,
+    "user_memories": 0,
+    "users": 0
+  },
+  "migration": "0003_run_result_source",
+  "leftover_test_databases": [],
+  "leftover_auth_test_keys": 0,
+  "leftover_auth_test_acl_users": 0,
+  "temporary_local_listeners": {
+    "8000": false,
+    "5173": false
+  },
+  "protected_files_unchanged": {
+    "backend/migrations/versions/0001_baseline.py": true,
+    "backend/migrations/versions/0002_p0_persistence.py": true,
+    "backend/migrations/versions/0003_run_result_source.py": true,
+    "backend/migrations/p0_02_guards.py": true,
+    "contracts/p0.schema.json": true,
+    "contracts/fixtures/p0-cases.json": true,
+    "frontend/nginx.conf": true,
+    "frontend/vite.config.ts": true
+  },
+  "runtime_sources": {
+    "backend/app/auth/__init__.py": {
+      "workspace_sha256": "e816e6043f5a776fc230b435384adab162ff73a2f4e4eb6b924913c487611067",
+      "container_sha256": "e816e6043f5a776fc230b435384adab162ff73a2f4e4eb6b924913c487611067",
+      "same": true
+    },
+    "backend/app/auth/limits.py": {
+      "workspace_sha256": "d8d996c767c8bfdc6af87d1190416e477bd9479c2e0f3626a164a6407fc008bf",
+      "container_sha256": "d8d996c767c8bfdc6af87d1190416e477bd9479c2e0f3626a164a6407fc008bf",
+      "same": true
+    },
+    "backend/app/auth/routes.py": {
+      "workspace_sha256": "8565cdb4f88fed9cebe600423544d12f0506ddd4d67280c9579462c7f48843d8",
+      "container_sha256": "8565cdb4f88fed9cebe600423544d12f0506ddd4d67280c9579462c7f48843d8",
+      "same": true
+    },
+    "backend/app/auth/security.py": {
+      "workspace_sha256": "ddb8f4b52ef622ec61ea3b0a070ec322fca7c68897a881ef9e357617fd1ddb67",
+      "container_sha256": "ddb8f4b52ef622ec61ea3b0a070ec322fca7c68897a881ef9e357617fd1ddb67",
+      "same": true
+    },
+    "backend/app/auth/service.py": {
+      "workspace_sha256": "52f51391898383c53be36a8af7e451f6d59123d81e9d9151bbd339f29aa650c4",
+      "container_sha256": "52f51391898383c53be36a8af7e451f6d59123d81e9d9151bbd339f29aa650c4",
+      "same": true
+    },
+    "backend/app/main.py": {
+      "workspace_sha256": "f3c7295b4d7ef178631ca815a91723e95f0d557b02077c6c60eb9005b680e269",
+      "container_sha256": "f3c7295b4d7ef178631ca815a91723e95f0d557b02077c6c60eb9005b680e269",
+      "same": true
+    },
+    "backend/app/config.py": {
+      "workspace_sha256": "c4e8c1c78ed7c246343107eadd5aea1fc3fc7e197dbb3d0f50ed34044bbc2c2a",
+      "container_sha256": "c4e8c1c78ed7c246343107eadd5aea1fc3fc7e197dbb3d0f50ed34044bbc2c2a",
+      "same": true
+    },
+    "backend/app/health.py": {
+      "workspace_sha256": "ea86ce9037c3de850ccd949ca269675b3410e02ed59eed7e95073cbe6f462aaf",
+      "container_sha256": "ea86ce9037c3de850ccd949ca269675b3410e02ed59eed7e95073cbe6f462aaf",
+      "same": true
+    },
+    "backend/app/serve.py": {
+      "workspace_sha256": "a892e09b033b16e93b936c59495aebb51034f2f89779b322d1764e7bfcc59add",
+      "container_sha256": "a892e09b033b16e93b936c59495aebb51034f2f89779b322d1764e7bfcc59add",
+      "same": true
+    }
+  },
+  "independent_test_count": 144,
+  "independent_test_cleanup": true,
+  "independent_auth_cleanup_count": 36,
+  "http_paths": {
+    "local": {
+      "result": "PASS",
+      "cleanup_complete": true,
+      "observations": 15,
+      "changed_api_pids": 2
+    },
+    "vite": {
+      "result": "PASS",
+      "cleanup_complete": true,
+      "observations": 15,
+      "changed_api_pids": 2
+    },
+    "compose": {
+      "result": "PASS",
+      "cleanup_complete": true,
+      "observations": 15,
+      "changed_api_pids": 2
+    }
+  },
+  "git_head": "43cf19d122584d0f91afd3ba09eb7c8f423c3f8a",
+  "staging_empty": true,
+  "result": "PASS"
+}

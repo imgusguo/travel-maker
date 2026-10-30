@@ -1,0 +1,39 @@
+{
+  "final_result": "144 passed; all three HTTP smokes PASS; resources cleaned",
+  "failures": [
+    {
+      "step": "accepted baseline precommit",
+      "result": "diff check failed",
+      "cause": "Frozen generated 0002 SQL contains accepted trailing whitespace",
+      "resolution": "Exact-path .gitattributes preserves historical whitespace; migration never edited; staged scan/check then passed"
+    },
+    {
+      "step": "first focused auth tests",
+      "exit": 1,
+      "passed": 31,
+      "failed": 1,
+      "cause": "Manual CookieJar fixture used an empty domain, so a valid host-scoped deletion did not remove that artificial cookie",
+      "resolution": "Fixture now restores the original host/path; server revocation and deletion response unchanged; no cookie values archived"
+    },
+    {
+      "step": "first Vite smoke helper",
+      "exit": 1,
+      "cause": "Vite startup was mistakenly placed in restart branch instead of initial startup",
+      "resolution": "Start Vite before readiness wait; corrected smoke passed and own processes cleaned"
+    },
+    {
+      "step": "crypto fault injection tests",
+      "exit": 1,
+      "passed": 143,
+      "failed": 1,
+      "runs": 2,
+      "cause": "argon2 PasswordHasher instance hash attribute is read-only; second run had already started before correction",
+      "resolution": "Patch the class method only for this exact artificial resource fault; actual crypto remains real in other cases"
+    },
+    {
+      "step": "self-review TTL edge",
+      "cause": "Initial login TTL should use remaining time after PG persistence, rather than creation time",
+      "resolution": "Compute epoch after acquiring user lock and TTL at publication; controlled clock advances during real INSERT now verify remaining TTL before first refresh"
+    }
+  ]
+}

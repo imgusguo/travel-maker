@@ -2,31 +2,93 @@ from contextlib import asynccontextmanager
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from redis.exceptions import RedisError
+from starlette.concurrency import run_in_threadpool
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import load_settings
 from app.health import ApiError, DependencyStatus, ErrorBody, ErrorDetail, LiveHealth, ReadyHealth
 from app.resources import Resources
+from app.auth.routes import router as auth_router
+from app.auth.service import AuthService, AuthError
+from app.auth.security import PasswordUnavailable
+from app.persistence.database import PersistenceError
 
 
-def create_app() -> FastAPI:
-    settings = load_settings()
+def create_app(settings=None) -> FastAPI:
+    settings = settings or load_settings()
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         resources = Resources(settings)
         app.state.resources = resources
+        app.state.auth = AuthService(settings)
         try:
             yield
         finally:
-            await resources.close()
+            try:
+                await resources.close()
+            finally:
+                await run_in_threadpool(app.state.auth.close)
 
     app = FastAPI(title="Travel Maker", version="0.1.0", lifespan=lifespan)
+    app.state.settings = settings
     app.add_middleware(
-        CORSMiddleware, allow_origins=[settings.frontend_origin],
-        allow_credentials=True, allow_methods=["GET"], allow_headers=[],
+        CORSMiddleware, allow_origins=settings.browser_origins,
+        allow_credentials=True, allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type", "X-CSRF-Token", "X-Travel-Client"],
+        expose_headers=["Retry-After"],
     )
+
+    @app.middleware('http')
+    async def no_auth_cache(request, call_next):
+        response = await call_next(request)
+        if request.url.path.startswith('/api/auth/') or request.url.path.startswith('/api/me'):
+            response.headers['Cache-Control'] = 'no-store'
+            response.headers['Pragma'] = 'no-cache'
+        return response
+
+    def error_response(code, status, retry_after=None):
+        messages = {'INVALID_CREDENTIALS': 'Invalid username or password',
+                    'AUTH_REQUIRED': 'Authentication required', 'USERNAME_TAKEN': 'Username unavailable',
+                    'FORBIDDEN': 'Request policy rejected', 'INVALID_REQUEST': 'Invalid request',
+                    'RATE_LIMITED': 'Request rate limit exceeded',
+                    'DEPENDENCY_UNAVAILABLE': 'Required dependencies are unavailable'}
+        body = ApiError(error=ErrorBody(code=code, message=messages.get(code, 'Request rejected'),
+            retryable=status in (429, 503), details=[]), request_id=uuid4())
+        headers = {'Cache-Control': 'no-store'}
+        if retry_after is not None:
+            headers['Retry-After'] = str(retry_after)
+        return JSONResponse(status_code=status, content=body.model_dump(mode='json'), headers=headers)
+
+    @app.exception_handler(AuthError)
+    async def auth_failure(request, exc):
+        return error_response(exc.code, exc.status, exc.retry_after)
+
+    @app.exception_handler(PersistenceError)
+    async def persistence_failure(request, exc):
+        return error_response(exc.code, exc.http_status, 2 if exc.http_status == 503 else None)
+
+    @app.exception_handler(RedisError)
+    @app.exception_handler(PasswordUnavailable)
+    async def redis_failure(request, exc):
+        return error_response('DEPENDENCY_UNAVAILABLE', 503, 2)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_input(request, exc):
+        # Pydantic's raw errors contain rejected inputs, including passwords.
+        return error_response('INVALID_REQUEST', 422)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def protocol_error(request, exc):
+        status = 422 if exc.status_code == 400 else exc.status_code
+        code = {401: 'AUTH_REQUIRED', 403: 'FORBIDDEN', 404: 'NOT_FOUND'}.get(status, 'INVALID_REQUEST')
+        return error_response(code, status)
+
+    app.include_router(auth_router)
 
     @app.get("/api/health/live", response_model=LiveHealth)
     async def live() -> LiveHealth:

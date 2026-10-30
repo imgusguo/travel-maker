@@ -10,4 +10,4 @@ COPY backend/migrations ./migrations
 RUN useradd --uid 10001 --create-home appuser
 USER appuser
 ENV PATH="/app/.venv/bin:$PATH"
-CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--no-proxy-headers"]
+CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--no-proxy-headers", "--no-access-log"]

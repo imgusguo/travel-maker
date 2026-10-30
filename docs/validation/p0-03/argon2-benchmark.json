@@ -1,0 +1,20 @@
+{
+  "type": "ID",
+  "memory_cost_kib": 19456,
+  "time_cost": 2,
+  "parallelism": 1,
+  "samples": 10,
+  "hash_ms": {
+    "median": 15.024650027044117,
+    "min": 14.790500048547983,
+    "max": 15.953299938701093
+  },
+  "verify_ms": {
+    "median": 15.452100022230297,
+    "min": 14.19080002233386,
+    "max": 16.643799957819283
+  },
+  "python": "3.12.15",
+  "result": "PASS",
+  "credentials_or_hashes_in_evidence": false
+}

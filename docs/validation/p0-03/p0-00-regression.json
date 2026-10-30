@@ -1,0 +1,21 @@
+{
+  "scope": "P0-00 contract/document checks only",
+  "python": "3.12.15",
+  "jsonschema": "4.26.0",
+  "definitions": 47,
+  "valid_examples": 38,
+  "invalid_examples_rejected": 13,
+  "future_scenarios_not_run": 32,
+  "markdown_files": 19,
+  "local_links": 251,
+  "baseline_estimated_minor": 39000,
+  "baseline_unknown_cost_items": 3,
+  "proposal_content_hash": "27fc2ae63de9020d81b8c4c9918904f30b34d6d4eb674e6f2701228a57921ed8",
+  "accepted_spec_nodes": 1,
+  "accepted_core_nodes": 3,
+  "core_nodes": 23,
+  "optional_nodes": 3,
+  "product_tests_executed": 0,
+  "provider_calls": 0,
+  "result": "PASS"
+}

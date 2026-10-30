@@ -1,8 +1,8 @@
 # Travel Maker 本地开发与 Compose 运行
 
-更新：2026-10-30 ｜ 运行范围：P0-01 与 P0-02（均已验收）
+更新：2026-10-30 ｜ 运行范围：P0-01～P0-03 已验收，P0-04 未开始
 
-P0-01 与 P0-02 已验收；P0-02 两项问题通过 [独立复审](reviews/P0-02-R01-R02-复审报告.md) 关闭，当前 head=0003_run_result_source，P0-03 未开始。当前只有连接状态页面和健康 API，15 张业务表与仓储不代表注册登录、历史或规划业务可用。唯一状态见 [05](05-开发里程碑与进度追踪.md)，原实施/修复报告保留提交时记录。
+P0-01～P0-03 已验收，当前 head=0003_run_result_source；P0-03 认证后端通过 [独立审查](reviews/P0-03-代码审查报告.md)，原 [实施报告](implementation-reports/P0-03-实施报告.md) 保留提交时记录。前端仍为连接状态页面，后端提供健康与五个认证 API；历史、规划业务和 Agent 未实现，P0-04 未开始。唯一状态见 [05](05-开发里程碑与进度追踪.md)，原报告保留历史记录。
 
 ## 1. 前置条件与配置
 
@@ -27,7 +27,7 @@ setup 脚本从 [.env.example](../.env.example) 创建被忽略的根目录 `.en
 
 配置优先级：进程环境变量覆盖 `.env`；后端默认读取绝对项目根目录 `.env`，`TM_ENV_FILE` 可显式选择其他文件。`DATABASE_URL`、`REDIS_URL` 必填，拒绝错误协议、空口令、占位符、非法端口和 URL 参数。错误只输出字段名。`.env` 中的非后端配置项允许忽略；这不是业务请求的未知字段策略。
 
-`APP_ENV` 为 development/test/production，`DATA_MODE` 为 REAL/FIXTURE；本批 REAL 仅表示直接检查基础设施，未调用真实旅游提供方。FIXTURE 时页面另有样例提示。`FRONTEND_ORIGIN` 为单个精确 HTTP Origin；健康 API 仅允许 GET。后续 Cookie/CSRF/认证接口在 P0-03 实现。
+`APP_ENV` 为 development/test/production，`DATA_MODE` 为 REAL/FIXTURE；REAL 表示使用真实基础设施，未调用真实旅游提供方。`ALLOWED_ORIGINS` 为 JSON 精确 Origin 列表，未设置时回退到单个 `FRONTEND_ORIGIN`；Cookie/CORS 凭据不使用星号。Compose 使用独立 `COMPOSE_FRONTEND_ORIGIN`/`COMPOSE_ALLOWED_ORIGINS`（默认 localhost:8080），本机默认 localhost:5173。`COOKIE_SECURE=false` 仅用于本地 HTTP；production 配置强制 true 且所有允许 Origin 为 HTTPS。默认 Session 绝对 604800 秒、空闲 1800 秒，允许用更短配置测试过期。现有 `.env` 不自动改写，新增项可采用默认值或手工按示例加入。
 
 ## 2. 本机开发路径
 
@@ -156,7 +156,7 @@ uv run --frozen pytest tests/test_persistence.py tests/test_persistence_review_f
 Pop-Location
 ```
 
-完整后端套件当前 102 项，其中 81 项为持久化测试，包含 11 组独立 PG 连接竞争。新增 3 组用第三连接锁住 trip，并通过 pg_stat_activity 确认两个请求都阻塞在 CAS 后才释放，覆盖同动作同内容、同动作异内容、不同动作；不替换仓储方法或 Mock 返回。证据默认写入 `.local/p0-02-db-tests.json`，可通过进程环境 `TM_PERSISTENCE_EVIDENCE` 指定，不包含连接密码。只跑修复回归可用 `uv run --frozen pytest tests/test_persistence_review_fixes.py -q`，预期 9 项通过。若进程被强制终止，按该次证据中的 created_databases/cleaned_databases 核对残留，不按库名前缀批量删除。0002/0003 的 downgrade 明确禁用；生产回退策略本批未实现。0003 校验后续写入，不自动修复迁移前的错误来源记录；本项目库升级时 15 张业务表均为空。
+完整后端套件当前 144 项，其中原 102 项继续通过，新增 42 项认证/配置测试；原 81 项持久化测试包含 11 组独立 PG 连接竞争。新增 3 组用第三连接锁住 trip，并通过 pg_stat_activity 确认两个请求都阻塞在 CAS 后才释放，覆盖同动作同内容、同动作异内容、不同动作；不替换仓储方法或 Mock 返回。证据默认写入 `.local/p0-02-db-tests.json`，可通过进程环境 `TM_PERSISTENCE_EVIDENCE` 指定，不包含连接密码。只跑修复回归可用 `uv run --frozen pytest tests/test_persistence_review_fixes.py -q`，预期 9 项通过。若进程被强制终止，按该次证据中的 created_databases/cleaned_databases 核对残留，不按库名前缀批量删除。0002/0003 的 downgrade 明确禁用；生产回退策略本批未实现。0003 校验后续写入，不自动修复迁移前的错误来源记录；本项目库升级时 15 张业务表均为空。
 
 以下故障检查会短暂停止本项目 PostgreSQL/Redis，并在 finally 中恢复；不要在另一个会话同时修改这些服务。默认不注入故障，必须显式给出开关：
 
@@ -183,3 +183,55 @@ docker compose run --rm --no-deps -e DATABASE_URL= backend python -m app.serve
 ```
 
 不要把 `docker compose config` 的完整输出或 `docker inspect` 的环境变量贴到报告中，它们可能包含本地口令；校验 Compose 使用 `docker compose config -q`。本批自测与独立审查分开记录，不宣称 M1 或生产就绪。
+
+## 6. P0-03 认证接口与复现
+
+后端提供 POST `/api/auth/register`（201，不自动登录）、POST `/api/auth/login`（200，Cookie 与 CSRF）、GET `/api/me`（200，用户与 CSRF）、POST `/api/auth/logout`（204）、POST `/api/me/password`（204，所有旧会话失效）。前端未新增账户页面。密码/哈希不进入投影或错误，CSRF 只在登录/me 返回，不能放 URL。敏感响应 no-store；CORS 凭据仅放行精确 Origin，允许读取 Retry-After。
+
+写请求必须带允许的 Origin 和 `Content-Type: application/json`；注册/登录另带 `X-Travel-Client: web`；会话写请求另带绑定该会话的 `X-CSRF-Token`。无正文退出也必须带 JSON Content-Type。跨端口 fetch 需要 `credentials: 'include'`，Vite/Nginx 同源 `/api` 沿用相同 Cookie。
+
+已有有效 Cookie 时，登录/注册也需要当前 CSRF；过期/无效 Cookie 不阻止重新登录，仍执行公开写策略。请求体格式错误返回 ApiError/422，不回显输入。
+
+Session 默认绝对 7 天、空闲 30 分钟，刷新不能越过绝对期限；每个受保护请求同时验证 Redis、PG 撤销/账户状态/auth_version。Redis 不可验证为 503，不从 PG 重建。退出先 PG 撤销，Redis 删除失败仍可 204，PG 撤销失败为 503；改密使所有旧版本立即失效。库连接、Cookie 与配置的具体顺序及竞争证据见实施报告。
+
+限流使用首请求开启的固定窗口：登录 IP 900 秒 10 次、规范化用户名 900 秒 5 次失败、受保护接口每用户 60 秒 60 次。IP 包括成功和被用户名限流拒绝的登录；成功不清零已有失败。用户名原子失败数+在途预约防并发穿透，也可能暂时拒绝超过 5 个并发的正确登录；中断预约随窗口到期释放。429 Retry-After 向上取整，关键 Redis 读写失败为 503。
+
+代理信任边界是**不信任任何转发头**。Uvicorn 本机与容器均关闭 proxy_headers；伪造 X-Forwarded-For/X-Real-IP 无效。Compose 浏览器共享 Nginx 实际连接 IP 的登录配额，未实现代理后的逐客户端 IP 识别。Nginx 动态 DNS 和 Vite 配置未改。API 请求访问日志关闭，避免误放到查询串的凭据进入访问日志；不宣称公网部署或安全审计已通过。
+
+```powershell
+Push-Location backend
+uv sync --frozen
+uv run --frozen pytest tests/test_auth.py -q
+uv run --frozen pytest -q
+uv run --frozen alembic current
+uv run --frozen alembic check
+Pop-Location
+```
+
+认证测试使用真实临时 PG 与 `tm:test:p003_<随机值>:` Redis 专用空间，finally 只清本次的键。Redis ACL 故障仅作用于本次专用连接/用户；PG 撤销故障仅终止测试自己的连接。密码哈希资源异常有精确 Mock 补充，不能替代真实依赖证据。
+
+完成安装、配置、PG/Redis 启动和迁移后，可运行以下真实 HTTP/Cookie 冒烟。脚本创建随机 FIXTURE 账户，验证改密/退出、恢复旧快照和 API 重启；finally 依据精确随机用户名、ID 和已知随机密码证明归属，再清理其会话及账户。不清空项目库，不重置共享 IP 配额，所以反复运行仍可能遇到正常 429；共享配额自然到期。
+
+本机 API（8000 须空闲）：
+
+```powershell
+uv run --project backend --frozen python scripts/verify_auth_http.py --base-url http://localhost:8000 --origin http://localhost:5173 --start-local --evidence .local/auth-local.json
+```
+
+经 Vite（8000/5173 须空闲；test 环境与现有 Compose development 配额分开）：
+
+```powershell
+$env:APP_ENV = 'test'
+uv run --project backend --frozen python scripts/verify_auth_http.py --base-url http://localhost:5173 --origin http://localhost:5173 --start-local --start-vite --evidence .local/auth-vite.json
+Remove-Item Env:APP_ENV
+```
+
+完整 Compose（保留 PG/Redis/前端，实际重启 backend 两次）：
+
+```powershell
+docker compose --profile full build backend
+docker compose --profile full up -d --no-deps --wait backend
+uv run --project backend --frozen python scripts/verify_auth_http.py --base-url http://localhost:8080 --origin http://localhost:8080 --restart-compose --evidence .local/auth-compose.json
+```
+
+脚本失败退出非零，不打印 Cookie/CSRF/密码。本机脚本停止自己启动的 API/Vite，Compose 保留运行。脚本需本地项目 PG/Redis 管理连接，用于验收，不是产品账户清理接口或生产运维工具。

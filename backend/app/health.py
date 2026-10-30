@@ -15,14 +15,16 @@ class ErrorDetail(StrictModel):
 
 
 class ErrorBody(StrictModel):
-    code: Literal["DEPENDENCY_UNAVAILABLE"]
+    code: Literal["DEPENDENCY_UNAVAILABLE", "INVALID_REQUEST", "AUTH_REQUIRED",
+                  "INVALID_CREDENTIALS", "USERNAME_TAKEN", "FORBIDDEN", "RATE_LIMITED",
+                  "NOT_FOUND"]
     message: str = Field(min_length=1, max_length=300)
     retryable: bool
     details: list[ErrorDetail] = Field(max_length=30)
 
 
 class ApiError(StrictModel):
-    # Only the error code currently used by P0-01; no placeholder business models.
+    # Only codes implemented by health/auth/persistence entry points.
     error: ErrorBody
     request_id: UUID
 

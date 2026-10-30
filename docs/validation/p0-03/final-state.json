@@ -1,0 +1,179 @@
+{
+  "result": "PASS",
+  "head": "43cf19d122584d0f91afd3ba09eb7c8f423c3f8a",
+  "branch": "main",
+  "commit_count": 2,
+  "staging_empty": true,
+  "p0_03_committed": false,
+  "migration": "0003_run_result_source",
+  "postgresql": "16.13",
+  "redis": "7.4.8",
+  "business_row_counts": {
+    "auth_sessions": 0,
+    "change_proposals": 0,
+    "context_snapshots": 0,
+    "conversation_messages": 0,
+    "evidence_items": 0,
+    "idempotency_records": 0,
+    "run_artifacts": 0,
+    "run_events": 0,
+    "runs": 0,
+    "threads": 0,
+    "trip_revisions": 0,
+    "trips": 0,
+    "usage_records": 0,
+    "user_memories": 0,
+    "users": 0
+  },
+  "leftover_test_databases": [],
+  "test_counts": {
+    "total": 144,
+    "original": 102,
+    "new_auth": 42,
+    "prior_pg_competitions": 11
+  },
+  "auth_namespaces_cleaned": 36,
+  "auth_observations": [
+    {
+      "scenario": "known_and_unknown_login_argon_work",
+      "samples_per_path": 4,
+      "median_ms": {
+        "known": 19.598749990109354,
+        "unknown": 20.223449973855168
+      },
+      "scope": "same configured Argon work; not a constant-time/network side-channel proof"
+    }
+  ],
+  "acl_test_users_remaining": [],
+  "shared_rate_counters_retained": [],
+  "temporary_local_listeners": {
+    "8000": false,
+    "5173": false
+  },
+  "deployment_hashes": {
+    "backend/app/auth/__init__.py": {
+      "workspace": "e816e6043f5a776fc230b435384adab162ff73a2f4e4eb6b924913c487611067",
+      "container": "e816e6043f5a776fc230b435384adab162ff73a2f4e4eb6b924913c487611067"
+    },
+    "backend/app/auth/routes.py": {
+      "workspace": "8565cdb4f88fed9cebe600423544d12f0506ddd4d67280c9579462c7f48843d8",
+      "container": "8565cdb4f88fed9cebe600423544d12f0506ddd4d67280c9579462c7f48843d8"
+    },
+    "backend/app/auth/service.py": {
+      "workspace": "52f51391898383c53be36a8af7e451f6d59123d81e9d9151bbd339f29aa650c4",
+      "container": "52f51391898383c53be36a8af7e451f6d59123d81e9d9151bbd339f29aa650c4"
+    },
+    "backend/app/auth/security.py": {
+      "workspace": "ddb8f4b52ef622ec61ea3b0a070ec322fca7c68897a881ef9e357617fd1ddb67",
+      "container": "ddb8f4b52ef622ec61ea3b0a070ec322fca7c68897a881ef9e357617fd1ddb67"
+    },
+    "backend/app/auth/limits.py": {
+      "workspace": "d8d996c767c8bfdc6af87d1190416e477bd9479c2e0f3626a164a6407fc008bf",
+      "container": "d8d996c767c8bfdc6af87d1190416e477bd9479c2e0f3626a164a6407fc008bf"
+    },
+    "backend/app/main.py": {
+      "workspace": "f3c7295b4d7ef178631ca815a91723e95f0d557b02077c6c60eb9005b680e269",
+      "container": "f3c7295b4d7ef178631ca815a91723e95f0d557b02077c6c60eb9005b680e269"
+    },
+    "backend/app/config.py": {
+      "workspace": "c4e8c1c78ed7c246343107eadd5aea1fc3fc7e197dbb3d0f50ed34044bbc2c2a",
+      "container": "c4e8c1c78ed7c246343107eadd5aea1fc3fc7e197dbb3d0f50ed34044bbc2c2a"
+    },
+    "backend/app/health.py": {
+      "workspace": "ea86ce9037c3de850ccd949ca269675b3410e02ed59eed7e95073cbe6f462aaf",
+      "container": "ea86ce9037c3de850ccd949ca269675b3410e02ed59eed7e95073cbe6f462aaf"
+    },
+    "backend/app/serve.py": {
+      "workspace": "a892e09b033b16e93b936c59495aebb51034f2f89779b322d1764e7bfcc59add",
+      "container": "a892e09b033b16e93b936c59495aebb51034f2f89779b322d1764e7bfcc59add"
+    }
+  },
+  "runtime_command": [
+    "uvicorn",
+    "app.main:create_app",
+    "--factory",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--workers",
+    "1",
+    "--no-proxy-headers",
+    "--no-access-log"
+  ],
+  "final_http_probes": [
+    {
+      "url": "http://localhost:18000/api/me",
+      "status": 401,
+      "error": "AUTH_REQUIRED",
+      "no_store": true,
+      "retry_after_exposed": true
+    },
+    {
+      "url": "http://localhost:8080/api/me",
+      "status": 401,
+      "error": "AUTH_REQUIRED",
+      "no_store": true,
+      "retry_after_exposed": true
+    },
+    {
+      "url": "http://localhost:18000/api/auth/register",
+      "case": "malformed UTF-8 body",
+      "status": 422,
+      "error": "INVALID_REQUEST"
+    },
+    {
+      "url": "http://localhost:8080/api/auth/register",
+      "case": "malformed UTF-8 body",
+      "status": 422,
+      "error": "INVALID_REQUEST"
+    }
+  ],
+  "protected_frozen_files_contracts_frontend_history": "unchanged",
+  "credential_scan": "PASS",
+  "git_diff_check": 0,
+  "worktree_changes_including_untracked": [
+    "backend/app/auth/__init__.py",
+    "backend/app/auth/limits.py",
+    "backend/app/auth/routes.py",
+    "backend/app/auth/security.py",
+    "backend/app/auth/service.py",
+    "backend/tests/test_auth.py",
+    "docs/implementation-reports/P0-03-实施报告.md",
+    "docs/validation/p0-03/accepted-baseline.json",
+    "docs/validation/p0-03/argon2-benchmark.json",
+    "docs/validation/p0-03/backend-build.txt",
+    "docs/validation/p0-03/backend-deploy.txt",
+    "docs/validation/p0-03/compose-http-smoke.json",
+    "docs/validation/p0-03/container-check.txt",
+    "docs/validation/p0-03/container-current.txt",
+    "docs/validation/p0-03/development-failures.json",
+    "docs/validation/p0-03/final-state.json",
+    "docs/validation/p0-03/health-chain.json",
+    "docs/validation/p0-03/local-http-smoke.json",
+    "docs/validation/p0-03/migration-check.txt",
+    "docs/validation/p0-03/migration-current.txt",
+    "docs/validation/p0-03/operations.json",
+    "docs/validation/p0-03/p0-00-regression.json",
+    "docs/validation/p0-03/postgresql-redis-tests.json",
+    "docs/validation/p0-03/pytest.txt",
+    "docs/validation/p0-03/services.txt",
+    "docs/validation/p0-03/vite-first-failure.json",
+    "docs/validation/p0-03/vite-http-smoke.json",
+    "scripts/verify_auth_http.py",
+    ".env.example",
+    "README.md",
+    "backend/Dockerfile",
+    "backend/app/config.py",
+    "backend/app/health.py",
+    "backend/app/main.py",
+    "backend/app/serve.py",
+    "backend/pyproject.toml",
+    "backend/tests/conftest.py",
+    "backend/tests/test_health_integration.py",
+    "backend/uv.lock",
+    "compose.yaml",
+    "docs/05-开发里程碑与进度追踪.md",
+    "docs/08-本地开发与Compose运行.md"
+  ]
+}

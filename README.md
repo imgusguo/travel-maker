@@ -5,8 +5,8 @@
 ## 当前状态
 
 - 文档版本：v0.4，实施状态更新于 2026-10-30。
-- 阶段：P0-00、P0-01、P0-02 已验收（3/23），P0-02 两项问题已复审关闭；下一节点 P0-03，当前未开始。
-- 最小前后端、独立 PG/Redis、健康链路已建立；新增 15 张业务表、归属仓储及增量迁移。注册登录、个人历史 API/页面、规划及 Agent 尚未实现，未调用真实旅游提供方。
+- 阶段：P0-00～P0-03 已验收（4/23）；P0-03 已通过 [独立审查](docs/reviews/P0-03-代码审查报告.md)，下一节点 P0-04，当前未开始。
+- 已建立最小前后端、独立 PG/Redis、15 张业务表与归属仓储；新增注册/登录、当前用户、退出和改密 API、Argon2id、Cookie/CSRF/限流与持久撤销。前端仍为连接状态页，个人历史、规划及 Agent 尚未实现，未调用真实旅游提供方。
 - 已确定方向：Python、LangChain / LangGraph、FastAPI、JavaScript / TypeScript；账密账户、历史行程与偏好；Redis；本机与 Docker；三线协作与受控 Leader–Worker，后续可能部署 Render。
 - 新增工程目标：薄 Harness、统一工具执行与应用级授权、上下文压缩、父子预算、调用账本、执行轨迹工作台与可重复评测。
 - 本版补齐：P0 原始聊天消息持久化，P1 摘要不删除业务原文，P2 精选资源受控导入、审核发布与版本更新。
@@ -39,6 +39,7 @@
 | [P0-01 R01 修复报告](docs/implementation-reports/P0-01-R01-修复报告.md) | Nginx 动态 DNS、隔离地址变化回归及复审证据 |
 | [P0-02 实施报告](docs/implementation-reports/P0-02-实施报告.md) | 已验收 Git 基线、模型/迁移、归属/版本约束与真实 PG 验证 |
 | [P0-02 R01/R02 修复报告](docs/implementation-reports/P0-02-R01-R02-修复报告.md) | 同动作并发重放、草稿来源校验、0003 增量迁移及真实 PG 回归 |
+| [P0-03 实施报告](docs/implementation-reports/P0-03-实施报告.md) | 已验收 P0-02 提交、认证与撤销、限流、真实 HTTP/故障/重启验证及限制 |
 
 ## 当前工程运行
 
@@ -55,7 +56,9 @@ Invoke-RestMethod http://localhost:8080/api/health/ready
 
 打开 [连接状态页面](http://localhost:8080)，页面真实读取健康 API。存活检查 `/api/health/live` 返回 200；就绪检查 `/api/health/ready` 实际查询 PG/Redis，依赖失败返回 503。当前 head 为 `0003_run_result_source`，在 0002 的 15 张业务表上补齐草稿结果来源校验；不代表认证或规划业务已可用。停止用 `docker compose --profile full stop`，保留独立数据卷。两条路径的运行说明见 [08](docs/08-本地开发与Compose运行.md)。
 
-已验收基线在 main 本地提交为 `20b2f27f4ddab5bb46acee2fcabd4913b52225ad`；P0-02 已验收但尚未创建第二个实现提交，下一批由编码会话先提交本批代码与审查材料再开工。backend 下执行 `uv run --frozen pytest -q`，会在本项目 PG 中创建并清理唯一命名的临时测试数据库，不清空项目库。
+已验收 P0-02 在 main 本地提交为 `43cf19d122584d0f91afd3ba09eb7c8f423c3f8a`，此前 P0-01 基线为 `20b2f27f4ddab5bb46acee2fcabd4913b52225ad`。P0-03 已验收但尚未提交；下一批由编码会话先提交本批代码及审查材料，再开始 P0-04。backend 下 `uv run --frozen pytest -q` 当前 144 项通过，包含原 102 项；使用真实 PG/Redis、唯一临时库和专用键命名空间，最终清理测试数据。
+
+认证写请求需要精确 Origin 和 `Content-Type: application/json`；注册/登录另带 `X-Travel-Client: web`，已有会话的写请求另带登录或 GET `/api/me` 返回的 `X-CSRF-Token`。无正文退出也需要这些头。完整命令及 CookieJar 冒烟见 [08](docs/08-本地开发与Compose运行.md)。所有转发 IP 头均不信任；Compose 按 Nginx 实际连接地址共享登录 IP 配额，尚未实现代理后的逐客户端 IP 识别。
 
 实施自测覆盖本机和完整 Compose 的连接、依赖故障及恢复、配置负例、前端类型/构建和规格校验；R01 已改为 Docker DNS + 共享 upstream 自动解析后端地址，隔离回归验证 IP 确实变化且不重启或 reload Nginx，详见 [修复报告](docs/implementation-reports/P0-01-R01-修复报告.md)。主会话已独立复跑并通过 [复审](docs/reviews/P0-01-R01-复审报告.md)，P0-01 已验收；完整 M1 尚未实现或验收。
 
@@ -90,7 +93,7 @@ Agent Worker 是逻辑角色，后台 Python Worker 是运行进程；多个子 
 
 P0 完成业务基线、已用执行接口、基础轨迹与评测；P1 完成最小 Leader + Web 子 Agent、上下文压缩、持久执行与工作台，达成第一里程碑。P2 接入私有历史经验和精选资料 RAG、确认后记忆及独立 Planning Worker，完成三类 Worker 的协作与对照评测。只读分享、行中增强和 MCP 后续扩展。
 
-P0-00 与 P0-01 已验收，R01 已通过 [复审](docs/reviews/P0-01-R01-复审报告.md) 关闭。P0-02 的同动作并发幂等及来源关联两项问题已通过 [独立复审](docs/reviews/P0-02-R01-R02-复审报告.md)，本节点已验收；编码会话先提交本批已验收实现再进入 P0-03，当前未开始；实际状态见 [唯一进度看板](docs/05-开发里程碑与进度追踪.md)。高德实调、主模型和 Tavily 仍待落实，Embedding 在 P2 验证；这些不阻塞本批持久化交付。
+P0-00 与 P0-01 已验收，R01 已通过 [复审](docs/reviews/P0-01-R01-复审报告.md) 关闭。P0-02 的同动作并发幂等及来源关联两项问题已通过 [独立复审](docs/reviews/P0-02-R01-R02-复审报告.md)，本节点已验收；本批已先提交已验收 P0-02，P0-03 认证后端也已通过 [独立审查](docs/reviews/P0-03-代码审查报告.md)；下一批先提交 P0-03，再实施 P0-04；实际状态见 [唯一进度看板](docs/05-开发里程碑与进度追踪.md)。高德实调、主模型和 Tavily 仍待落实，Embedding 在 P2 验证；这些不阻塞本批持久化交付。
 
 ## 设计原则
 

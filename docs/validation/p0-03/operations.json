@@ -1,0 +1,38 @@
+[
+  {
+    "step": "migration-current",
+    "command": "uv run --frozen alembic current",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "migration-check",
+    "command": "uv run --frozen alembic check",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "backend-build",
+    "command": "docker compose --profile full build backend",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "backend-deploy",
+    "command": "docker compose --profile full up -d --no-deps --wait backend",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "container-current",
+    "command": "docker compose --profile full exec -T backend alembic current",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "container-check",
+    "command": "docker compose --profile full exec -T backend alembic check",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  }
+]
