@@ -1,0 +1,176 @@
+{
+  "baseline_sha": "20b2f27f4ddab5bb46acee2fcabd4913b52225ad",
+  "index_clean": true,
+  "protected_paths_unchanged": true,
+  "files_including_untracked": [
+    {
+      "path": "README.md",
+      "status": " M",
+      "working_sha256": "41484b294d4104b168b3031bc0e198512401e09243727267da7dce3e82291abc"
+    },
+    {
+      "path": "backend/alembic.ini",
+      "status": " M",
+      "working_sha256": "4be35c86b24192bde1327811488c4fcbc1f446b8c1e688fbbcba8f27640a252b"
+    },
+    {
+      "path": "backend/migrations/env.py",
+      "status": " M",
+      "working_sha256": "0f65833f43ec2d74aff5638789d69397b0925b691b58cbd236561c93c4c93c19"
+    },
+    {
+      "path": "docs/05-开发里程碑与进度追踪.md",
+      "status": " M",
+      "working_sha256": "fddcbbb6c1915b7dc6e088a32341752c41b4f4dcda2fe37314873ccc1372dae3"
+    },
+    {
+      "path": "docs/07-P0实施规格与固定样例.md",
+      "status": " M",
+      "working_sha256": "f40fcd421b901db84bb4abb4e871af46bc91760d189145003ef82c7f5f8ebacd"
+    },
+    {
+      "path": "docs/08-本地开发与Compose运行.md",
+      "status": " M",
+      "working_sha256": "5a625e2937f4d2a792cef7a128e79af5f426ebb154f8ccc2b013f93b646bc150"
+    },
+    {
+      "path": "backend/app/persistence/__init__.py",
+      "status": "??",
+      "working_sha256": "aef411d5e81b7457455ba38b122ac3ce83bc2174bb081c051030cfa3dc989bab"
+    },
+    {
+      "path": "backend/app/persistence/database.py",
+      "status": "??",
+      "working_sha256": "d253ba9d5f2c9d96488f58099ffae403796f1f9befed2f99fec6169fb53923f7"
+    },
+    {
+      "path": "backend/app/persistence/models.py",
+      "status": "??",
+      "working_sha256": "73ae4d9c3669258a09be539f2eca375a81471940145e5c1b00b5313de24f2cd5"
+    },
+    {
+      "path": "backend/app/persistence/repositories.py",
+      "status": "??",
+      "working_sha256": "28d0d6a4f6b01a557da361bc80d141af0bbab8cf00185e171fb22e62ab0b3555"
+    },
+    {
+      "path": "backend/app/persistence/types.py",
+      "status": "??",
+      "working_sha256": "89934676355adfcc2d744a7fffd15c7a503e56a3e18885d41eff49fcb03094f8"
+    },
+    {
+      "path": "backend/migrations/p0_02_guards.py",
+      "status": "??",
+      "working_sha256": "4a0d55d28166b9f9ecec241cd04462094781dec5340ccd5d76e48581a92fe81a"
+    },
+    {
+      "path": "backend/migrations/versions/0002_p0_persistence.py",
+      "status": "??",
+      "working_sha256": "ed3b9b1a5794318d88251d5d7f76777793eed72a9c3e136e94e7c40ef24bc41e"
+    },
+    {
+      "path": "backend/tests/__init__.py",
+      "status": "??",
+      "working_sha256": "22d3cff40fab6d75c9dbe76c90bd9ac2b4188e83980806aa1e320821edc561aa"
+    },
+    {
+      "path": "backend/tests/conftest.py",
+      "status": "??",
+      "working_sha256": "5f087ffb8b17cfe3a845af43dca1fa9ba7559ad1d1b9bb43bfea6e5984532ac9"
+    },
+    {
+      "path": "backend/tests/persistence_support.py",
+      "status": "??",
+      "working_sha256": "ed75bc991cc05aa2a76d0f42017f9a806d5c4eb8264e4fc35a20f4348c3e8a53"
+    },
+    {
+      "path": "backend/tests/test_persistence.py",
+      "status": "??",
+      "working_sha256": "14a5a0e5ed590a3bf00e4710ce5f55a43ca074e9b30d9a9657adb8ed07e02274"
+    },
+    {
+      "path": "docs/implementation-reports/P0-02-实施报告.md",
+      "status": "??",
+      "working_sha256": "ecbf58f7845d3672fb3a4eb7c5e1db7237a856bcb9624ea8d349dc7e56601adb"
+    },
+    {
+      "path": "docs/validation/p0-02/backend-build.txt",
+      "status": "??",
+      "working_sha256": "27efac629ecf1f4e541903583de920fd189224d0024be13bf02c14b214835336"
+    },
+    {
+      "path": "docs/validation/p0-02/backend-deploy.txt",
+      "status": "??",
+      "working_sha256": "37e8b72bcdcf7999e20d9e0f807d70c62d0458fae4b8daf7e3174d896447db36"
+    },
+    {
+      "path": "docs/validation/p0-02/baseline-commit.json",
+      "status": "??",
+      "working_sha256": "a3414142953ee5bf5d7bc3e86a33e11d914cd4c9240053578761d0c86f2a1388"
+    },
+    {
+      "path": "docs/validation/p0-02/baseline-precheck.json",
+      "status": "??",
+      "working_sha256": "f26701291f6e14d73ca37717019dfb6d61289362ef380e794d5d3d1e6da584db"
+    },
+    {
+      "path": "docs/validation/p0-02/container-migration.txt",
+      "status": "??",
+      "working_sha256": "c0f24e1a58197d8b60ee365f247b61ec6b3f220ed09d89b0811a4538cba41c5f"
+    },
+    {
+      "path": "docs/validation/p0-02/deployment-verification.json",
+      "status": "??",
+      "working_sha256": "e919c19f1831ce14e12de9508e70316f820a330e40566337f56b052e460ddc21"
+    },
+    {
+      "path": "docs/validation/p0-02/development-failures.json",
+      "status": "??",
+      "working_sha256": "0c2f374ef46e126e80f83f07cc7059478a9bc0931283cfc4939068eae96ee922"
+    },
+    {
+      "path": "docs/validation/p0-02/final-services.txt",
+      "status": "??",
+      "working_sha256": "b2a6379eacc6f1176daa576da3992dd962eebbf944ff8584bd695c108f4f16f2"
+    },
+    {
+      "path": "docs/validation/p0-02/health-chain.json",
+      "status": "??",
+      "working_sha256": "1307cc476b8b6aa2a581c1d8f2c34f185cc9e18b0644eb9f2afb3105456d0c58"
+    },
+    {
+      "path": "docs/validation/p0-02/p0-00-regression.json",
+      "status": "??",
+      "working_sha256": "d8c6c7785da0c3e3416853f08db8525e5c80c515b008c80a3c00aae3b66af7cd"
+    },
+    {
+      "path": "docs/validation/p0-02/postgresql-tests.json",
+      "status": "??",
+      "working_sha256": "54694b24aee5940129502a4a129d15ea36c60c192170fc7cfff5d2f568e507b5"
+    },
+    {
+      "path": "docs/validation/p0-02/project-database.json",
+      "status": "??",
+      "working_sha256": "a3eaa63252175b79b752fbb9241075ca6772b2fce3a27f65c4d8dd27763bb2fb"
+    },
+    {
+      "path": "docs/validation/p0-02/project-migration.txt",
+      "status": "??",
+      "working_sha256": "4a905eae32c37640481fba82bdb4038fbc2f6310abc4b7ce0785b533b6522bda"
+    },
+    {
+      "path": "docs/validation/p0-02/pytest.txt",
+      "status": "??",
+      "working_sha256": "b4aaef0490b10cf1e35dfc909ffc5f4c310f41a5c715851e86a5b245f07b8f4c"
+    },
+    {
+      "path": "docs/validation/p0-02/secret-scan.json",
+      "status": "??",
+      "working_sha256": "857a5bfd3fd350f3159b524cf3128cbd56e95880cd55872ebaaf22b5790160f7"
+    },
+    {
+      "path": "docs/validation/p0-02/workspace-changes.json",
+      "status": "??"
+    }
+  ]
+}

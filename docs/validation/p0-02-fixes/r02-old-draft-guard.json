@@ -1,0 +1,2901 @@
+{
+  "pytest_exit": 1,
+  "real_postgresql": true,
+  "migration_runs": [
+    {
+      "database": "tm_p002_test_d11f82d0c1ef",
+      "upgrade": "0001_baseline",
+      "result": "PASS"
+    },
+    {
+      "database": "tm_p002_test_d11f82d0c1ef",
+      "upgrade": "head twice",
+      "from": "0001_baseline",
+      "revision": "0003_run_result_source",
+      "result": "PASS"
+    }
+  ],
+  "created_databases": [
+    "tm_p002_test_d11f82d0c1ef"
+  ],
+  "cleaned_databases": [
+    "tm_p002_test_d11f82d0c1ef"
+  ],
+  "cleanup_complete": true,
+  "tests": [
+    {
+      "test": "tests/test_persistence_review_fixes.py::test_invalid_draft_source_rejected_at_commit_and_whole_transaction_rolls_back[same_user_other_run]",
+      "phase": "call",
+      "outcome": "failed"
+    }
+  ],
+  "concurrency": [],
+  "schema": {
+    "alembic_version": {
+      "columns": [
+        {
+          "name": "version_num",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "checks": [],
+      "indexes": []
+    },
+    "threads": {
+      "columns": [
+        {
+          "name": "thread_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(200)",
+          "nullable": false
+        },
+        {
+          "name": "next_message_sequence",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "requirements_version",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_threads_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "thread_id",
+            "user_id"
+          ],
+          "name": "uq_threads_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_thread_counters",
+          "sqltext": "next_message_sequence >= 1 AND requirements_version >= 0",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_threads_page",
+          "unique": false,
+          "column_names": [
+            "user_id",
+            "created_at",
+            "thread_id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_threads_owner",
+          "unique": true,
+          "column_names": [
+            "thread_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_threads_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "conversation_messages": {
+      "columns": [
+        {
+          "name": "message_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "thread_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "sequence",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR(16)",
+          "nullable": false
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false
+        },
+        {
+          "name": "client_message_id",
+          "type": "UUID",
+          "nullable": true
+        },
+        {
+          "name": "request_hash",
+          "type": "VARCHAR(64)",
+          "nullable": true
+        },
+        {
+          "name": "run_id",
+          "type": "UUID",
+          "nullable": true
+        },
+        {
+          "name": "emission_key",
+          "type": "VARCHAR(100)",
+          "nullable": true
+        },
+        {
+          "name": "references_json",
+          "type": "JSONB",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_conversation_messages_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_message_run_thread",
+          "constrained_columns": [
+            "run_id",
+            "thread_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "runs",
+          "referred_columns": [
+            "run_id",
+            "thread_id",
+            "user_id"
+          ],
+          "options": {
+            "initially": "DEFERRED",
+            "deferrable": true
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_message_thread",
+          "constrained_columns": [
+            "thread_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "threads",
+          "referred_columns": [
+            "thread_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "message_id",
+            "user_id"
+          ],
+          "name": "uq_conversation_messages_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "user_id",
+            "thread_id",
+            "client_message_id"
+          ],
+          "name": "uq_message_client",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "run_id",
+            "emission_key"
+          ],
+          "name": "uq_message_emission",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "message_id",
+            "thread_id",
+            "user_id",
+            "run_id",
+            "role"
+          ],
+          "name": "uq_message_run_input",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "thread_id",
+            "sequence"
+          ],
+          "name": "uq_message_sequence",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_message_references",
+          "sqltext": "jsonb_typeof(references_json) = 'array'::text",
+          "comment": null
+        },
+        {
+          "name": "ck_message_role",
+          "sqltext": "role::text = ANY (ARRAY['user'::character varying, 'assistant'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_message_role_keys",
+          "sqltext": "role::text = 'user'::text AND client_message_id IS NOT NULL AND request_hash IS NOT NULL AND request_hash::text ~ '^[0-9a-f]{64}$'::text AND emission_key IS NULL OR role::text = 'assistant'::text AND client_message_id IS NULL AND request_hash IS NULL AND run_id IS NOT NULL AND emission_key IS NOT NULL AND length(emission_key::text) > 0",
+          "comment": null
+        },
+        {
+          "name": "ck_message_shape",
+          "sqltext": "sequence >= 1 AND length(content) >= 1 AND length(content) <= 20000",
+          "comment": null
+        },
+        {
+          "name": "ck_message_status",
+          "sqltext": "status::text = ANY (ARRAY['PENDING'::character varying, 'COMPLETED'::character varying, 'FAILED'::character varying, 'CANCELLED'::character varying]::text[])",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_conversation_messages_owner",
+          "unique": true,
+          "column_names": [
+            "message_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_conversation_messages_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_message_client",
+          "unique": true,
+          "column_names": [
+            "user_id",
+            "thread_id",
+            "client_message_id"
+          ],
+          "duplicates_constraint": "uq_message_client",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_message_emission",
+          "unique": true,
+          "column_names": [
+            "run_id",
+            "emission_key"
+          ],
+          "duplicates_constraint": "uq_message_emission",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_message_run_input",
+          "unique": true,
+          "column_names": [
+            "message_id",
+            "thread_id",
+            "user_id",
+            "run_id",
+            "role"
+          ],
+          "duplicates_constraint": "uq_message_run_input",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_message_sequence",
+          "unique": true,
+          "column_names": [
+            "thread_id",
+            "sequence"
+          ],
+          "duplicates_constraint": "uq_message_sequence",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "runs": {
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "thread_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "VARCHAR(16)",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(24)",
+          "nullable": false
+        },
+        {
+          "name": "stage",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        },
+        {
+          "name": "requirements_version",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "request_json",
+          "type": "JSONB",
+          "nullable": false
+        },
+        {
+          "name": "input_message_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "input_message_role",
+          "type": "VARCHAR(16)",
+          "nullable": false
+        },
+        {
+          "name": "requirements_snapshot",
+          "type": "JSONB",
+          "nullable": true
+        },
+        {
+          "name": "preference_snapshot",
+          "type": "JSONB",
+          "nullable": true
+        },
+        {
+          "name": "target_trip_id",
+          "type": "UUID",
+          "nullable": true
+        },
+        {
+          "name": "base_revision",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "result_ref",
+          "type": "JSONB",
+          "nullable": true
+        },
+        {
+          "name": "error_json",
+          "type": "JSONB",
+          "nullable": true
+        },
+        {
+          "name": "usage_ref",
+          "type": "UUID",
+          "nullable": true
+        },
+        {
+          "name": "execution_owner_id",
+          "type": "VARCHAR(100)",
+          "nullable": true
+        },
+        {
+          "name": "auth_version",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "session_digest",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "attempt",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "next_event_sequence",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "cancel_requested_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        },
+        {
+          "name": "started_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        },
+        {
+          "name": "finished_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_run_base_revision",
+          "constrained_columns": [
+            "target_trip_id",
+            "user_id",
+            "base_revision"
+          ],
+          "referred_schema": null,
+          "referred_table": "trip_revisions",
+          "referred_columns": [
+            "trip_id",
+            "user_id",
+            "revision"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_run_input_message",
+          "constrained_columns": [
+            "input_message_id",
+            "thread_id",
+            "user_id",
+            "run_id",
+            "input_message_role"
+          ],
+          "referred_schema": null,
+          "referred_table": "conversation_messages",
+          "referred_columns": [
+            "message_id",
+            "thread_id",
+            "user_id",
+            "run_id",
+            "role"
+          ],
+          "options": {
+            "initially": "DEFERRED",
+            "deferrable": true
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_run_session",
+          "constrained_columns": [
+            "session_digest",
+            "user_id",
+            "auth_version"
+          ],
+          "referred_schema": null,
+          "referred_table": "auth_sessions",
+          "referred_columns": [
+            "session_digest",
+            "user_id",
+            "auth_version"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_run_target_trip",
+          "constrained_columns": [
+            "target_trip_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "trips",
+          "referred_columns": [
+            "trip_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_run_thread",
+          "constrained_columns": [
+            "thread_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "threads",
+          "referred_columns": [
+            "thread_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_run_usage",
+          "constrained_columns": [
+            "usage_ref",
+            "run_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "usage_records",
+          "referred_columns": [
+            "usage_id",
+            "run_id",
+            "user_id"
+          ],
+          "options": {
+            "initially": "DEFERRED",
+            "deferrable": true
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_runs_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "run_id",
+            "user_id",
+            "requirements_version"
+          ],
+          "name": "uq_run_requirements",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "run_id",
+            "target_trip_id",
+            "user_id",
+            "base_revision"
+          ],
+          "name": "uq_run_target_version",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "run_id",
+            "thread_id",
+            "user_id"
+          ],
+          "name": "uq_run_thread_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "run_id",
+            "user_id"
+          ],
+          "name": "uq_runs_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_run_counters",
+          "sqltext": "requirements_version >= 1 AND auth_version >= 1 AND attempt >= 1 AND next_event_sequence >= 1 AND input_message_role::text = 'user'::text",
+          "comment": null
+        },
+        {
+          "name": "ck_run_error_json",
+          "sqltext": "error_json IS NULL OR tm_snapshot_valid(error_json)",
+          "comment": null
+        },
+        {
+          "name": "ck_run_kind",
+          "sqltext": "kind::text = ANY (ARRAY['GENERATE'::character varying, 'MODIFY'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_run_no_credentials",
+          "sqltext": "tm_request_safe(request_json)",
+          "comment": null
+        },
+        {
+          "name": "ck_run_outcome",
+          "sqltext": "status::text = 'SUCCEEDED'::text AND result_ref IS NOT NULL AND error_json IS NULL AND finished_at IS NOT NULL OR status::text = 'FAILED'::text AND result_ref IS NULL AND error_json IS NOT NULL AND finished_at IS NOT NULL OR status::text = 'CANCELLED'::text AND result_ref IS NULL AND finished_at IS NOT NULL OR (status::text = ANY (ARRAY['QUEUED'::character varying, 'RUNNING'::character varying, 'CANCEL_REQUESTED'::character varying]::text[])) AND result_ref IS NULL AND error_json IS NULL AND finished_at IS NULL",
+          "comment": null
+        },
+        {
+          "name": "ck_run_preference_snapshot",
+          "sqltext": "preference_snapshot IS NULL OR tm_snapshot_valid(preference_snapshot)",
+          "comment": null
+        },
+        {
+          "name": "ck_run_request_json",
+          "sqltext": "request_json IS NULL OR tm_snapshot_valid(request_json)",
+          "comment": null
+        },
+        {
+          "name": "ck_run_requirements_snapshot",
+          "sqltext": "requirements_snapshot IS NULL OR tm_snapshot_valid(requirements_snapshot)",
+          "comment": null
+        },
+        {
+          "name": "ck_run_result_ref",
+          "sqltext": "result_ref IS NULL OR tm_snapshot_valid(result_ref)",
+          "comment": null
+        },
+        {
+          "name": "ck_run_stage",
+          "sqltext": "stage::text = ANY (ARRAY['ACCEPTED'::character varying, 'NORMALIZING'::character varying, 'READING_PREFERENCES'::character varying, 'RESEARCHING'::character varying, 'GROUNDING'::character varying, 'BUILDING_CONTEXT'::character varying, 'PLANNING'::character varying, 'CHECKING'::character varying, 'REPAIRING'::character varying, 'SAVING'::character varying, 'FINISHED'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_run_status_p0",
+          "sqltext": "status::text = ANY (ARRAY['QUEUED'::character varying, 'RUNNING'::character varying, 'SUCCEEDED'::character varying, 'FAILED'::character varying, 'CANCEL_REQUESTED'::character varying, 'CANCELLED'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_run_target",
+          "sqltext": "kind::text = 'GENERATE'::text AND target_trip_id IS NULL AND base_revision IS NULL OR kind::text = 'MODIFY'::text AND target_trip_id IS NOT NULL AND base_revision IS NOT NULL AND base_revision >= 1",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_run_active_thread",
+          "unique": true,
+          "column_names": [
+            "thread_id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_where": "((status)::text = ANY ((ARRAY['QUEUED'::character varying, 'RUNNING'::character varying, 'CANCEL_REQUESTED'::character varying, 'WAITING_INPUT'::character varying])::text[]))",
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_run_active_user",
+          "unique": true,
+          "column_names": [
+            "user_id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_where": "((status)::text = ANY ((ARRAY['QUEUED'::character varying, 'RUNNING'::character varying, 'CANCEL_REQUESTED'::character varying, 'WAITING_INPUT'::character varying])::text[]))",
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_run_requirements",
+          "unique": true,
+          "column_names": [
+            "run_id",
+            "user_id",
+            "requirements_version"
+          ],
+          "duplicates_constraint": "uq_run_requirements",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_run_target_version",
+          "unique": true,
+          "column_names": [
+            "run_id",
+            "target_trip_id",
+            "user_id",
+            "base_revision"
+          ],
+          "duplicates_constraint": "uq_run_target_version",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_run_thread_owner",
+          "unique": true,
+          "column_names": [
+            "run_id",
+            "thread_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_run_thread_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_runs_owner",
+          "unique": true,
+          "column_names": [
+            "run_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_runs_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "user_memories": {
+      "columns": [
+        {
+          "name": "memory_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "key",
+          "type": "VARCHAR(40)",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "type": "JSONB",
+          "nullable": true
+        },
+        {
+          "name": "version",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "confirmed",
+          "type": "BOOLEAN",
+          "nullable": false
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        },
+        {
+          "name": "scope",
+          "type": "VARCHAR(16)",
+          "nullable": false
+        },
+        {
+          "name": "deleted_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_user_memories_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "user_id",
+            "key",
+            "scope"
+          ],
+          "name": "uq_memory_key",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "memory_id",
+            "user_id"
+          ],
+          "name": "uq_user_memories_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_memory_key",
+          "sqltext": "key::text = ANY (ARRAY['pace'::character varying, 'max_walk_minutes_per_day'::character varying, 'dietary_restrictions'::character varying, 'prefer_indoor'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_memory_source",
+          "sqltext": "source::text = ANY (ARRAY['MANUAL'::character varying, 'EXPLICIT_CONVERSATION'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_memory_value",
+          "sqltext": "deleted_at IS NOT NULL AND value IS NULL OR deleted_at IS NULL AND value IS NOT NULL AND (key::text = 'pace'::text AND (value = ANY (ARRAY['\"RELAXED\"'::jsonb, '\"BALANCED\"'::jsonb, '\"COMPACT\"'::jsonb])) OR key::text = 'max_walk_minutes_per_day'::text AND jsonb_typeof(value) = 'number'::text AND value::text ~ '^[0-9]+$'::text AND value::numeric >= 0::numeric AND value::numeric <= 720::numeric OR key::text = 'prefer_indoor'::text AND jsonb_typeof(value) = 'boolean'::text OR key::text = 'dietary_restrictions'::text AND tm_string_set_valid(value))",
+          "comment": null
+        },
+        {
+          "name": "ck_memory_version_scope",
+          "sqltext": "version >= 1 AND confirmed AND scope::text = 'GLOBAL'::text",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_memory_key",
+          "unique": true,
+          "column_names": [
+            "user_id",
+            "key",
+            "scope"
+          ],
+          "duplicates_constraint": "uq_memory_key",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_user_memories_owner",
+          "unique": true,
+          "column_names": [
+            "memory_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_user_memories_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "trip_revisions": {
+      "columns": [
+        {
+          "name": "revision_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "trip_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "revision",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "source_run_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "submission_key",
+          "type": "VARCHAR(100)",
+          "nullable": false
+        },
+        {
+          "name": "itinerary_json",
+          "type": "JSONB",
+          "nullable": false
+        },
+        {
+          "name": "report_json",
+          "type": "JSONB",
+          "nullable": false
+        },
+        {
+          "name": "evidence_ids",
+          "type": "ARRAY",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_revision_run",
+          "constrained_columns": [
+            "source_run_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "runs",
+          "referred_columns": [
+            "run_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_revision_trip",
+          "constrained_columns": [
+            "trip_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "trips",
+          "referred_columns": [
+            "trip_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_trip_revisions_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "trip_id",
+            "user_id",
+            "revision"
+          ],
+          "name": "uq_revision_owner_number",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "source_run_id",
+            "submission_key"
+          ],
+          "name": "uq_revision_submission",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "trip_id",
+            "revision"
+          ],
+          "name": "uq_trip_revision",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "revision_id",
+            "user_id"
+          ],
+          "name": "uq_trip_revisions_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_revision_itinerary",
+          "sqltext": "itinerary_json IS NULL OR tm_snapshot_valid(itinerary_json)",
+          "comment": null
+        },
+        {
+          "name": "ck_revision_report",
+          "sqltext": "report_json IS NULL OR tm_snapshot_valid(report_json)",
+          "comment": null
+        },
+        {
+          "name": "ck_revision_shape",
+          "sqltext": "revision >= 1 AND length(submission_key::text) > 0",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_revision_owner_number",
+          "unique": true,
+          "column_names": [
+            "trip_id",
+            "user_id",
+            "revision"
+          ],
+          "duplicates_constraint": "uq_revision_owner_number",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_revision_submission",
+          "unique": true,
+          "column_names": [
+            "source_run_id",
+            "submission_key"
+          ],
+          "duplicates_constraint": "uq_revision_submission",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_trip_revision",
+          "unique": true,
+          "column_names": [
+            "trip_id",
+            "revision"
+          ],
+          "duplicates_constraint": "uq_trip_revision",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_trip_revisions_owner",
+          "unique": true,
+          "column_names": [
+            "revision_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_trip_revisions_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "trips": {
+      "columns": [
+        {
+          "name": "trip_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "origin_thread_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(200)",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false
+        },
+        {
+          "name": "current_revision",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_trip_current_revision",
+          "constrained_columns": [
+            "trip_id",
+            "user_id",
+            "current_revision"
+          ],
+          "referred_schema": null,
+          "referred_table": "trip_revisions",
+          "referred_columns": [
+            "trip_id",
+            "user_id",
+            "revision"
+          ],
+          "options": {
+            "initially": "DEFERRED",
+            "deferrable": true
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_trip_thread",
+          "constrained_columns": [
+            "origin_thread_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "threads",
+          "referred_columns": [
+            "thread_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_trips_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "trip_id",
+            "user_id"
+          ],
+          "name": "uq_trips_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_trip_head",
+          "sqltext": "current_revision >= 1 AND status::text = 'DRAFT'::text",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_trips_page",
+          "unique": false,
+          "column_names": [
+            "user_id",
+            "created_at",
+            "trip_id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_trips_owner",
+          "unique": true,
+          "column_names": [
+            "trip_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_trips_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "usage_records": {
+      "columns": [
+        {
+          "name": "usage_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "invocation_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        },
+        {
+          "name": "provider",
+          "type": "VARCHAR(100)",
+          "nullable": false
+        },
+        {
+          "name": "model",
+          "type": "VARCHAR(200)",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false
+        },
+        {
+          "name": "attempt",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "input_tokens",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "output_tokens",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "estimated_cost_minor",
+          "type": "BIGINT",
+          "nullable": true
+        },
+        {
+          "name": "pricing_version",
+          "type": "VARCHAR(100)",
+          "nullable": true
+        },
+        {
+          "name": "started_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "finished_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_usage_records_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_usage_run",
+          "constrained_columns": [
+            "run_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "runs",
+          "referred_columns": [
+            "run_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "invocation_id",
+            "attempt"
+          ],
+          "name": "uq_usage_attempt",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "usage_id",
+            "user_id"
+          ],
+          "name": "uq_usage_records_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "usage_id",
+            "run_id",
+            "user_id"
+          ],
+          "name": "uq_usage_run_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_usage_counts",
+          "sqltext": "attempt >= 1 AND (input_tokens IS NULL OR input_tokens >= 0) AND (output_tokens IS NULL OR output_tokens >= 0) AND (estimated_cost_minor IS NULL OR estimated_cost_minor >= 0)",
+          "comment": null
+        },
+        {
+          "name": "ck_usage_status",
+          "sqltext": "status::text = ANY (ARRAY['PENDING'::character varying, 'SUCCEEDED'::character varying, 'FAILED'::character varying, 'PARTIAL'::character varying, 'UNKNOWN'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_usage_time",
+          "sqltext": "finished_at IS NULL OR finished_at >= started_at",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_usage_attempt",
+          "unique": true,
+          "column_names": [
+            "invocation_id",
+            "attempt"
+          ],
+          "duplicates_constraint": "uq_usage_attempt",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_usage_records_owner",
+          "unique": true,
+          "column_names": [
+            "usage_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_usage_records_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_usage_run_owner",
+          "unique": true,
+          "column_names": [
+            "usage_id",
+            "run_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_usage_run_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "run_events": {
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "sequence",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "type",
+          "type": "VARCHAR(40)",
+          "nullable": false
+        },
+        {
+          "name": "payload",
+          "type": "JSONB",
+          "nullable": false
+        },
+        {
+          "name": "timestamp",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_event_run",
+          "constrained_columns": [
+            "run_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "runs",
+          "referred_columns": [
+            "run_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_run_events_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "run_id",
+            "sequence"
+          ],
+          "name": "uq_event_sequence",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "event_id",
+            "user_id"
+          ],
+          "name": "uq_run_events_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_event_payload",
+          "sqltext": "payload IS NULL OR tm_snapshot_valid(payload)",
+          "comment": null
+        },
+        {
+          "name": "ck_event_sequence",
+          "sqltext": "sequence >= 1",
+          "comment": null
+        },
+        {
+          "name": "ck_event_type_p0",
+          "sqltext": "type::text = ANY (ARRAY['run.started'::character varying, 'stage.changed'::character varying, 'day.ready'::character varying, 'verification.completed'::character varying, 'proposal.ready'::character varying, 'run.completed'::character varying, 'run.failed'::character varying, 'run.cancelled'::character varying]::text[])",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_event_sequence",
+          "unique": true,
+          "column_names": [
+            "run_id",
+            "sequence"
+          ],
+          "duplicates_constraint": "uq_event_sequence",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_run_events_owner",
+          "unique": true,
+          "column_names": [
+            "event_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_run_events_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "change_proposals": {
+      "columns": [
+        {
+          "name": "proposal_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "trip_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "source_run_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "creation_key",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        },
+        {
+          "name": "base_revision",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "content_hash",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "itinerary_json",
+          "type": "JSONB",
+          "nullable": false
+        },
+        {
+          "name": "report_json",
+          "type": "JSONB",
+          "nullable": false
+        },
+        {
+          "name": "diff_json",
+          "type": "JSONB",
+          "nullable": false
+        },
+        {
+          "name": "impact_days",
+          "type": "ARRAY",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false
+        },
+        {
+          "name": "expires_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "confirmed_revision",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_change_proposals_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_proposal_base",
+          "constrained_columns": [
+            "trip_id",
+            "user_id",
+            "base_revision"
+          ],
+          "referred_schema": null,
+          "referred_table": "trip_revisions",
+          "referred_columns": [
+            "trip_id",
+            "user_id",
+            "revision"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_proposal_confirmed",
+          "constrained_columns": [
+            "trip_id",
+            "user_id",
+            "confirmed_revision"
+          ],
+          "referred_schema": null,
+          "referred_table": "trip_revisions",
+          "referred_columns": [
+            "trip_id",
+            "user_id",
+            "revision"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_proposal_run",
+          "constrained_columns": [
+            "source_run_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "runs",
+          "referred_columns": [
+            "run_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_proposal_run_target",
+          "constrained_columns": [
+            "source_run_id",
+            "trip_id",
+            "user_id",
+            "base_revision"
+          ],
+          "referred_schema": null,
+          "referred_table": "runs",
+          "referred_columns": [
+            "run_id",
+            "target_trip_id",
+            "user_id",
+            "base_revision"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_proposal_trip",
+          "constrained_columns": [
+            "trip_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "trips",
+          "referred_columns": [
+            "trip_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "proposal_id",
+            "user_id"
+          ],
+          "name": "uq_change_proposals_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "source_run_id",
+            "creation_key"
+          ],
+          "name": "uq_proposal_action",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_proposal_confirmation",
+          "sqltext": "status::text = 'CONFIRMED'::text AND confirmed_revision IS NOT NULL AND confirmed_revision = (base_revision + 1) OR status::text <> 'CONFIRMED'::text AND confirmed_revision IS NULL",
+          "comment": null
+        },
+        {
+          "name": "ck_proposal_days",
+          "sqltext": "tm_day_set_valid(impact_days)",
+          "comment": null
+        },
+        {
+          "name": "ck_proposal_diff_json",
+          "sqltext": "diff_json IS NULL OR tm_snapshot_valid(diff_json)",
+          "comment": null
+        },
+        {
+          "name": "ck_proposal_expiry",
+          "sqltext": "expires_at > created_at",
+          "comment": null
+        },
+        {
+          "name": "ck_proposal_itinerary_json",
+          "sqltext": "itinerary_json IS NULL OR tm_snapshot_valid(itinerary_json)",
+          "comment": null
+        },
+        {
+          "name": "ck_proposal_report_json",
+          "sqltext": "report_json IS NULL OR tm_snapshot_valid(report_json)",
+          "comment": null
+        },
+        {
+          "name": "ck_proposal_shape",
+          "sqltext": "base_revision >= 1 AND content_hash::text ~ '^[0-9a-f]{64}$'::text AND creation_key::text = 'create_proposal'::text",
+          "comment": null
+        },
+        {
+          "name": "ck_proposal_status",
+          "sqltext": "status::text = ANY (ARRAY['READY'::character varying, 'CONFIRMED'::character varying, 'EXPIRED'::character varying, 'REJECTED'::character varying]::text[])",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_change_proposals_owner",
+          "unique": true,
+          "column_names": [
+            "proposal_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_change_proposals_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_proposal_action",
+          "unique": true,
+          "column_names": [
+            "source_run_id",
+            "creation_key"
+          ],
+          "duplicates_constraint": "uq_proposal_action",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "evidence_items": {
+      "columns": [
+        {
+          "name": "evidence_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        },
+        {
+          "name": "provider",
+          "type": "VARCHAR(100)",
+          "nullable": false
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "observed_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "expires_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        },
+        {
+          "name": "data_origin",
+          "type": "VARCHAR(16)",
+          "nullable": false
+        },
+        {
+          "name": "normalized_json",
+          "type": "JSONB",
+          "nullable": false
+        },
+        {
+          "name": "raw_excerpt",
+          "type": "TEXT",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_evidence_items_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_evidence_run",
+          "constrained_columns": [
+            "run_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "runs",
+          "referred_columns": [
+            "run_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "evidence_id",
+            "user_id"
+          ],
+          "name": "uq_evidence_items_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_evidence_expiry",
+          "sqltext": "expires_at IS NULL OR expires_at > observed_at",
+          "comment": null
+        },
+        {
+          "name": "ck_evidence_kind",
+          "sqltext": "kind::text = ANY (ARRAY['WEB'::character varying, 'PLACE'::character varying, 'ROUTE'::character varying, 'OPENING'::character varying, 'WEATHER'::character varying, 'FIXTURE'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_evidence_origin",
+          "sqltext": "data_origin::text = ANY (ARRAY['FIXTURE'::character varying, 'REAL'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_evidence_snapshot",
+          "sqltext": "normalized_json IS NULL OR tm_snapshot_valid(normalized_json)",
+          "comment": null
+        },
+        {
+          "name": "ck_evidence_source_url",
+          "sqltext": "source_url IS NULL OR source_url ~ '^https://'::text",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_evidence_items_owner",
+          "unique": true,
+          "column_names": [
+            "evidence_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_evidence_items_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "context_snapshots": {
+      "columns": [
+        {
+          "name": "snapshot_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "requirements_version",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "model_ref",
+          "type": "VARCHAR(200)",
+          "nullable": false
+        },
+        {
+          "name": "prompt_version",
+          "type": "VARCHAR(100)",
+          "nullable": false
+        },
+        {
+          "name": "policy_version",
+          "type": "VARCHAR(100)",
+          "nullable": false
+        },
+        {
+          "name": "message_ids",
+          "type": "ARRAY",
+          "nullable": false
+        },
+        {
+          "name": "evidence_ids",
+          "type": "ARRAY",
+          "nullable": false
+        },
+        {
+          "name": "preference_snapshot",
+          "type": "JSONB",
+          "nullable": false
+        },
+        {
+          "name": "token_budget",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "input_hash",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "redacted_input_json",
+          "type": "JSONB",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_context_requirements",
+          "constrained_columns": [
+            "run_id",
+            "user_id",
+            "requirements_version"
+          ],
+          "referred_schema": null,
+          "referred_table": "runs",
+          "referred_columns": [
+            "run_id",
+            "user_id",
+            "requirements_version"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_context_run",
+          "constrained_columns": [
+            "run_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "runs",
+          "referred_columns": [
+            "run_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_context_snapshots_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "snapshot_id",
+            "user_id"
+          ],
+          "name": "uq_context_snapshots_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_context_input",
+          "sqltext": "redacted_input_json IS NULL OR tm_snapshot_valid(redacted_input_json)",
+          "comment": null
+        },
+        {
+          "name": "ck_context_preferences",
+          "sqltext": "preference_snapshot IS NULL OR tm_snapshot_valid(preference_snapshot)",
+          "comment": null
+        },
+        {
+          "name": "ck_context_shape",
+          "sqltext": "requirements_version >= 1 AND token_budget >= 1 AND input_hash::text ~ '^[0-9a-f]{64}$'::text",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_context_snapshots_owner",
+          "unique": true,
+          "column_names": [
+            "snapshot_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_context_snapshots_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "run_artifacts": {
+      "columns": [
+        {
+          "name": "artifact_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        },
+        {
+          "name": "ref_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "schema_version",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        },
+        {
+          "name": "content_hash",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_artifact_run",
+          "constrained_columns": [
+            "run_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "runs",
+          "referred_columns": [
+            "run_id",
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        },
+        {
+          "name": "fk_run_artifacts_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "artifact_id",
+            "user_id"
+          ],
+          "name": "uq_run_artifacts_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_artifact_kind",
+          "sqltext": "kind::text = ANY (ARRAY['REQUIREMENTS'::character varying, 'CONTEXT_SNAPSHOT'::character varying, 'EVIDENCE'::character varying, 'USAGE'::character varying, 'TRIP_REVISION'::character varying, 'PROPOSAL'::character varying, 'VERIFICATION_REPORT'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_artifact_shape",
+          "sqltext": "schema_version::text = 'p0.v1'::text AND content_hash::text ~ '^[0-9a-f]{64}$'::text",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_run_artifacts_owner",
+          "unique": true,
+          "column_names": [
+            "artifact_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_run_artifacts_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "idempotency_records": {
+      "columns": [
+        {
+          "name": "record_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "operation",
+          "type": "VARCHAR(200)",
+          "nullable": false
+        },
+        {
+          "name": "idempotency_key",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "request_hash",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "resource_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "resource_kind",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        },
+        {
+          "name": "response_status",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "response_json",
+          "type": "JSONB",
+          "nullable": false
+        },
+        {
+          "name": "expires_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_idempotency_records_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "user_id",
+            "operation",
+            "idempotency_key"
+          ],
+          "name": "uq_idempotency_key",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "record_id",
+            "user_id"
+          ],
+          "name": "uq_idempotency_records_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_idempotency_no_credentials",
+          "sqltext": "tm_request_safe(response_json)",
+          "comment": null
+        },
+        {
+          "name": "ck_idempotency_resource_kind",
+          "sqltext": "resource_kind::text = ANY (ARRAY['THREAD'::character varying, 'RUN'::character varying, 'TRIP'::character varying, 'PROPOSAL'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_idempotency_response",
+          "sqltext": "response_json IS NULL OR tm_snapshot_valid(response_json)",
+          "comment": null
+        },
+        {
+          "name": "ck_idempotency_shape",
+          "sqltext": "request_hash::text ~ '^[0-9a-f]{64}$'::text AND length(operation::text) > 0 AND response_status >= 200 AND response_status <= 299 AND expires_at > created_at",
+          "comment": null
+        },
+        {
+          "name": "ck_no_auth_response_cache",
+          "sqltext": "operation::text !~* '(auth|login|logout|password)'::text",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_idempotency_key",
+          "unique": true,
+          "column_names": [
+            "user_id",
+            "operation",
+            "idempotency_key"
+          ],
+          "duplicates_constraint": "uq_idempotency_key",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_idempotency_records_owner",
+          "unique": true,
+          "column_names": [
+            "record_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_idempotency_records_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "users": {
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(128)",
+          "nullable": false
+        },
+        {
+          "name": "username_normalized",
+          "type": "VARCHAR(32)",
+          "nullable": false
+        },
+        {
+          "name": "password_hash",
+          "type": "TEXT",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false
+        },
+        {
+          "name": "auth_version",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "username_normalized"
+          ],
+          "name": "uq_users_normalized",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_password_hash_present",
+          "sqltext": "length(password_hash) > 0",
+          "comment": null
+        },
+        {
+          "name": "ck_user_auth_version",
+          "sqltext": "auth_version >= 1",
+          "comment": null
+        },
+        {
+          "name": "ck_user_status",
+          "sqltext": "status::text = ANY (ARRAY['ACTIVE'::character varying, 'DISABLED'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_username_normalized",
+          "sqltext": "username_normalized::text ~ '^[a-z0-9_]{3,32}$'::text",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_users_normalized",
+          "unique": true,
+          "column_names": [
+            "username_normalized"
+          ],
+          "duplicates_constraint": "uq_users_normalized",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "auth_sessions": {
+      "columns": [
+        {
+          "name": "session_digest",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "auth_version",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "absolute_expires_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "revoked_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_auth_sessions_user_id",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {},
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "session_digest",
+            "user_id"
+          ],
+          "name": "uq_auth_sessions_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "session_digest",
+            "user_id",
+            "auth_version"
+          ],
+          "name": "uq_session_auth_snapshot",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_session_auth_version",
+          "sqltext": "auth_version >= 1",
+          "comment": null
+        },
+        {
+          "name": "ck_session_digest",
+          "sqltext": "session_digest::text ~ '^[0-9a-f]{64}$'::text",
+          "comment": null
+        },
+        {
+          "name": "ck_session_expiry",
+          "sqltext": "absolute_expires_at > created_at",
+          "comment": null
+        },
+        {
+          "name": "ck_session_revocation",
+          "sqltext": "revoked_at IS NULL OR revoked_at >= created_at",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_auth_sessions_owner",
+          "unique": true,
+          "column_names": [
+            "session_digest",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_auth_sessions_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_session_auth_snapshot",
+          "unique": true,
+          "column_names": [
+            "session_digest",
+            "user_id",
+            "auth_version"
+          ],
+          "duplicates_constraint": "uq_session_auth_snapshot",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    }
+  }
+}

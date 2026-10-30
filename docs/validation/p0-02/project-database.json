@@ -1,0 +1,81 @@
+{
+  "postgresql_version": "16.13",
+  "current_database": "travel_maker",
+  "migration_version": "0002_p0_persistence",
+  "business_row_counts": {
+    "users": 0,
+    "auth_sessions": 0,
+    "threads": 0,
+    "conversation_messages": 0,
+    "user_memories": 0,
+    "trips": 0,
+    "trip_revisions": 0,
+    "runs": 0,
+    "run_events": 0,
+    "change_proposals": 0,
+    "evidence_items": 0,
+    "usage_records": 0,
+    "context_snapshots": 0,
+    "run_artifacts": 0,
+    "idempotency_records": 0
+  },
+  "remaining_test_databases": [],
+  "table_names": [
+    "alembic_version",
+    "users",
+    "auth_sessions",
+    "threads",
+    "conversation_messages",
+    "runs",
+    "user_memories",
+    "trip_revisions",
+    "trips",
+    "usage_records",
+    "run_events",
+    "change_proposals",
+    "evidence_items",
+    "context_snapshots",
+    "run_artifacts",
+    "idempotency_records"
+  ],
+  "foreign_key_count": 37,
+  "check_count": 63,
+  "non_internal_triggers": [
+    {
+      "relname": "change_proposals",
+      "tgname": "guard_change_proposals_references"
+    },
+    {
+      "relname": "change_proposals",
+      "tgname": "immutable_proposal_snapshot"
+    },
+    {
+      "relname": "context_snapshots",
+      "tgname": "guard_context_snapshots_references"
+    },
+    {
+      "relname": "conversation_messages",
+      "tgname": "guard_conversation_messages_references"
+    },
+    {
+      "relname": "idempotency_records",
+      "tgname": "guard_idempotency_records_references"
+    },
+    {
+      "relname": "run_artifacts",
+      "tgname": "guard_run_artifacts_references"
+    },
+    {
+      "relname": "runs",
+      "tgname": "guard_runs_references"
+    },
+    {
+      "relname": "trip_revisions",
+      "tgname": "guard_trip_revisions_references"
+    },
+    {
+      "relname": "trip_revisions",
+      "tgname": "immutable_revisions"
+    }
+  ]
+}

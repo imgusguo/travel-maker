@@ -1,0 +1,31 @@
+{
+  "notice": "Development attempts only; final result is the separate 91-test suite. No reference fixtures or expected business outputs were changed.",
+  "attempts": [
+    {
+      "stage": "first isolated migration",
+      "exit_code": 1,
+      "result": "1 failed and 1 setup error",
+      "cause_observed": "ProgrammingError while executing frozen multi-statement SQL containing percent/format syntax",
+      "action": "Execute migration DDL with no_parameters=True; verified empty and incremental upgrade plus repeat upgrade",
+      "local_log": ".local/p0-02-initial-tests.txt"
+    },
+    {
+      "stage": "first complete persistence suite",
+      "exit_code": 1,
+      "result": "3 failed, 59 passed",
+      "cause_observed": "Owner FK negatives encountered an unrelated existing sequence/action unique constraint before the intended FK",
+      "action": "Isolate fixture collisions; retain SQLSTATE 23503 owner-FK expectation and retain separate unique-constraint negatives",
+      "local_log": ".local/p0-02-tests-first-full.txt"
+    },
+    {
+      "stage": "expanded reserved-status negative",
+      "exit_code": 1,
+      "result": "1 failed, 66 passed",
+      "cause_observed": "WAITING_INPUT was rejected by ck_run_outcome before ck_run_status_p0",
+      "action": "Assert the observed outcome CHECK; retain the same rejected value, SQLSTATE 23514 and both database constraints",
+      "local_log": ".local/p0-02-tests-third-full.txt"
+    }
+  ],
+  "final_pytest_exit": 0,
+  "final_tests_passed": 93
+}

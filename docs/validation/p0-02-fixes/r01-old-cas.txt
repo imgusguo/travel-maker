@@ -1,0 +1,26 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_concurrent_revision_replay_reconciles_after_blocked_cas[same_action_same_content] _
+
+persistence_engine = Engine(postgresql+psycopg://travel_maker:***@127.0.0.1:55432/tm_p002_test_ab36449848f9)
+mode = 'same_action_same_content'
+
+    @pytest.mark.parametrize('mode', ['same_action_same_content', 'same_action_different_content', 'different_action'])
+    def test_concurrent_revision_replay_reconciles_after_blocked_cas(persistence_engine, mode):
+        user, ids = graph(persistence_engine)
+        actions = ['review_commit', 'review_other' if mode == 'different_action' else 'review_commit']
+        contents = [{'data_origin': 'FIXTURE', 'variant': i if mode == 'same_action_different_content' else 0} for i in range(2)]
+        results = revision_race(persistence_engine, user, ids['trip'], [
+            lambda repo, action=action, content=content: repo.append_trip_revision(
+                ids['trip'], 1, ids['modify'], action, content, {'data_origin': 'FIXTURE'})
+            for action, content in zip(actions, contents)
+        ], mode)
+        if mode == 'same_action_same_content':
+>           assert all(row['result'] == 'OK' for row in results)
+E           assert False
+E            +  where False = all(<generator object test_concurrent_revision_replay_reconciles_after_blocked_cas.<locals>.<genexpr> at 0x000002170B5C8A00>)
+
+tests\test_persistence_review_fixes.py:84: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_persistence_review_fixes.py::test_concurrent_revision_replay_reconciles_after_blocked_cas[same_action_same_content]
+1 failed in 1.17s

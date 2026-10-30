@@ -1,0 +1,24 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_ test_invalid_draft_source_rejected_at_commit_and_whole_transaction_rolls_back[same_user_other_run] _
+
+persistence_engine = Engine(postgresql+psycopg://travel_maker:***@127.0.0.1:55432/tm_p002_test_d11f82d0c1ef)
+reference = 'same_user_other_run'
+
+    @pytest.mark.parametrize('reference', ['same_user_other_run', 'other_user', 'missing_trip', 'missing_revision'])
+    def test_invalid_draft_source_rejected_at_commit_and_whole_transaction_rolls_back(persistence_engine, reference):
+        user, ids = graph(persistence_engine)
+        other, other_ids = graph(persistence_engine)
+        with transaction(persistence_engine) as session:
+            end_fixture_run(session, UserResources(session, user.scope).get_run(ids['modify']))
+            current = submission(session, user)
+            run_id, thread_id = current.run_id, current.thread_id
+        event_id, new_thread_id = None, None
+>       with pytest.raises(PersistenceError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE PersistenceError
+
+tests\test_persistence_review_fixes.py:134: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_persistence_review_fixes.py::test_invalid_draft_source_rejected_at_commit_and_whole_transaction_rolls_back[same_user_other_run]
+1 failed in 1.15s

@@ -1,8 +1,8 @@
 # Travel Maker 本地开发与 Compose 运行
 
-日期：2026-10-29 ｜ 本批范围：P0-01 ｜ 状态：已验收（工程节点）
+更新：2026-10-30 ｜ 运行范围：P0-01 与 P0-02（均已验收）
 
-P0-01 已通过主会话 [复审](reviews/P0-01-R01-复审报告.md)，R01 已关闭；P0-02 当前未开始。当前只有连接状态页面和健康 API，未实现账户、行程或 Agent。状态以 [唯一看板](05-开发里程碑与进度追踪.md) 为准；原 [实施报告](implementation-reports/P0-01-实施报告.md) 与 [修复报告](implementation-reports/P0-01-R01-修复报告.md) 保留提交时的历史状态。
+P0-01 与 P0-02 已验收；P0-02 两项问题通过 [独立复审](reviews/P0-02-R01-R02-复审报告.md) 关闭，当前 head=0003_run_result_source，P0-03 未开始。当前只有连接状态页面和健康 API，15 张业务表与仓储不代表注册登录、历史或规划业务可用。唯一状态见 [05](05-开发里程碑与进度追踪.md)，原实施/修复报告保留提交时记录。
 
 ## 1. 前置条件与配置
 
@@ -89,10 +89,11 @@ docker compose exec -T frontend nginx -v
 docker compose exec -T frontend nginx -t
 ```
 
-迁移是显式运维步骤，健康探测不替代迁移；本批仅建立 `0001_baseline`。`upgrade head` 可重复执行。只出现 `alembic_version` 表是预期结果，账户/会话/行程表留给 P0-02。核对方式：
+迁移是显式运维步骤，健康探测不替代迁移。`0001_baseline`、已应用的 `0002_p0_persistence` 及其冻结辅助 SQL 保持原样；0002 创建 15 张业务表，当前 head `0003_run_result_source` 替换引用检查函数，要求 TRIP_DRAFT 的版本来源与当前 run 一致，不增删表或清空数据。`upgrade head` 可重复执行，`alembic check` 核对 metadata 无差异。运行前须重建 backend 镜像，使容器包含新迁移。核对方式：
 
 ```powershell
 docker compose exec -T postgres psql -U travel_maker -d travel_maker -c 'SELECT version_num FROM alembic_version;' -c '\dt'
+docker compose exec -T backend alembic check
 ```
 
 如果 Docker 构建阶段访问 Docker Hub 鉴权端点超时，可先通过 Docker 引擎预拉取固定镜像再重新构建；本机本次这样恢复成功，未修改系统代理或 Docker 全局配置：
@@ -146,6 +147,16 @@ uv run --no-project --python 3.12 --with jsonschema==4.26.0 python docs/validati
 ```
 
 测试套件中的集成测试连接本项目真实 PG/Redis，需要先运行基础设施并正确生成 `.env`。只检查配置负例时可以在 backend 执行 `uv run --frozen pytest tests/test_config.py -q`，不要求真实依赖。
+
+P0-02 的两个持久化测试文件通过本项目 PostgreSQL 管理连接创建 `tm_p002_test_<12位随机十六进制>` 数据库。分别测试空库直接到 head、0001 增量到 head、含合法数据的 0002 增量到 0003、重复升级；数据工厂显式标记 FIXTURE。每次运行在 finally 中仅删除本次确实创建且命名匹配的临时库，不对项目库 TRUNCATE、降级或清空，不删除数据卷。该测试需要当前 travel_maker 用户的建库权限；当前本地容器已具备，不代表生产角色应具备这种权限。
+
+```powershell
+Push-Location backend
+uv run --frozen pytest tests/test_persistence.py tests/test_persistence_review_fixes.py -q
+Pop-Location
+```
+
+完整后端套件当前 102 项，其中 81 项为持久化测试，包含 11 组独立 PG 连接竞争。新增 3 组用第三连接锁住 trip，并通过 pg_stat_activity 确认两个请求都阻塞在 CAS 后才释放，覆盖同动作同内容、同动作异内容、不同动作；不替换仓储方法或 Mock 返回。证据默认写入 `.local/p0-02-db-tests.json`，可通过进程环境 `TM_PERSISTENCE_EVIDENCE` 指定，不包含连接密码。只跑修复回归可用 `uv run --frozen pytest tests/test_persistence_review_fixes.py -q`，预期 9 项通过。若进程被强制终止，按该次证据中的 created_databases/cleaned_databases 核对残留，不按库名前缀批量删除。0002/0003 的 downgrade 明确禁用；生产回退策略本批未实现。0003 校验后续写入，不自动修复迁移前的错误来源记录；本项目库升级时 15 张业务表均为空。
 
 以下故障检查会短暂停止本项目 PostgreSQL/Redis，并在 finally 中恢复；不要在另一个会话同时修改这些服务。默认不注入故障，必须显式给出开关：
 

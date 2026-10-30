@@ -2,9 +2,9 @@ from alembic import context
 from sqlalchemy import create_engine, pool
 
 from app.config import load_settings
+from app.persistence.models import Base
 
-# No business metadata exists in P0-01. P0-02 will attach its model metadata here.
-target_metadata = None
+target_metadata = Base.metadata
 
 
 def run():
@@ -25,8 +25,10 @@ def run():
                     context.run_migrations()
         finally:
             engine.dispose()
-    except Exception:
-        raise RuntimeError("Migration failed; check isolated PostgreSQL and migration configuration") from None
+    except Exception as exc:
+        original = getattr(exc, "orig", exc)
+        sqlstate = getattr(original, "sqlstate", "unavailable")
+        raise RuntimeError(f"Migration failed ({type(original).__name__}, SQLSTATE {sqlstate}); check migration configuration") from None
 
 
 run()

@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "final_pytest_count": 102,
+  "real_pg_persistence_tests": 81,
+  "independent_connection_scenarios": 11,
+  "new_review_regressions": 9,
+  "all_test_databases_cleaned": true,
+  "tracked_and_untracked_source_whitespace": "PASS",
+  "git_diff_check": 0,
+  "git_cached_diff_check": 0,
+  "initial_spec_document_check": {
+    "exit_code": 1,
+    "reason": "self-linked output file not yet created",
+    "resolution": "create explicitly pending output destination then replace with real PASS result; validator unchanged"
+  },
+  "unchanged_locks_and_accepted_frontend": true
+}

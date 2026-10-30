@@ -1,0 +1,5 @@
+NAME                    IMAGE                         COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+travel-maker-backend    travel-maker-backend:p0-01    "uvicorn app.main:cr…"   backend    5 minutes ago   Up 5 minutes (healthy)   127.0.0.1:18000->8000/tcp
+travel-maker-frontend   travel-maker-frontend:p0-01   "/docker-entrypoint.…"   frontend   18 hours ago    Up 18 hours              127.0.0.1:8080->80/tcp
+travel-maker-postgres   postgres:16.13-alpine3.23     "docker-entrypoint.s…"   postgres   23 hours ago    Up 17 hours (healthy)    127.0.0.1:55432->5432/tcp
+travel-maker-redis      redis:7.4.8-alpine3.21        "docker-entrypoint.s…"   redis      23 hours ago    Up 17 hours (healthy)    127.0.0.1:56379->6379/tcp

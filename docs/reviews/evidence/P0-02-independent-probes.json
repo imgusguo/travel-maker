@@ -1,0 +1,38 @@
+{
+  "scope": "independent P0-02 review probes; FIXTURE data only",
+  "concurrent_same_action": [
+    {
+      "pid": 38050,
+      "outcome": "OK",
+      "revision_id": "194e9318-1cae-4971-b604-5dd070e19bfb",
+      "revision": 2,
+      "replayed": false
+    },
+    {
+      "pid": 38051,
+      "outcome": "REVISION_CONFLICT",
+      "http_status": 409
+    }
+  ],
+  "later_sequential_retry": {
+    "outcome": "OK",
+    "replayed": true,
+    "revision_id": "194e9318-1cae-4971-b604-5dd070e19bfb"
+  },
+  "revision_count": 2,
+  "unrelated_run_result": {
+    "committed": true,
+    "status": "SUCCEEDED",
+    "run_id": "fb9e67c0-8e07-439c-85b1-0b7c5a17e608",
+    "referenced_revision_source_run_id": "b9a3bbf4-7c22-4b6c-9107-5b1d8230343f",
+    "same_user": true,
+    "source_run_matches": false
+  },
+  "cleanup_complete": true,
+  "created_databases": [
+    "tm_p002_test_de93dd8b1564"
+  ],
+  "cleaned_databases": [
+    "tm_p002_test_de93dd8b1564"
+  ]
+}

@@ -4,9 +4,9 @@
 
 ## 当前状态
 
-- 文档版本：v0.4，2026-10-29。
-- 阶段：P0-00 规格与 P0-01 工程已验收，R01 已复审关闭；下一节点 P0-02，业务实现未开始。
-- 已建立最小 FastAPI / React 工程、独立 PostgreSQL / Redis、健康检查、空迁移基线和两条运行路径；尚无账户、行程或 Agent 业务，未验证真实模型与外部旅游服务。
+- 文档版本：v0.4，实施状态更新于 2026-10-30。
+- 阶段：P0-00、P0-01、P0-02 已验收（3/23），P0-02 两项问题已复审关闭；下一节点 P0-03，当前未开始。
+- 最小前后端、独立 PG/Redis、健康链路已建立；新增 15 张业务表、归属仓储及增量迁移。注册登录、个人历史 API/页面、规划及 Agent 尚未实现，未调用真实旅游提供方。
 - 已确定方向：Python、LangChain / LangGraph、FastAPI、JavaScript / TypeScript；账密账户、历史行程与偏好；Redis；本机与 Docker；三线协作与受控 Leader–Worker，后续可能部署 Render。
 - 新增工程目标：薄 Harness、统一工具执行与应用级授权、上下文压缩、父子预算、调用账本、执行轨迹工作台与可重复评测。
 - 本版补齐：P0 原始聊天消息持久化，P1 摘要不删除业务原文，P2 精选资源受控导入、审核发布与版本更新。
@@ -37,6 +37,8 @@
 | [本地开发与 Compose 运行](docs/08-本地开发与Compose运行.md) | 安装、配置、本机与完整 Compose 启动、迁移、检查、故障复现与停止 |
 | [P0-01 实施报告](docs/implementation-reports/P0-01-实施报告.md) | 代码交付、实际验证证据、限制及主会话审查入口 |
 | [P0-01 R01 修复报告](docs/implementation-reports/P0-01-R01-修复报告.md) | Nginx 动态 DNS、隔离地址变化回归及复审证据 |
+| [P0-02 实施报告](docs/implementation-reports/P0-02-实施报告.md) | 已验收 Git 基线、模型/迁移、归属/版本约束与真实 PG 验证 |
+| [P0-02 R01/R02 修复报告](docs/implementation-reports/P0-02-R01-R02-修复报告.md) | 同动作并发重放、草稿来源校验、0003 增量迁移及真实 PG 回归 |
 
 ## 当前工程运行
 
@@ -51,7 +53,9 @@ docker compose exec -T backend alembic current
 Invoke-RestMethod http://localhost:8080/api/health/ready
 ```
 
-打开 [连接状态页面](http://localhost:8080)，页面真实读取健康 API。存活检查 `/api/health/live` 返回 200；就绪检查 `/api/health/ready` 实际查询 PG/Redis，依赖失败返回 503。迁移当前只建立 `0001_baseline` 与 Alembic 版本表，不创建业务表。停止用 `docker compose --profile full stop`，保留独立数据卷。完整的本机开发路径、端口与停止方法见 [运行说明](docs/08-本地开发与Compose运行.md)。
+打开 [连接状态页面](http://localhost:8080)，页面真实读取健康 API。存活检查 `/api/health/live` 返回 200；就绪检查 `/api/health/ready` 实际查询 PG/Redis，依赖失败返回 503。当前 head 为 `0003_run_result_source`，在 0002 的 15 张业务表上补齐草稿结果来源校验；不代表认证或规划业务已可用。停止用 `docker compose --profile full stop`，保留独立数据卷。两条路径的运行说明见 [08](docs/08-本地开发与Compose运行.md)。
+
+已验收基线在 main 本地提交为 `20b2f27f4ddab5bb46acee2fcabd4913b52225ad`；P0-02 已验收但尚未创建第二个实现提交，下一批由编码会话先提交本批代码与审查材料再开工。backend 下执行 `uv run --frozen pytest -q`，会在本项目 PG 中创建并清理唯一命名的临时测试数据库，不清空项目库。
 
 实施自测覆盖本机和完整 Compose 的连接、依赖故障及恢复、配置负例、前端类型/构建和规格校验；R01 已改为 Docker DNS + 共享 upstream 自动解析后端地址，隔离回归验证 IP 确实变化且不重启或 reload Nginx，详见 [修复报告](docs/implementation-reports/P0-01-R01-修复报告.md)。主会话已独立复跑并通过 [复审](docs/reviews/P0-01-R01-复审报告.md)，P0-01 已验收；完整 M1 尚未实现或验收。
 
@@ -86,7 +90,7 @@ Agent Worker 是逻辑角色，后台 Python Worker 是运行进程；多个子 
 
 P0 完成业务基线、已用执行接口、基础轨迹与评测；P1 完成最小 Leader + Web 子 Agent、上下文压缩、持久执行与工作台，达成第一里程碑。P2 接入私有历史经验和精选资料 RAG、确认后记忆及独立 Planning Worker，完成三类 Worker 的协作与对照评测。只读分享、行中增强和 MCP 后续扩展。
 
-P0-00 已完成规格校验，结果见 [校验记录](docs/validation/P0-00-规格校验记录.md)；[复审](docs/reviews/P0-01-R01-复审报告.md) 已关闭首轮 R01 并验收 P0-01，下一节点为 P0-02（业务持久化与归属），当前未开始，具体状态见 [唯一进度看板](docs/05-开发里程碑与进度追踪.md)。高德已由用户申请、真实调用待验证；主模型与 Tavily 的提供方/凭据情况待确认，Embedding 到 P2 再落实。这些依赖不阻塞工程、账户和规则内核。
+P0-00 与 P0-01 已验收，R01 已通过 [复审](docs/reviews/P0-01-R01-复审报告.md) 关闭。P0-02 的同动作并发幂等及来源关联两项问题已通过 [独立复审](docs/reviews/P0-02-R01-R02-复审报告.md)，本节点已验收；编码会话先提交本批已验收实现再进入 P0-03，当前未开始；实际状态见 [唯一进度看板](docs/05-开发里程碑与进度追踪.md)。高德实调、主模型和 Tavily 仍待落实，Embedding 在 P2 验证；这些不阻塞本批持久化交付。
 
 ## 设计原则
 

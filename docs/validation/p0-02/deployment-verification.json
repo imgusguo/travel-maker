@@ -1,0 +1,11 @@
+{
+  "backend_image_id": "sha256:440739925936bcfd518203f54ef6adab734f6e577d3c6fee547d9e074c240ad2",
+  "source_and_running_file_sha256": {
+    "backend/app/persistence/__init__.py": "aef411d5e81b7457455ba38b122ac3ce83bc2174bb081c051030cfa3dc989bab",
+    "backend/app/persistence/database.py": "d253ba9d5f2c9d96488f58099ffae403796f1f9befed2f99fec6169fb53923f7",
+    "backend/app/persistence/models.py": "73ae4d9c3669258a09be539f2eca375a81471940145e5c1b00b5313de24f2cd5",
+    "backend/app/persistence/repositories.py": "28d0d6a4f6b01a557da361bc80d141af0bbab8cf00185e171fb22e62ab0b3555",
+    "backend/app/persistence/types.py": "89934676355adfcc2d744a7fffd15c7a503e56a3e18885d41eff49fcb03094f8"
+  },
+  "result": "PASS"
+}

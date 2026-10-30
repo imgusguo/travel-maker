@@ -1,0 +1,2 @@
+0002_p0_persistence (head)
+No new upgrade operations detected.

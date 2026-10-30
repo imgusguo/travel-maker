@@ -2,3 +2,5 @@
 *.png binary
 # Preserve whitespace in archived command evidence; source files keep normal checks.
 docs/validation/**/*.txt whitespace=-blank-at-eol,-blank-at-eof
+# Frozen generated DDL retains its accepted SQL whitespace; never rewrite it.
+backend/migrations/versions/0002_p0_persistence.py whitespace=-blank-at-eol

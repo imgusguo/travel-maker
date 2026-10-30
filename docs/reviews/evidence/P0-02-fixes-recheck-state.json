@@ -1,0 +1,135 @@
+{
+  "only_expected_function_change": true,
+  "protected_files_unchanged": {
+    "backend/migrations/versions/0002_p0_persistence.py": true,
+    "backend/migrations/p0_02_guards.py": true,
+    "backend/migrations/versions/0001_baseline.py": true,
+    "contracts/p0.schema.json": true,
+    "contracts/fixtures/p0-cases.json": true
+  },
+  "project_migration": "0003_run_result_source",
+  "transaction_isolation": "read committed",
+  "business_row_counts": {
+    "auth_sessions": 0,
+    "change_proposals": 0,
+    "context_snapshots": 0,
+    "conversation_messages": 0,
+    "evidence_items": 0,
+    "idempotency_records": 0,
+    "run_artifacts": 0,
+    "run_events": 0,
+    "runs": 0,
+    "threads": 0,
+    "trip_revisions": 0,
+    "trips": 0,
+    "usage_records": 0,
+    "user_memories": 0,
+    "users": 0
+  },
+  "leftover_test_databases": [],
+  "deployed_guard_matches_0003": true,
+  "pytest_exit": 0,
+  "test_calls": 102,
+  "concurrency_scenarios": 11,
+  "review_reference_scenarios": [
+    {
+      "scenario": "own_produced_draft",
+      "committed": true,
+      "run_id": "9ff4c1e0-055c-416f-8a58-074f8fb86958",
+      "revision_source_run_id": "9ff4c1e0-055c-416f-8a58-074f8fb86958",
+      "status": "SUCCEEDED",
+      "source_run_matches": true
+    },
+    {
+      "scenario": "same_user_other_run",
+      "committed": false,
+      "run_id": "bf957fb3-c78d-4c6a-a723-193119a14b33",
+      "result": "NOT_FOUND",
+      "http_status": 404,
+      "message": "Resource not found",
+      "status_after_rollback": "QUEUED",
+      "result_ref_after_rollback": null,
+      "event_rolled_back": true,
+      "thread_rolled_back": true,
+      "event_sequence_after_rollback": 1
+    },
+    {
+      "scenario": "other_user",
+      "committed": false,
+      "run_id": "9923f4cd-b44b-4068-a750-c729f0581622",
+      "result": "NOT_FOUND",
+      "http_status": 404,
+      "message": "Resource not found",
+      "status_after_rollback": "QUEUED",
+      "result_ref_after_rollback": null,
+      "event_rolled_back": true,
+      "thread_rolled_back": true,
+      "event_sequence_after_rollback": 1
+    },
+    {
+      "scenario": "missing_trip",
+      "committed": false,
+      "run_id": "37d5fe24-81f4-482f-93d5-6cca38915dab",
+      "result": "NOT_FOUND",
+      "http_status": 404,
+      "message": "Resource not found",
+      "status_after_rollback": "QUEUED",
+      "result_ref_after_rollback": null,
+      "event_rolled_back": true,
+      "thread_rolled_back": true,
+      "event_sequence_after_rollback": 1
+    },
+    {
+      "scenario": "missing_revision",
+      "committed": false,
+      "run_id": "59cacd7d-b50c-42be-a7e4-97bd3fcce221",
+      "result": "NOT_FOUND",
+      "http_status": 404,
+      "message": "Resource not found",
+      "status_after_rollback": "QUEUED",
+      "result_ref_after_rollback": null,
+      "event_rolled_back": true,
+      "thread_rolled_back": true,
+      "event_sequence_after_rollback": 1
+    }
+  ],
+  "migration_runs": [
+    {
+      "database": "tm_p002_test_025e8a18175b",
+      "upgrade": "head twice",
+      "from": "empty",
+      "revision": "0003_run_result_source",
+      "result": "PASS"
+    },
+    {
+      "database": "tm_p002_test_d9c980fdc0a1",
+      "upgrade": "0001_baseline",
+      "result": "PASS"
+    },
+    {
+      "database": "tm_p002_test_d9c980fdc0a1",
+      "upgrade": "head twice",
+      "from": "0001_baseline",
+      "revision": "0003_run_result_source",
+      "result": "PASS"
+    },
+    {
+      "database": "tm_p002_test_16a3ebfd77e0",
+      "upgrade": "0002_p0_persistence",
+      "result": "PASS"
+    },
+    {
+      "database": "tm_p002_test_16a3ebfd77e0",
+      "upgrade": "head twice",
+      "from": "0002_p0_persistence",
+      "revision": "0003_run_result_source",
+      "result": "PASS"
+    }
+  ],
+  "test_cleanup_complete": true,
+  "workspace_hashes": {
+    "backend/app/persistence/repositories.py": "351015704dcccbf1731176a1ab706c4a4220c0aef998d4fd5742233812307d48",
+    "backend/migrations/versions/0003_run_result_source.py": "c112ec6a26ab4ec4b79d5e46f5455774d66e62cb2d4f13fd6189772e708ee7bb"
+  },
+  "result": "PASS"
+}
