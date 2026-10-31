@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -29,6 +30,14 @@ class Settings(BaseSettings):
     session_idle_seconds: int = Field(default=1800, ge=1, le=1800)
     cookie_secure: bool = False
     allowed_origins: list[str] | None = None
+    cursor_signing_key: SecretStr
+
+    @field_validator('cursor_signing_key')
+    @classmethod
+    def cursor_key(cls, value):
+        if not re.fullmatch(r'[0-9a-fA-F]{64}', value.get_secret_value()):
+            raise ValueError('Expected a separate 32-byte hexadecimal signing key')
+        return value
 
     @property
     def browser_origins(self):

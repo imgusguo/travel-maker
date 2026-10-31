@@ -7,6 +7,7 @@ import pytest
 from app.config import ConfigurationError, load_settings
 
 VALID = {
+    "CURSOR_SIGNING_KEY": "c" * 64,  # Non-secret isolated test configuration.
     "DATABASE_URL": "postgresql+psycopg://travel_maker:test_password@localhost:55432/travel_maker",
     "REDIS_URL": "redis://:test_password@localhost:56379/0",
 }

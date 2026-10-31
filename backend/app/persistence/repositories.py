@@ -106,11 +106,87 @@ class UserResources:
         self.session.flush()
         return item
 
+    def create_thread_idempotent(self, title, key):
+        operation = '/api/threads'
+        fingerprint = request_fingerprint({'title': title})
+        old = self._lock_idempotency(operation, key, fingerprint)
+        if old is not None:
+            self.get_thread(old.resource_id)  # Never replay across a missing/foreign resource.
+            if old.resource_kind != 'THREAD' or old.response_status != 201:
+                raise PersistenceError('DEPENDENCY_UNAVAILABLE', 503, 'Stored response unavailable')
+            return {k: v for k, v in old.response_json.items() if k != 'schema_version'}, True
+        item = self.create_thread(title)
+        response = {'thread_id': str(item.thread_id), 'title': item.title,
+                    'created_at': item.created_at.isoformat().replace('+00:00', 'Z')}
+        self._remember(operation, key, fingerprint, item.thread_id, 'THREAD', response, status=201)
+        self.session.flush()
+        return response, False
+
     def list_threads(self, limit=20, cursor=None):
         return self._history_page(Thread, Thread.thread_id, limit, cursor)
 
     def list_trips(self, limit=20, cursor=None):
         return self._history_page(Trip, Trip.trip_id, limit, cursor)
+
+    def list_trip_summaries(self, limit=20, cursor=None):
+        query = select(Trip.trip_id, Trip.title, Trip.current_revision, Trip.updated_at, Trip.created_at,
+            TripRevision.report_json['structure_status'].as_string().label('structure_status'),
+            TripRevision.report_json['fact_status'].as_string().label('fact_status'),
+            TripRevision.itinerary_json['data_origin'].as_string().label('data_origin')).join(TripRevision,
+                (TripRevision.trip_id == Trip.trip_id) & (TripRevision.user_id == Trip.user_id)
+                & (TripRevision.revision == Trip.current_revision)).where(Trip.user_id == self.scope.user_id)
+        if cursor is not None:
+            query = query.where(tuple_(Trip.created_at, Trip.trip_id) < tuple_(*cursor))
+        rows = list(self.session.execute(query.order_by(Trip.created_at.desc(), Trip.trip_id.desc()).limit(_limit(limit)+1)).mappings())
+        more = len(rows) > limit
+        rows = rows[:limit]
+        return Page(rows, (rows[-1]['created_at'], rows[-1]['trip_id']) if more else None)
+
+    def current_trip_revision(self, trip_id):
+        # One statement snapshot: no head read followed by a different revision read.
+        row = self.session.scalar(select(TripRevision).join(Trip,
+            (Trip.trip_id == TripRevision.trip_id) & (Trip.user_id == TripRevision.user_id)
+            & (Trip.current_revision == TripRevision.revision)).where(
+                Trip.trip_id == trip_id, Trip.user_id == self.scope.user_id))
+        if row is None:
+            raise not_found()
+        return row
+
+    def list_revision_summaries(self, trip_id, limit=20, cursor=None):
+        self.get_trip(trip_id)
+        query = select(TripRevision.revision_id, TripRevision.revision, TripRevision.source_run_id,
+            TripRevision.created_at,
+            TripRevision.report_json['structure_status'].as_string().label('structure_status'),
+            TripRevision.report_json['fact_status'].as_string().label('fact_status'),
+            TripRevision.itinerary_json['data_origin'].as_string().label('data_origin')).where(
+                TripRevision.trip_id == trip_id, TripRevision.user_id == self.scope.user_id)
+        if cursor is not None:
+            query = query.where(tuple_(TripRevision.created_at, TripRevision.revision_id) < tuple_(*cursor))
+        rows = list(self.session.execute(query.order_by(TripRevision.created_at.desc(), TripRevision.revision_id.desc())
+                                        .limit(_limit(limit)+1)).mappings())
+        more = len(rows) > limit
+        rows = rows[:limit]
+        return Page(rows, (rows[-1]['created_at'], rows[-1]['revision_id']) if more else None)
+
+    def require_reference_owners(self, references):
+        """Batch validate indirect public references; never serialize foreign IDs.
+
+        Write-time guards remain intact. These reads also reject a reference
+        whose target ownership changed later through an administrative write.
+        """
+        references = list(references)
+        evidence = {ref_id for kind, ref_id, _ in references if kind == 'EVIDENCE'}
+        proposals = {ref_id for kind, ref_id, _ in references if kind == 'PROPOSAL'}
+        revisions = {(ref_id, version) for kind, ref_id, version in references if kind == 'TRIP_REVISION'}
+        for model, key, ids in [(Evidence, Evidence.evidence_id, evidence), (Proposal, Proposal.proposal_id, proposals)]:
+            if ids and set(self.session.scalars(select(key).where(model.user_id == self.scope.user_id, key.in_(ids)))) != ids:
+                raise not_found()
+        if revisions:
+            found = set(self.session.execute(select(TripRevision.trip_id, TripRevision.revision).where(
+                TripRevision.user_id == self.scope.user_id,
+                tuple_(TripRevision.trip_id, TripRevision.revision).in_(revisions))))
+            if found != revisions:
+                raise not_found()
 
     def _history_page(self, model, key, limit, cursor):
         query = select(model).where(model.user_id == self.scope.user_id)

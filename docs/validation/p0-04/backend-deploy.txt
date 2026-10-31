@@ -1,0 +1,6 @@
+ Container travel-maker-backend Recreate 
+ Container travel-maker-backend Recreated 
+ Container travel-maker-backend Starting 
+ Container travel-maker-backend Started 
+ Container travel-maker-backend Waiting 
+ Container travel-maker-backend Healthy 

@@ -16,6 +16,8 @@ from app.auth.routes import router as auth_router
 from app.auth.service import AuthService, AuthError
 from app.auth.security import PasswordUnavailable
 from app.persistence.database import PersistenceError
+from app.business.cursors import Cursors
+from app.business.routes import router as business_router
 
 
 def create_app(settings=None) -> FastAPI:
@@ -36,17 +38,18 @@ def create_app(settings=None) -> FastAPI:
 
     app = FastAPI(title="Travel Maker", version="0.1.0", lifespan=lifespan)
     app.state.settings = settings
+    app.state.cursors = Cursors(settings.cursor_signing_key)
     app.add_middleware(
         CORSMiddleware, allow_origins=settings.browser_origins,
-        allow_credentials=True, allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type", "X-CSRF-Token", "X-Travel-Client"],
+        allow_credentials=True, allow_methods=["GET", "POST", "PUT", "DELETE"],
+        allow_headers=["Content-Type", "X-CSRF-Token", "X-Travel-Client", "Idempotency-Key"],
         expose_headers=["Retry-After"],
     )
 
     @app.middleware('http')
     async def no_auth_cache(request, call_next):
         response = await call_next(request)
-        if request.url.path.startswith('/api/auth/') or request.url.path.startswith('/api/me'):
+        if request.url.path.startswith(('/api/auth/', '/api/me', '/api/threads', '/api/trips')):
             response.headers['Cache-Control'] = 'no-store'
             response.headers['Pragma'] = 'no-cache'
         return response
@@ -89,6 +92,7 @@ def create_app(settings=None) -> FastAPI:
         return error_response(code, status)
 
     app.include_router(auth_router)
+    app.include_router(business_router)
 
     @app.get("/api/health/live", response_model=LiveHealth)
     async def live() -> LiveHealth:

@@ -17,7 +17,7 @@ class ErrorDetail(StrictModel):
 class ErrorBody(StrictModel):
     code: Literal["DEPENDENCY_UNAVAILABLE", "INVALID_REQUEST", "AUTH_REQUIRED",
                   "INVALID_CREDENTIALS", "USERNAME_TAKEN", "FORBIDDEN", "RATE_LIMITED",
-                  "NOT_FOUND"]
+                  "NOT_FOUND", "PREFERENCE_CONFLICT", "IDEMPOTENCY_CONFLICT"]
     message: str = Field(min_length=1, max_length=300)
     retryable: bool
     details: list[ErrorDetail] = Field(max_length=30)

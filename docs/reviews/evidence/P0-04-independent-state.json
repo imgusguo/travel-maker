@@ -1,0 +1,130 @@
+{
+  "project_business_rows": {
+    "auth_sessions": 0,
+    "change_proposals": 0,
+    "context_snapshots": 0,
+    "conversation_messages": 0,
+    "evidence_items": 0,
+    "idempotency_records": 0,
+    "run_artifacts": 0,
+    "run_events": 0,
+    "runs": 0,
+    "threads": 0,
+    "trip_revisions": 0,
+    "trips": 0,
+    "usage_records": 0,
+    "user_memories": 0,
+    "users": 0
+  },
+  "migration": "0003_run_result_source",
+  "leftover_test_databases": [],
+  "leftover_p003_p004_test_keys": 0,
+  "leftover_acl_test_users": 0,
+  "temporary_listeners": {
+    "8000": false,
+    "5173": false
+  },
+  "leftover_compose_overrides": [],
+  "runtime_sources": {
+    "backend/app/business/__init__.py": {
+      "workspace_sha256": "934acc233799b274c44c6474eede90dfcf7bab83e277672df2586924c0c2df41",
+      "container_sha256": "934acc233799b274c44c6474eede90dfcf7bab83e277672df2586924c0c2df41",
+      "same": true
+    },
+    "backend/app/business/cursors.py": {
+      "workspace_sha256": "a61643223a2156488be14d285465ec39afaa47565b520c8a85baf9627e6dbace",
+      "container_sha256": "a61643223a2156488be14d285465ec39afaa47565b520c8a85baf9627e6dbace",
+      "same": true
+    },
+    "backend/app/business/models.py": {
+      "workspace_sha256": "675385496fdf56dbb013b0b7dd8b7712a6166b15b73fe80f8789c034d2c0ec1c",
+      "container_sha256": "675385496fdf56dbb013b0b7dd8b7712a6166b15b73fe80f8789c034d2c0ec1c",
+      "same": true
+    },
+    "backend/app/business/routes.py": {
+      "workspace_sha256": "a7fb145a2dd105711ea6b246a102a04f16d922ac7837b16940e495a857413db8",
+      "container_sha256": "a7fb145a2dd105711ea6b246a102a04f16d922ac7837b16940e495a857413db8",
+      "same": true
+    },
+    "backend/app/config.py": {
+      "workspace_sha256": "560d3651c6d8f05ce5b54aa390eefcd1f5898679fe222befec1640d593e6a130",
+      "container_sha256": "560d3651c6d8f05ce5b54aa390eefcd1f5898679fe222befec1640d593e6a130",
+      "same": true
+    },
+    "backend/app/main.py": {
+      "workspace_sha256": "a5201afed9a49c4ecdc842258fbee983dc67aac69ae5236b6220feea0e594c3b",
+      "container_sha256": "a5201afed9a49c4ecdc842258fbee983dc67aac69ae5236b6220feea0e594c3b",
+      "same": true
+    },
+    "backend/app/health.py": {
+      "workspace_sha256": "4decd3bae77b8106738738ba396be9ceb3042ed0baf087691440c99adfc13b57",
+      "container_sha256": "4decd3bae77b8106738738ba396be9ceb3042ed0baf087691440c99adfc13b57",
+      "same": true
+    },
+    "backend/app/persistence/repositories.py": {
+      "workspace_sha256": "3df4d8d8b2c16cfaa991d84ed4caca9732d58d9c4209ca59191d42e7edd834be",
+      "container_sha256": "3df4d8d8b2c16cfaa991d84ed4caca9732d58d9c4209ca59191d42e7edd834be",
+      "same": true
+    }
+  },
+  "protected_files_unchanged": {
+    "backend/migrations/versions/0001_baseline.py": true,
+    "backend/migrations/versions/0002_p0_persistence.py": true,
+    "backend/migrations/versions/0003_run_result_source.py": true,
+    "backend/migrations/p0_02_guards.py": true,
+    "contracts/p0.schema.json": true,
+    "contracts/fixtures/p0-cases.json": true,
+    "frontend/nginx.conf": true,
+    "frontend/vite.config.ts": true,
+    "backend/app/auth/limits.py": true,
+    "backend/app/auth/routes.py": true,
+    "backend/app/auth/security.py": true,
+    "backend/app/auth/service.py": true,
+    "backend/app/auth/__init__.py": true
+  },
+  "test_count": 199,
+  "concurrency_groups": 17,
+  "suite_db_cleanup": true,
+  "suite_auth_cleanup_count": 36,
+  "suite_business_cleanup_count": 51,
+  "http_paths": {
+    "local": {
+      "result": "PASS",
+      "restart": {
+        "before_pid": 64596,
+        "after_pid": 43508,
+        "changed": true
+      },
+      "database_cleanup_complete": true,
+      "redis_owned_keys_cleaned": true,
+      "normal_compose_restored_before_db_drop": null,
+      "snapshot_before_sha256": "8fef6911e1ce2a3b7091df1a2ccbaa8794cd59ab573ce749a7b6443a0cfcd9f8",
+      "snapshot_after_sha256": "8fef6911e1ce2a3b7091df1a2ccbaa8794cd59ab573ce749a7b6443a0cfcd9f8",
+      "old_cursor_valid_after_restart": true,
+      "observations": 58
+    },
+    "compose": {
+      "result": "PASS",
+      "restart": {
+        "before_pid": 68292,
+        "after_pid": 71848,
+        "changed": true
+      },
+      "database_cleanup_complete": true,
+      "redis_owned_keys_cleaned": true,
+      "normal_compose_restored_before_db_drop": true,
+      "snapshot_before_sha256": "814290d7057fb838dc03a5b175d478ddb1b48366c8b24b5f047035bd2b7959a0",
+      "snapshot_after_sha256": "814290d7057fb838dc03a5b175d478ddb1b48366c8b24b5f047035bd2b7959a0",
+      "old_cursor_valid_after_restart": true,
+      "observations": 58
+    }
+  },
+  "normal_runtime_config": {
+    "database": "travel_maker",
+    "app_env": "development",
+    "data_mode": "REAL"
+  },
+  "git_head": "ef3c3380eca2326588388ae6e78b71113e25e06f",
+  "staging_empty": true,
+  "result": "PASS"
+}

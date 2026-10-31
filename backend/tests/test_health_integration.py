@@ -32,7 +32,10 @@ def test_real_health_and_cors():
         assert "access-control-allow-origin" not in response.headers
         assert set(client.get("/openapi.json").json()["paths"]) == {
             "/api/health/live", "/api/health/ready", "/api/auth/register",
-            "/api/auth/login", "/api/auth/logout", "/api/me", "/api/me/password"}
+            "/api/auth/login", "/api/auth/logout", "/api/me", "/api/me/password",
+            "/api/me/memories", "/api/me/memories/{key}", "/api/threads",
+            "/api/threads/{thread_id}/messages", "/api/trips", "/api/trips/{trip_id}",
+            "/api/trips/{trip_id}/revisions", "/api/trips/{trip_id}/revisions/{revision}"}
 
 
 @pytest.mark.parametrize("dependency", ["postgresql", "redis"])

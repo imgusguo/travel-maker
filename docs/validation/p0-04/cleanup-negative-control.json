@@ -1,0 +1,37 @@
+{
+  "scope": "P0-04 FIXTURE HTTP/read-only history, real PG/Redis, no planner write API",
+  "base_url": "http://localhost:8000",
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "operation": "/api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "operation": "/api/auth/login",
+      "expected": 200,
+      "actual": 200
+    }
+  ],
+  "shared_ip_counters": "retained with normal TTL",
+  "redis_owned_keys_cleaned": true,
+  "deliberate_failure_control": true,
+  "owned_redis_keys": [
+    "tm:test:ratelimit:login-user:58188fdc0e98a9764c9154881a64bb773348b2a3d18bf78f4e38be4e03a05c34",
+    "tm:test:ratelimit:protected-user:cd590e313110be534e8a287b50877decca5bbcb824b123a4fbb9e353994ce27c",
+    "tm:test:session:4d5d5847a4a61ef1034353cc5fd896a5d317d7f1e16b847806f7139461ecd48f"
+  ],
+  "result": "FAIL",
+  "error_type": "RuntimeError",
+  "created_databases": [
+    "tm_p002_test_4f528c6fede4"
+  ],
+  "cleaned_databases": [
+    "tm_p002_test_4f528c6fede4"
+  ],
+  "database_cleanup_complete": true
+}

@@ -1,8 +1,8 @@
 # Travel Maker 本地开发与 Compose 运行
 
-更新：2026-10-30 ｜ 运行范围：P0-01～P0-03 已验收，P0-04 未开始
+更新：2026-10-31 ｜ 运行范围：P0-01～P0-04 已验收，P0-05 未开始
 
-P0-01～P0-03 已验收，当前 head=0003_run_result_source；P0-03 认证后端通过 [独立审查](reviews/P0-03-代码审查报告.md)，原 [实施报告](implementation-reports/P0-03-实施报告.md) 保留提交时记录。前端仍为连接状态页面，后端提供健康与五个认证 API；历史、规划业务和 Agent 未实现，P0-04 未开始。唯一状态见 [05](05-开发里程碑与进度追踪.md)，原报告保留历史记录。
+P0-01～P0-04 已验收，head=0003_run_result_source。P0-04 十个偏好与个人历史 API 通过 [独立审查](reviews/P0-04-代码审查报告.md)，原 [实施报告](implementation-reports/P0-04-实施报告.md) 保留提交时状态。前端仍为连接状态页；规划/Agent 未实现，P0-05 未开始。唯一状态见 [05](05-开发里程碑与进度追踪.md)，原报告保留历史记录。
 
 ## 1. 前置条件与配置
 
@@ -23,7 +23,9 @@ docker ps -a --format '{{.Names}} | {{.Ports}} | {{.Status}}'
 
 实测使用 Python 3.12.15、uv 0.12.23、Node 24.13.0、npm 11.6.2、Docker Engine 29.9.2、Compose 5.6.1。Python 的实际运行时位于 `C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\python.exe`；系统 `python` WindowsApps 别名不可用，`py -3.12` 也不能直接找到此运行时。不需要修改系统 PATH。若本机没有对应版本，可执行 `uv python install 3.12.15`；前端按 `.node-version` 配置 Node，使用 npm，不混用多个包管理器。
 
-setup 脚本从 [.env.example](../.env.example) 创建被忽略的根目录 `.env`，为 PG/Redis 分别生成 32 字节随机值，以十六进制编码；已有 `.env` 原样保留。不将实际值复制到聊天、报告或浏览器。Compose 使用生成的无 URL 保留字符口令；若手工更换为含特殊字符的口令，必须同时正确处理 DSN 编码及 Compose Redis 配置，当前脚本不提供这种手工轮换路径。已存在数据卷时，修改 `.env` 不会自动修改数据库中的密码。
+setup 脚本从 [.env.example](../.env.example) 创建被忽略的根目录 `.env`，为 PG/Redis 分别生成 32 字节随机值，以十六进制编码；已有 `.env` 的配置/口令保留，缺少的新签名项按下文追加。不将实际值复制到聊天、报告或浏览器。Compose 使用生成的无 URL 保留字符口令；若手工更换为含特殊字符的口令，必须同时正确处理 DSN 编码及 Compose Redis 配置，当前脚本不提供这种手工轮换路径。已存在数据卷时，修改 `.env` 不会自动修改数据库中的密码。
+
+P0-04 新增独立 `CURSOR_SIGNING_KEY`（32 字节随机值的 64 位十六进制），必填且仅后端使用。重新执行 `./scripts/setup-local.ps1` 会只追加缺失的签名密钥，已有配置/口令不覆盖；再次执行不改变已有密钥。示例占位符不可直接运行。签名密钥不复用数据库/Redis 密码、不进入前端或公开游标；本机及 Compose 使用同一配置。轮换只会使旧历史游标返回 422，应从第一页重新查询，不会恢复或撤销登录。
 
 配置优先级：进程环境变量覆盖 `.env`；后端默认读取绝对项目根目录 `.env`，`TM_ENV_FILE` 可显式选择其他文件。`DATABASE_URL`、`REDIS_URL` 必填，拒绝错误协议、空口令、占位符、非法端口和 URL 参数。错误只输出字段名。`.env` 中的非后端配置项允许忽略；这不是业务请求的未知字段策略。
 
@@ -125,7 +127,7 @@ docker compose --profile full stop
 | Compose API | localhost:18000 | travel-maker-backend | Docker 内 postgres:5432 / redis:6379 |
 | Nginx 前端 | localhost:8080 | travel-maker-frontend | 静态文件及 /api 反向代理 |
 
-Compose 项目和网络为 `travel-maker` / `travel-maker_default`。全部宿主发布端口绑定回环。容器、网络、卷均独立，不复用 bd-agent、zhanggui 等项目服务。卷实际存储在 Docker Desktop Linux VM 的 Docker 卷目录，不是 Windows 项目目录。Redis 当前没有业务 Session 数据；后续键前缀与撤销逻辑在对应节点实施。
+Compose 项目和网络为 `travel-maker` / `travel-maker_default`。全部宿主发布端口绑定回环。容器、网络、卷均独立，不复用 bd-agent、zhanggui 等项目服务。卷实际存储在 Docker Desktop Linux VM 的 Docker 卷目录，不是 Windows 项目目录。Redis 已实现 Session/限流，键前缀与持久撤销见第 6 节；它不是原始消息或历史行程的权威存储。
 
 镜像使用明确版本，实际拉取 digest 见 [镜像证据](validation/p0-01/image-digests.txt)。Python 与 Node 镜像和本机版本对齐，PostgreSQL 16 暂不启用 pgvector；Redis 7.4 提供后续 Session/缓存/限流基础。Nginx 是静态文件及代理服务。没有使用 latest，也未增加 Worker/队列/云服务。
 
@@ -156,7 +158,7 @@ uv run --frozen pytest tests/test_persistence.py tests/test_persistence_review_f
 Pop-Location
 ```
 
-完整后端套件当前 144 项，其中原 102 项继续通过，新增 42 项认证/配置测试；原 81 项持久化测试包含 11 组独立 PG 连接竞争。新增 3 组用第三连接锁住 trip，并通过 pg_stat_activity 确认两个请求都阻塞在 CAS 后才释放，覆盖同动作同内容、同动作异内容、不同动作；不替换仓储方法或 Mock 返回。证据默认写入 `.local/p0-02-db-tests.json`，可通过进程环境 `TM_PERSISTENCE_EVIDENCE` 指定，不包含连接密码。只跑修复回归可用 `uv run --frozen pytest tests/test_persistence_review_fixes.py -q`，预期 9 项通过。若进程被强制终止，按该次证据中的 created_databases/cleaned_databases 核对残留，不按库名前缀批量删除。0002/0003 的 downgrade 明确禁用；生产回退策略本批未实现。0003 校验后续写入，不自动修复迁移前的错误来源记录；本项目库升级时 15 张业务表均为空。
+完整后端套件当前 199 项，原 144 项继续通过，P0-04 新增 55 项。原持久化 11 组加本批 6 组，共 17 组独立 PG 连接竞争。其中 P0-02 修复的 3 组用第三连接锁住 trip，并通过 pg_stat_activity 确认两个请求都阻塞在 CAS 后才释放，覆盖同动作同内容、同动作异内容、不同动作；不替换仓储方法或 Mock 返回。证据默认写入 `.local/p0-02-db-tests.json`，可通过进程环境 `TM_PERSISTENCE_EVIDENCE` 指定，不包含连接密码。只跑修复回归可用 `uv run --frozen pytest tests/test_persistence_review_fixes.py -q`，预期 9 项通过。若进程被强制终止，按该次证据中的 created_databases/cleaned_databases 核对残留，不按库名前缀批量删除。0002/0003 的 downgrade 明确禁用；生产回退策略本批未实现。0003 校验后续写入，不自动修复迁移前的错误来源记录；本项目库升级时 15 张业务表均为空。
 
 以下故障检查会短暂停止本项目 PostgreSQL/Redis，并在 finally 中恢复；不要在另一个会话同时修改这些服务。默认不注入故障，必须显式给出开关：
 
@@ -235,3 +237,35 @@ uv run --project backend --frozen python scripts/verify_auth_http.py --base-url 
 ```
 
 脚本失败退出非零，不打印 Cookie/CSRF/密码。本机脚本停止自己启动的 API/Vite，Compose 保留运行。脚本需本地项目 PG/Redis 管理连接，用于验收，不是产品账户清理接口或生产运维工具。
+
+## 7. P0-04 偏好与个人历史
+
+后端新增 GET `/api/me/memories`、PUT/DELETE `/api/me/memories/{key}`、POST/GET `/api/threads`、GET `/api/threads/{id}/messages`、GET `/api/trips`、GET `/api/trips/{id}`、GET `/api/trips/{id}/revisions` 和 GET `/api/trips/{id}/revisions/{revision}`。不开放 POST runs/messages、规划/体检/确认；前端没有新增页面。
+
+写请求沿用 Origin、JSON、CSRF；POST threads 另需规范 UUID 的 Idempotency-Key。CORS 已允许 PUT/DELETE 和该请求头。所有私有数据响应 no-store。偏好 PUT 接收 `{value,scope:'GLOBAL',expected_version}`，四类 key 严格决定 value；删除在查询参数传 expected_version，并仍发送 JSON Content-Type。墓碑版本保留，GET versions 可见，重建使用该版本；重复删除不重复增版。
+
+线程/行程/版本列表 limit 默认 20、上限 100，以 next_cursor 继续；消息将整数 next_cursor 作为下次 after_sequence。分页/投影及相同时间排序见 [07](07-P0实施规格与固定样例.md)。质量只读取保存报告，GET 不生成、体检或调用提供方。FIXTURE 样例显式标注，业务表不是供任意请求填入 Graph State 的入口。
+
+```powershell
+./scripts/setup-local.ps1
+docker compose up -d --wait postgres redis
+Push-Location backend
+uv run --frozen pytest tests/test_business.py -q
+uv run --frozen pytest -q
+uv run --frozen alembic current
+uv run --frozen alembic check
+Pop-Location
+```
+
+完整认证及业务 HTTP 重启验收使用唯一临时数据库，真实注册/登录后，才通过受控仓储夹具填充自己的消息和行程。该写入不是产品 HTTP 生成/消息入口。以下两种方式**顺序执行**：
+
+```powershell
+uv run --project backend --frozen python scripts/verify_business_http.py --base-url http://localhost:8000 --origin http://localhost:5173 --start-local --evidence .local/business-local.json
+docker compose --profile full build backend
+docker compose --profile full up -d --no-deps --wait backend
+uv run --project backend --frozen python scripts/verify_business_http.py --base-url http://localhost:8080 --origin http://localhost:8080 --compose --evidence .local/business-compose.json
+```
+
+本机 8000 须空闲，脚本不接管已有进程。Compose 模式会暂时将本项目 backend 指向临时库（test/FIXTURE）并实际重启；PG/Redis/前端和卷保留，结束后先恢复项目正常 Compose 配置，再 DROP 本次临时库。应在没有其他人同时操作该 backend 时复跑；不要与故障注入并行。脚本仅清本次用户/会话专用 Redis 键，**不删除共享登录 IP 限流键**。失败返回非零，证据不保存凭据。
+
+本机临时进程结束后停止；Compose 正常服务继续运行。未改动冻结迁移，head 仍为 0003_run_result_source。重复读取及跨真实 API 重启的摘要/消息顺序/偏好和版本证据见 [P0-04 实施报告](implementation-reports/P0-04-实施报告.md)。
