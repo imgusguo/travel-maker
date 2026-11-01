@@ -4,3 +4,6 @@
 docs/validation/**/*.txt whitespace=-blank-at-eol,-blank-at-eof
 # Frozen generated DDL retains its accepted SQL whitespace; never rewrite it.
 backend/migrations/versions/0002_p0_persistence.py whitespace=-blank-at-eol
+# Accepted extracted contracts and archived unified diffs retain original bytes.
+backend/app/domain/contracts.py whitespace=-blank-at-eof
+docs/validation/**/*.diff whitespace=-blank-at-eol

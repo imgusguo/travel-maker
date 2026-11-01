@@ -1,0 +1,1828 @@
+{
+  "result": "PASS",
+  "scope": "P0-05 pure FIXTURE algorithm only",
+  "cases": [
+    {
+      "case_id": "P0-C01",
+      "test_node": "tests/domain/test_rules.py::test_nine_fixed_scenarios[P0-C01]",
+      "expected": {
+        "structure_status": "WARN",
+        "fact_status": "PARTIAL",
+        "rule_codes": [
+          "BUDGET_INCOMPLETE"
+        ],
+        "real_provider_verified": false
+      },
+      "actual": {
+        "structure_status": "WARN",
+        "fact_status": "PARTIAL",
+        "report_id": "5050525d-d0c5-5a3d-82df-3122f3364fec",
+        "engine_version": "p0.v1",
+        "checked_at": "2026-10-29T02:00:00Z",
+        "issues": [
+          {
+            "issue_id": "77848162-c8cd-54a7-8070-0115610b89e7",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "COST_UNVERIFIED",
+            "paths": [
+              "/days/0/route_legs/0/costs/0",
+              "/days/0/stops/0/costs/0",
+              "/days/0/stops/1/costs/0",
+              "/days/1/route_legs/0/costs/0",
+              "/days/1/stops/0/costs/0",
+              "/days/1/stops/1/costs/0",
+              "/days/2/route_legs/0/costs/0",
+              "/days/2/stops/0/costs/0",
+              "/days/2/stops/1/costs/0"
+            ],
+            "message": "Cost unverified",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "ab148182-b8a4-5a3a-afe3-cc10ed5d2b73",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "OPENING_UNKNOWN",
+            "paths": [
+              "/days/0/stops/0",
+              "/days/0/stops/1",
+              "/days/1/stops/0",
+              "/days/1/stops/1",
+              "/days/2/stops/0",
+              "/days/2/stops/1"
+            ],
+            "message": "Opening unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "a8a5a5b4-5a02-541b-8018-3c7b4427a980",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "ROUTE_UNKNOWN",
+            "paths": [
+              "/days/0/route_legs/0",
+              "/days/1/route_legs/0",
+              "/days/2/route_legs/0"
+            ],
+            "message": "Route unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "f2258b35-c968-5ffa-8b25-602e6ad31aea",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "WALK_INCOMPLETE",
+            "paths": [
+              "/days/0/route_legs",
+              "/days/1/route_legs",
+              "/days/2/route_legs"
+            ],
+            "message": "Walk incomplete",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "1e9875e0-22c7-5771-8c7d-725c36348815",
+            "axis": "STRUCTURE",
+            "severity": "WARNING",
+            "rule_code": "BUDGET_INCOMPLETE",
+            "paths": [
+              "/cost_summary"
+            ],
+            "message": "Budget incomplete",
+            "evidence_ids": []
+          }
+        ],
+        "unverified_items": [
+          "Arrival and departure transfers",
+          "COST_UNVERIFIED: see issue paths",
+          "Complete opening and reservation rules",
+          "FIXTURE: algorithm data, not real provider verification",
+          "Lodging transfers",
+          "OPENING_UNKNOWN: see issue paths",
+          "ROUTE_UNKNOWN: see issue paths",
+          "Ticket types and per-person price allocation",
+          "WALK_INCOMPLETE: see issue paths",
+          "Weather: no queried weather fact"
+        ],
+        "cost_summary": {
+          "known_minor": 0,
+          "estimated_minor": 39000,
+          "unknown_item_count": 3,
+          "currency": "CNY",
+          "basis": "PER_PERSON"
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "case_id": "P0-C02",
+      "test_node": "tests/domain/test_rules.py::test_nine_fixed_scenarios[P0-C02]",
+      "expected": {
+        "rule_codes": [
+          "TIME_OVERLAP"
+        ]
+      },
+      "actual": {
+        "structure_status": "FAIL",
+        "fact_status": "PARTIAL",
+        "report_id": "531c0983-1a2b-5453-9a44-013e0e546a96",
+        "engine_version": "p0.v1",
+        "checked_at": "2026-10-29T02:00:00Z",
+        "issues": [
+          {
+            "issue_id": "77848162-c8cd-54a7-8070-0115610b89e7",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "COST_UNVERIFIED",
+            "paths": [
+              "/days/0/route_legs/0/costs/0",
+              "/days/0/stops/0/costs/0",
+              "/days/0/stops/1/costs/0",
+              "/days/1/route_legs/0/costs/0",
+              "/days/1/stops/0/costs/0",
+              "/days/1/stops/1/costs/0",
+              "/days/2/route_legs/0/costs/0",
+              "/days/2/stops/0/costs/0",
+              "/days/2/stops/1/costs/0"
+            ],
+            "message": "Cost unverified",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "ab148182-b8a4-5a3a-afe3-cc10ed5d2b73",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "OPENING_UNKNOWN",
+            "paths": [
+              "/days/0/stops/0",
+              "/days/0/stops/1",
+              "/days/1/stops/0",
+              "/days/1/stops/1",
+              "/days/2/stops/0",
+              "/days/2/stops/1"
+            ],
+            "message": "Opening unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "a8a5a5b4-5a02-541b-8018-3c7b4427a980",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "ROUTE_UNKNOWN",
+            "paths": [
+              "/days/0/route_legs/0",
+              "/days/1/route_legs/0",
+              "/days/2/route_legs/0"
+            ],
+            "message": "Route unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "f2258b35-c968-5ffa-8b25-602e6ad31aea",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "WALK_INCOMPLETE",
+            "paths": [
+              "/days/0/route_legs",
+              "/days/1/route_legs",
+              "/days/2/route_legs"
+            ],
+            "message": "Walk incomplete",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "ecbb215c-3ee7-51c2-83f0-33492f76343e",
+            "axis": "STRUCTURE",
+            "severity": "ERROR",
+            "rule_code": "ROUTE_GAP_TOO_SHORT",
+            "paths": [
+              "/days/1/route_legs/0/duration_minutes",
+              "/days/1/stops/1/start_at"
+            ],
+            "message": "Route gap too short",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "90dee180-422f-525b-9442-eb6884262580",
+            "axis": "STRUCTURE",
+            "severity": "ERROR",
+            "rule_code": "TIME_OVERLAP",
+            "paths": [
+              "/days/1/stops/0/end_at",
+              "/days/1/stops/1/start_at"
+            ],
+            "message": "Time overlap",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "1e9875e0-22c7-5771-8c7d-725c36348815",
+            "axis": "STRUCTURE",
+            "severity": "WARNING",
+            "rule_code": "BUDGET_INCOMPLETE",
+            "paths": [
+              "/cost_summary"
+            ],
+            "message": "Budget incomplete",
+            "evidence_ids": []
+          }
+        ],
+        "unverified_items": [
+          "Arrival and departure transfers",
+          "COST_UNVERIFIED: see issue paths",
+          "Complete opening and reservation rules",
+          "FIXTURE: algorithm data, not real provider verification",
+          "Lodging transfers",
+          "OPENING_UNKNOWN: see issue paths",
+          "ROUTE_UNKNOWN: see issue paths",
+          "Ticket types and per-person price allocation",
+          "WALK_INCOMPLETE: see issue paths",
+          "Weather: no queried weather fact"
+        ],
+        "cost_summary": {
+          "known_minor": 0,
+          "estimated_minor": 39000,
+          "unknown_item_count": 3,
+          "currency": "CNY",
+          "basis": "PER_PERSON"
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "case_id": "P0-C03",
+      "test_node": "tests/domain/test_rules.py::test_nine_fixed_scenarios[P0-C03]",
+      "expected": {
+        "rule_codes": [
+          "ROUTE_GAP_TOO_SHORT"
+        ]
+      },
+      "actual": {
+        "structure_status": "FAIL",
+        "fact_status": "PARTIAL",
+        "report_id": "0257e183-b6e9-5e03-8fb5-ba4f7ec5ba1e",
+        "engine_version": "p0.v1",
+        "checked_at": "2026-10-29T02:00:00Z",
+        "issues": [
+          {
+            "issue_id": "77848162-c8cd-54a7-8070-0115610b89e7",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "COST_UNVERIFIED",
+            "paths": [
+              "/days/0/route_legs/0/costs/0",
+              "/days/0/stops/0/costs/0",
+              "/days/0/stops/1/costs/0",
+              "/days/1/route_legs/0/costs/0",
+              "/days/1/stops/0/costs/0",
+              "/days/1/stops/1/costs/0",
+              "/days/2/route_legs/0/costs/0",
+              "/days/2/stops/0/costs/0",
+              "/days/2/stops/1/costs/0"
+            ],
+            "message": "Cost unverified",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "ab148182-b8a4-5a3a-afe3-cc10ed5d2b73",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "OPENING_UNKNOWN",
+            "paths": [
+              "/days/0/stops/0",
+              "/days/0/stops/1",
+              "/days/1/stops/0",
+              "/days/1/stops/1",
+              "/days/2/stops/0",
+              "/days/2/stops/1"
+            ],
+            "message": "Opening unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "a8a5a5b4-5a02-541b-8018-3c7b4427a980",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "ROUTE_UNKNOWN",
+            "paths": [
+              "/days/0/route_legs/0",
+              "/days/1/route_legs/0",
+              "/days/2/route_legs/0"
+            ],
+            "message": "Route unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "f2258b35-c968-5ffa-8b25-602e6ad31aea",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "WALK_INCOMPLETE",
+            "paths": [
+              "/days/0/route_legs",
+              "/days/1/route_legs",
+              "/days/2/route_legs"
+            ],
+            "message": "Walk incomplete",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "6e304b34-de76-5c85-9e60-19a48a4f8f82",
+            "axis": "STRUCTURE",
+            "severity": "ERROR",
+            "rule_code": "ROUTE_GAP_TOO_SHORT",
+            "paths": [
+              "/days/0/route_legs/0/duration_minutes",
+              "/days/0/stops/1/start_at"
+            ],
+            "message": "Route gap too short",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "1e9875e0-22c7-5771-8c7d-725c36348815",
+            "axis": "STRUCTURE",
+            "severity": "WARNING",
+            "rule_code": "BUDGET_INCOMPLETE",
+            "paths": [
+              "/cost_summary"
+            ],
+            "message": "Budget incomplete",
+            "evidence_ids": []
+          }
+        ],
+        "unverified_items": [
+          "Arrival and departure transfers",
+          "COST_UNVERIFIED: see issue paths",
+          "Complete opening and reservation rules",
+          "FIXTURE: algorithm data, not real provider verification",
+          "Lodging transfers",
+          "OPENING_UNKNOWN: see issue paths",
+          "ROUTE_UNKNOWN: see issue paths",
+          "Ticket types and per-person price allocation",
+          "WALK_INCOMPLETE: see issue paths",
+          "Weather: no queried weather fact"
+        ],
+        "cost_summary": {
+          "known_minor": 0,
+          "estimated_minor": 39000,
+          "unknown_item_count": 3,
+          "currency": "CNY",
+          "basis": "PER_PERSON"
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "case_id": "P0-C04",
+      "test_node": "tests/domain/test_rules.py::test_nine_fixed_scenarios[P0-C04]",
+      "expected": {
+        "rule_codes": [
+          "ROUTE_UNKNOWN"
+        ],
+        "fact_status": "PARTIAL"
+      },
+      "actual": {
+        "structure_status": "WARN",
+        "fact_status": "PARTIAL",
+        "report_id": "a3b3940c-dae8-54c3-bec1-20e66e78211c",
+        "engine_version": "p0.v1",
+        "checked_at": "2026-10-29T02:00:00Z",
+        "issues": [
+          {
+            "issue_id": "77848162-c8cd-54a7-8070-0115610b89e7",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "COST_UNVERIFIED",
+            "paths": [
+              "/days/0/route_legs/0/costs/0",
+              "/days/0/stops/0/costs/0",
+              "/days/0/stops/1/costs/0",
+              "/days/1/route_legs/0/costs/0",
+              "/days/1/stops/0/costs/0",
+              "/days/1/stops/1/costs/0",
+              "/days/2/route_legs/0/costs/0",
+              "/days/2/stops/0/costs/0",
+              "/days/2/stops/1/costs/0"
+            ],
+            "message": "Cost unverified",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "ab148182-b8a4-5a3a-afe3-cc10ed5d2b73",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "OPENING_UNKNOWN",
+            "paths": [
+              "/days/0/stops/0",
+              "/days/0/stops/1",
+              "/days/1/stops/0",
+              "/days/1/stops/1",
+              "/days/2/stops/0",
+              "/days/2/stops/1"
+            ],
+            "message": "Opening unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "a8a5a5b4-5a02-541b-8018-3c7b4427a980",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "ROUTE_UNKNOWN",
+            "paths": [
+              "/days/0/route_legs/0",
+              "/days/1/route_legs/0",
+              "/days/2/route_legs/0"
+            ],
+            "message": "Route unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "f2258b35-c968-5ffa-8b25-602e6ad31aea",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "WALK_INCOMPLETE",
+            "paths": [
+              "/days/0/route_legs",
+              "/days/1/route_legs",
+              "/days/2/route_legs"
+            ],
+            "message": "Walk incomplete",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "1e9875e0-22c7-5771-8c7d-725c36348815",
+            "axis": "STRUCTURE",
+            "severity": "WARNING",
+            "rule_code": "BUDGET_INCOMPLETE",
+            "paths": [
+              "/cost_summary"
+            ],
+            "message": "Budget incomplete",
+            "evidence_ids": []
+          }
+        ],
+        "unverified_items": [
+          "Arrival and departure transfers",
+          "COST_UNVERIFIED: see issue paths",
+          "Complete opening and reservation rules",
+          "FIXTURE: algorithm data, not real provider verification",
+          "Lodging transfers",
+          "OPENING_UNKNOWN: see issue paths",
+          "ROUTE_UNKNOWN: see issue paths",
+          "Ticket types and per-person price allocation",
+          "WALK_INCOMPLETE: see issue paths",
+          "Weather: no queried weather fact"
+        ],
+        "cost_summary": {
+          "known_minor": 0,
+          "estimated_minor": 39000,
+          "unknown_item_count": 3,
+          "currency": "CNY",
+          "basis": "PER_PERSON"
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "case_id": "P0-C05",
+      "test_node": "tests/domain/test_rules.py::test_nine_fixed_scenarios[P0-C05]",
+      "expected": {
+        "rule_codes": [
+          "BUDGET_EXCEEDED"
+        ]
+      },
+      "actual": {
+        "structure_status": "FAIL",
+        "fact_status": "PARTIAL",
+        "report_id": "89708e01-c18f-5e9b-982e-d95d869e3271",
+        "engine_version": "p0.v1",
+        "checked_at": "2026-10-29T02:00:00Z",
+        "issues": [
+          {
+            "issue_id": "77848162-c8cd-54a7-8070-0115610b89e7",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "COST_UNVERIFIED",
+            "paths": [
+              "/days/0/route_legs/0/costs/0",
+              "/days/0/stops/0/costs/0",
+              "/days/0/stops/1/costs/0",
+              "/days/1/route_legs/0/costs/0",
+              "/days/1/stops/0/costs/0",
+              "/days/1/stops/1/costs/0",
+              "/days/2/route_legs/0/costs/0",
+              "/days/2/stops/0/costs/0",
+              "/days/2/stops/1/costs/0"
+            ],
+            "message": "Cost unverified",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "ab148182-b8a4-5a3a-afe3-cc10ed5d2b73",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "OPENING_UNKNOWN",
+            "paths": [
+              "/days/0/stops/0",
+              "/days/0/stops/1",
+              "/days/1/stops/0",
+              "/days/1/stops/1",
+              "/days/2/stops/0",
+              "/days/2/stops/1"
+            ],
+            "message": "Opening unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "a8a5a5b4-5a02-541b-8018-3c7b4427a980",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "ROUTE_UNKNOWN",
+            "paths": [
+              "/days/0/route_legs/0",
+              "/days/1/route_legs/0",
+              "/days/2/route_legs/0"
+            ],
+            "message": "Route unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "f2258b35-c968-5ffa-8b25-602e6ad31aea",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "WALK_INCOMPLETE",
+            "paths": [
+              "/days/0/route_legs",
+              "/days/1/route_legs",
+              "/days/2/route_legs"
+            ],
+            "message": "Walk incomplete",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "4d3f337a-3910-5e0c-87aa-80e6a1b4ca4f",
+            "axis": "STRUCTURE",
+            "severity": "ERROR",
+            "rule_code": "BUDGET_EXCEEDED",
+            "paths": [
+              "/cost_summary"
+            ],
+            "message": "Budget exceeded",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "1e9875e0-22c7-5771-8c7d-725c36348815",
+            "axis": "STRUCTURE",
+            "severity": "WARNING",
+            "rule_code": "BUDGET_INCOMPLETE",
+            "paths": [
+              "/cost_summary"
+            ],
+            "message": "Budget incomplete",
+            "evidence_ids": []
+          }
+        ],
+        "unverified_items": [
+          "Arrival and departure transfers",
+          "COST_UNVERIFIED: see issue paths",
+          "Complete opening and reservation rules",
+          "FIXTURE: algorithm data, not real provider verification",
+          "Lodging transfers",
+          "OPENING_UNKNOWN: see issue paths",
+          "ROUTE_UNKNOWN: see issue paths",
+          "Ticket types and per-person price allocation",
+          "WALK_INCOMPLETE: see issue paths",
+          "Weather: no queried weather fact"
+        ],
+        "cost_summary": {
+          "known_minor": 0,
+          "estimated_minor": 39000,
+          "unknown_item_count": 3,
+          "currency": "CNY",
+          "basis": "PER_PERSON"
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "case_id": "P0-C06",
+      "test_node": "tests/domain/test_rules.py::test_nine_fixed_scenarios[P0-C06]",
+      "expected": {
+        "rule_codes": [
+          "DUPLICATE_PLACE"
+        ]
+      },
+      "actual": {
+        "structure_status": "FAIL",
+        "fact_status": "PARTIAL",
+        "report_id": "52f3ebab-1837-50d5-bf77-2dc59ea04def",
+        "engine_version": "p0.v1",
+        "checked_at": "2026-10-29T02:00:00Z",
+        "issues": [
+          {
+            "issue_id": "77848162-c8cd-54a7-8070-0115610b89e7",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "COST_UNVERIFIED",
+            "paths": [
+              "/days/0/route_legs/0/costs/0",
+              "/days/0/stops/0/costs/0",
+              "/days/0/stops/1/costs/0",
+              "/days/1/route_legs/0/costs/0",
+              "/days/1/stops/0/costs/0",
+              "/days/1/stops/1/costs/0",
+              "/days/2/route_legs/0/costs/0",
+              "/days/2/stops/0/costs/0",
+              "/days/2/stops/1/costs/0"
+            ],
+            "message": "Cost unverified",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "ab148182-b8a4-5a3a-afe3-cc10ed5d2b73",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "OPENING_UNKNOWN",
+            "paths": [
+              "/days/0/stops/0",
+              "/days/0/stops/1",
+              "/days/1/stops/0",
+              "/days/1/stops/1",
+              "/days/2/stops/0",
+              "/days/2/stops/1"
+            ],
+            "message": "Opening unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "a8a5a5b4-5a02-541b-8018-3c7b4427a980",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "ROUTE_UNKNOWN",
+            "paths": [
+              "/days/0/route_legs/0",
+              "/days/1/route_legs/0",
+              "/days/2/route_legs/0"
+            ],
+            "message": "Route unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "f2258b35-c968-5ffa-8b25-602e6ad31aea",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "WALK_INCOMPLETE",
+            "paths": [
+              "/days/0/route_legs",
+              "/days/1/route_legs",
+              "/days/2/route_legs"
+            ],
+            "message": "Walk incomplete",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "5f02a134-c25b-50de-b8f3-6edaa15e4ab0",
+            "axis": "STRUCTURE",
+            "severity": "ERROR",
+            "rule_code": "DUPLICATE_PLACE",
+            "paths": [
+              "/days/0/stops/0/place_ref",
+              "/days/1/stops/0/place_ref"
+            ],
+            "message": "Duplicate place",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "1e9875e0-22c7-5771-8c7d-725c36348815",
+            "axis": "STRUCTURE",
+            "severity": "WARNING",
+            "rule_code": "BUDGET_INCOMPLETE",
+            "paths": [
+              "/cost_summary"
+            ],
+            "message": "Budget incomplete",
+            "evidence_ids": []
+          }
+        ],
+        "unverified_items": [
+          "Arrival and departure transfers",
+          "COST_UNVERIFIED: see issue paths",
+          "Complete opening and reservation rules",
+          "FIXTURE: algorithm data, not real provider verification",
+          "Lodging transfers",
+          "OPENING_UNKNOWN: see issue paths",
+          "ROUTE_UNKNOWN: see issue paths",
+          "Ticket types and per-person price allocation",
+          "WALK_INCOMPLETE: see issue paths",
+          "Weather: no queried weather fact"
+        ],
+        "cost_summary": {
+          "known_minor": 0,
+          "estimated_minor": 39000,
+          "unknown_item_count": 3,
+          "currency": "CNY",
+          "basis": "PER_PERSON"
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "case_id": "P0-C07",
+      "test_node": "tests/domain/test_rules.py::test_nine_fixed_scenarios[P0-C07]",
+      "expected": {
+        "rule_codes": [
+          "MUST_VISIT_MISSING"
+        ]
+      },
+      "actual": {
+        "structure_status": "FAIL",
+        "fact_status": "PARTIAL",
+        "report_id": "cb4b8f39-07b1-50a7-a8a5-a8aa2b82f1da",
+        "engine_version": "p0.v1",
+        "checked_at": "2026-10-29T02:00:00Z",
+        "issues": [
+          {
+            "issue_id": "77848162-c8cd-54a7-8070-0115610b89e7",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "COST_UNVERIFIED",
+            "paths": [
+              "/days/0/route_legs/0/costs/0",
+              "/days/0/stops/0/costs/0",
+              "/days/0/stops/1/costs/0",
+              "/days/1/route_legs/0/costs/0",
+              "/days/1/stops/0/costs/0",
+              "/days/1/stops/1/costs/0",
+              "/days/2/route_legs/0/costs/0",
+              "/days/2/stops/0/costs/0",
+              "/days/2/stops/1/costs/0"
+            ],
+            "message": "Cost unverified",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "ab148182-b8a4-5a3a-afe3-cc10ed5d2b73",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "OPENING_UNKNOWN",
+            "paths": [
+              "/days/0/stops/0",
+              "/days/0/stops/1",
+              "/days/1/stops/0",
+              "/days/1/stops/1",
+              "/days/2/stops/0",
+              "/days/2/stops/1"
+            ],
+            "message": "Opening unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "a8a5a5b4-5a02-541b-8018-3c7b4427a980",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "ROUTE_UNKNOWN",
+            "paths": [
+              "/days/0/route_legs/0",
+              "/days/1/route_legs/0",
+              "/days/2/route_legs/0"
+            ],
+            "message": "Route unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "f2258b35-c968-5ffa-8b25-602e6ad31aea",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "WALK_INCOMPLETE",
+            "paths": [
+              "/days/0/route_legs",
+              "/days/1/route_legs",
+              "/days/2/route_legs"
+            ],
+            "message": "Walk incomplete",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "07687ffe-43fb-5213-bfb2-b229790f97d9",
+            "axis": "STRUCTURE",
+            "severity": "ERROR",
+            "rule_code": "MUST_VISIT_MISSING",
+            "paths": [
+              "/requirements/constraints/must_visit/0"
+            ],
+            "message": "Must visit missing",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "1e9875e0-22c7-5771-8c7d-725c36348815",
+            "axis": "STRUCTURE",
+            "severity": "WARNING",
+            "rule_code": "BUDGET_INCOMPLETE",
+            "paths": [
+              "/cost_summary"
+            ],
+            "message": "Budget incomplete",
+            "evidence_ids": []
+          }
+        ],
+        "unverified_items": [
+          "Arrival and departure transfers",
+          "COST_UNVERIFIED: see issue paths",
+          "Complete opening and reservation rules",
+          "FIXTURE: algorithm data, not real provider verification",
+          "Lodging transfers",
+          "OPENING_UNKNOWN: see issue paths",
+          "ROUTE_UNKNOWN: see issue paths",
+          "Ticket types and per-person price allocation",
+          "WALK_INCOMPLETE: see issue paths",
+          "Weather: no queried weather fact"
+        ],
+        "cost_summary": {
+          "known_minor": 0,
+          "estimated_minor": 39000,
+          "unknown_item_count": 3,
+          "currency": "CNY",
+          "basis": "PER_PERSON"
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "case_id": "P0-C08",
+      "test_node": "tests/domain/test_rules.py::test_nine_fixed_scenarios[P0-C08]",
+      "expected": {
+        "error_code": "INVALID_REQUEST"
+      },
+      "actual": {
+        "error_code": "INVALID_REQUEST",
+        "details": [
+          {
+            "path": "/party/seniors",
+            "reason": "Invalid domain input"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "case_id": "P0-C10",
+      "test_node": "tests/domain/test_rules.py::test_nine_fixed_scenarios[P0-C10]",
+      "expected": {
+        "rule_codes": [
+          "OUTSIDE_TRAVEL_WINDOW"
+        ]
+      },
+      "actual": {
+        "structure_status": "FAIL",
+        "fact_status": "PARTIAL",
+        "report_id": "28d5c311-d0e0-59b6-a9d3-c0c20fafcabb",
+        "engine_version": "p0.v1",
+        "checked_at": "2026-10-29T02:00:00Z",
+        "issues": [
+          {
+            "issue_id": "77848162-c8cd-54a7-8070-0115610b89e7",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "COST_UNVERIFIED",
+            "paths": [
+              "/days/0/route_legs/0/costs/0",
+              "/days/0/stops/0/costs/0",
+              "/days/0/stops/1/costs/0",
+              "/days/1/route_legs/0/costs/0",
+              "/days/1/stops/0/costs/0",
+              "/days/1/stops/1/costs/0",
+              "/days/2/route_legs/0/costs/0",
+              "/days/2/stops/0/costs/0",
+              "/days/2/stops/1/costs/0"
+            ],
+            "message": "Cost unverified",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "ab148182-b8a4-5a3a-afe3-cc10ed5d2b73",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "OPENING_UNKNOWN",
+            "paths": [
+              "/days/0/stops/0",
+              "/days/0/stops/1",
+              "/days/1/stops/0",
+              "/days/1/stops/1",
+              "/days/2/stops/0",
+              "/days/2/stops/1"
+            ],
+            "message": "Opening unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "a8a5a5b4-5a02-541b-8018-3c7b4427a980",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "ROUTE_UNKNOWN",
+            "paths": [
+              "/days/0/route_legs/0",
+              "/days/1/route_legs/0",
+              "/days/2/route_legs/0"
+            ],
+            "message": "Route unknown",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "f2258b35-c968-5ffa-8b25-602e6ad31aea",
+            "axis": "FACT",
+            "severity": "WARNING",
+            "rule_code": "WALK_INCOMPLETE",
+            "paths": [
+              "/days/0/route_legs",
+              "/days/1/route_legs",
+              "/days/2/route_legs"
+            ],
+            "message": "Walk incomplete",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "746477b5-3cd5-5460-9d72-849a69d876a6",
+            "axis": "STRUCTURE",
+            "severity": "ERROR",
+            "rule_code": "OUTSIDE_TRAVEL_WINDOW",
+            "paths": [
+              "/days/2/stops/1/end_at",
+              "/days/2/stops/1/start_at"
+            ],
+            "message": "Outside travel window",
+            "evidence_ids": []
+          },
+          {
+            "issue_id": "1e9875e0-22c7-5771-8c7d-725c36348815",
+            "axis": "STRUCTURE",
+            "severity": "WARNING",
+            "rule_code": "BUDGET_INCOMPLETE",
+            "paths": [
+              "/cost_summary"
+            ],
+            "message": "Budget incomplete",
+            "evidence_ids": []
+          }
+        ],
+        "unverified_items": [
+          "Arrival and departure transfers",
+          "COST_UNVERIFIED: see issue paths",
+          "Complete opening and reservation rules",
+          "FIXTURE: algorithm data, not real provider verification",
+          "Lodging transfers",
+          "OPENING_UNKNOWN: see issue paths",
+          "ROUTE_UNKNOWN: see issue paths",
+          "Ticket types and per-person price allocation",
+          "WALK_INCOMPLETE: see issue paths",
+          "Weather: no queried weather fact"
+        ],
+        "cost_summary": {
+          "known_minor": 0,
+          "estimated_minor": 39000,
+          "unknown_item_count": 3,
+          "currency": "CNY",
+          "basis": "PER_PERSON"
+        }
+      },
+      "result": "PASS"
+    }
+  ],
+  "provider_calls": 0,
+  "original_execution_status": "NOT_RUN unchanged",
+  "excluded_full_business_scenarios": [
+    "P0-C09",
+    "P0-C31"
+  ],
+  "mechanical_repair": {
+    "itinerary": {
+      "schema_version": "p0.v1",
+      "title": "杭州三天契约样例（全为虚构测试点位）",
+      "requirements": {
+        "city": "杭州",
+        "timezone": "Asia/Shanghai",
+        "start_date": "2026-11-02",
+        "days": 3,
+        "arrival_at": "2026-11-02T09:00:00+08:00",
+        "departure_at": "2026-11-04T18:00:00+08:00",
+        "party": {
+          "adults": 2,
+          "children": 0,
+          "seniors": 1
+        },
+        "budget": {
+          "amount_minor": 300000,
+          "currency": "CNY",
+          "basis": "PER_PERSON",
+          "included_categories": [
+            "local_transport",
+            "attractions",
+            "meals"
+          ]
+        },
+        "lodging": {
+          "label": "杭州测试住宿区域，仅为契约样例",
+          "place_ref": null
+        },
+        "travel_modes": [
+          "walk",
+          "public_transit",
+          "taxi"
+        ],
+        "constraints": {
+          "pace": "RELAXED",
+          "max_walk_minutes_per_day": 60,
+          "dietary_restrictions": [],
+          "must_visit": [
+            "测试景点A"
+          ],
+          "accessibility_notes": [
+            "含一位老人"
+          ]
+        }
+      },
+      "days": [
+        {
+          "day_index": 1,
+          "date": "2026-11-02",
+          "stops": [
+            {
+              "stop_id": "00000000-0000-4000-8000-00000000006e",
+              "kind": "VISIT",
+              "label": "测试景点A",
+              "place_ref": {
+                "provider": "fixture",
+                "place_id": "fixture_poi_1_0"
+              },
+              "environment": "OUTDOOR",
+              "start_at": "2026-11-02T10:00:00+08:00",
+              "end_at": "2026-11-02T11:00:00+08:00",
+              "costs": [
+                {
+                  "category": "attractions",
+                  "amount_minor": 5000,
+                  "currency": "CNY",
+                  "basis": "PER_PERSON",
+                  "status": "ESTIMATED",
+                  "evidence_ids": []
+                }
+              ],
+              "evidence_ids": [
+                "00000000-0000-4000-8000-0000000000d2"
+              ],
+              "recommendation_evidence_ids": [
+                "00000000-0000-4000-8000-00000000012d"
+              ]
+            },
+            {
+              "stop_id": "00000000-0000-4000-8000-00000000006f",
+              "kind": "VISIT",
+              "label": "测试景点B",
+              "place_ref": {
+                "provider": "fixture",
+                "place_id": "fixture_poi_1_1"
+              },
+              "environment": "INDOOR",
+              "start_at": "2026-11-02T11:20:00+08:00",
+              "end_at": "2026-11-02T12:20:00+08:00",
+              "costs": [
+                {
+                  "category": "attractions",
+                  "amount_minor": 7000,
+                  "currency": "CNY",
+                  "basis": "PER_PERSON",
+                  "status": "ESTIMATED",
+                  "evidence_ids": []
+                }
+              ],
+              "evidence_ids": [
+                "00000000-0000-4000-8000-0000000000d3"
+              ],
+              "recommendation_evidence_ids": [
+                "00000000-0000-4000-8000-00000000012d"
+              ]
+            }
+          ],
+          "route_legs": [
+            {
+              "leg_id": "00000000-0000-4000-8000-000000000191",
+              "from_stop_id": "00000000-0000-4000-8000-00000000006e",
+              "to_stop_id": "00000000-0000-4000-8000-00000000006f",
+              "mode": "public_transit",
+              "duration_minutes": 20,
+              "distance_meters": 2000,
+              "status": "VERIFIED",
+              "costs": [
+                {
+                  "category": "local_transport",
+                  "amount_minor": 1000,
+                  "currency": "CNY",
+                  "basis": "PER_PERSON",
+                  "status": "ESTIMATED",
+                  "evidence_ids": []
+                }
+              ],
+              "evidence_ids": [
+                "00000000-0000-4000-8000-0000000000fb"
+              ]
+            }
+          ]
+        },
+        {
+          "day_index": 2,
+          "date": "2026-11-03",
+          "stops": [
+            {
+              "stop_id": "00000000-0000-4000-8000-000000000078",
+              "kind": "VISIT",
+              "label": "测试景点C",
+              "place_ref": {
+                "provider": "fixture",
+                "place_id": "fixture_poi_2_0"
+              },
+              "environment": "OUTDOOR",
+              "start_at": "2026-11-03T10:00:00+08:00",
+              "end_at": "2026-11-03T11:00:00+08:00",
+              "costs": [
+                {
+                  "category": "attractions",
+                  "amount_minor": 5000,
+                  "currency": "CNY",
+                  "basis": "PER_PERSON",
+                  "status": "ESTIMATED",
+                  "evidence_ids": []
+                }
+              ],
+              "evidence_ids": [
+                "00000000-0000-4000-8000-0000000000dc"
+              ],
+              "recommendation_evidence_ids": [
+                "00000000-0000-4000-8000-00000000012d"
+              ]
+            },
+            {
+              "stop_id": "00000000-0000-4000-8000-000000000079",
+              "kind": "VISIT",
+              "label": "测试景点D",
+              "place_ref": {
+                "provider": "fixture",
+                "place_id": "fixture_poi_2_1"
+              },
+              "environment": "INDOOR",
+              "start_at": "2026-11-03T11:30:00+08:00",
+              "end_at": "2026-11-03T12:30:00+08:00",
+              "costs": [
+                {
+                  "category": "attractions",
+                  "amount_minor": 7000,
+                  "currency": "CNY",
+                  "basis": "PER_PERSON",
+                  "status": "ESTIMATED",
+                  "evidence_ids": []
+                }
+              ],
+              "evidence_ids": [
+                "00000000-0000-4000-8000-0000000000dd"
+              ],
+              "recommendation_evidence_ids": [
+                "00000000-0000-4000-8000-00000000012d"
+              ]
+            }
+          ],
+          "route_legs": [
+            {
+              "leg_id": "00000000-0000-4000-8000-000000000192",
+              "from_stop_id": "00000000-0000-4000-8000-000000000078",
+              "to_stop_id": "00000000-0000-4000-8000-000000000079",
+              "mode": "public_transit",
+              "duration_minutes": 20,
+              "distance_meters": 2000,
+              "status": "VERIFIED",
+              "costs": [
+                {
+                  "category": "local_transport",
+                  "amount_minor": 1000,
+                  "currency": "CNY",
+                  "basis": "PER_PERSON",
+                  "status": "ESTIMATED",
+                  "evidence_ids": []
+                }
+              ],
+              "evidence_ids": [
+                "00000000-0000-4000-8000-0000000000fc"
+              ]
+            }
+          ]
+        },
+        {
+          "day_index": 3,
+          "date": "2026-11-04",
+          "stops": [
+            {
+              "stop_id": "00000000-0000-4000-8000-000000000082",
+              "kind": "VISIT",
+              "label": "测试景点E",
+              "place_ref": {
+                "provider": "fixture",
+                "place_id": "fixture_poi_3_0"
+              },
+              "environment": "OUTDOOR",
+              "start_at": "2026-11-04T10:00:00+08:00",
+              "end_at": "2026-11-04T11:00:00+08:00",
+              "costs": [
+                {
+                  "category": "attractions",
+                  "amount_minor": 5000,
+                  "currency": "CNY",
+                  "basis": "PER_PERSON",
+                  "status": "ESTIMATED",
+                  "evidence_ids": []
+                }
+              ],
+              "evidence_ids": [
+                "00000000-0000-4000-8000-0000000000e6"
+              ],
+              "recommendation_evidence_ids": [
+                "00000000-0000-4000-8000-00000000012d"
+              ]
+            },
+            {
+              "stop_id": "00000000-0000-4000-8000-000000000083",
+              "kind": "VISIT",
+              "label": "测试景点F",
+              "place_ref": {
+                "provider": "fixture",
+                "place_id": "fixture_poi_3_1"
+              },
+              "environment": "INDOOR",
+              "start_at": "2026-11-04T11:30:00+08:00",
+              "end_at": "2026-11-04T19:00:00+08:00",
+              "costs": [
+                {
+                  "category": "attractions",
+                  "amount_minor": 7000,
+                  "currency": "CNY",
+                  "basis": "PER_PERSON",
+                  "status": "ESTIMATED",
+                  "evidence_ids": []
+                }
+              ],
+              "evidence_ids": [
+                "00000000-0000-4000-8000-0000000000e7"
+              ],
+              "recommendation_evidence_ids": [
+                "00000000-0000-4000-8000-00000000012d"
+              ]
+            }
+          ],
+          "route_legs": [
+            {
+              "leg_id": "00000000-0000-4000-8000-000000000193",
+              "from_stop_id": "00000000-0000-4000-8000-000000000082",
+              "to_stop_id": "00000000-0000-4000-8000-000000000083",
+              "mode": "public_transit",
+              "duration_minutes": 20,
+              "distance_meters": 2000,
+              "status": "VERIFIED",
+              "costs": [
+                {
+                  "category": "local_transport",
+                  "amount_minor": 1000,
+                  "currency": "CNY",
+                  "basis": "PER_PERSON",
+                  "status": "ESTIMATED",
+                  "evidence_ids": []
+                }
+              ],
+              "evidence_ids": [
+                "00000000-0000-4000-8000-0000000000fd"
+              ]
+            }
+          ]
+        }
+      ],
+      "cost_summary": {
+        "known_minor": 0,
+        "estimated_minor": 39000,
+        "unknown_item_count": 3,
+        "currency": "CNY",
+        "basis": "PER_PERSON"
+      },
+      "data_origin": "FIXTURE"
+    },
+    "before_report": {
+      "structure_status": "FAIL",
+      "fact_status": "PARTIAL",
+      "report_id": "07fa3bc1-bf25-513f-abe8-5a7f488a1926",
+      "engine_version": "p0.v1",
+      "checked_at": "2026-10-29T02:00:00Z",
+      "issues": [
+        {
+          "issue_id": "77848162-c8cd-54a7-8070-0115610b89e7",
+          "axis": "FACT",
+          "severity": "WARNING",
+          "rule_code": "COST_UNVERIFIED",
+          "paths": [
+            "/days/0/route_legs/0/costs/0",
+            "/days/0/stops/0/costs/0",
+            "/days/0/stops/1/costs/0",
+            "/days/1/route_legs/0/costs/0",
+            "/days/1/stops/0/costs/0",
+            "/days/1/stops/1/costs/0",
+            "/days/2/route_legs/0/costs/0",
+            "/days/2/stops/0/costs/0",
+            "/days/2/stops/1/costs/0"
+          ],
+          "message": "Cost unverified",
+          "evidence_ids": []
+        },
+        {
+          "issue_id": "ab148182-b8a4-5a3a-afe3-cc10ed5d2b73",
+          "axis": "FACT",
+          "severity": "WARNING",
+          "rule_code": "OPENING_UNKNOWN",
+          "paths": [
+            "/days/0/stops/0",
+            "/days/0/stops/1",
+            "/days/1/stops/0",
+            "/days/1/stops/1",
+            "/days/2/stops/0",
+            "/days/2/stops/1"
+          ],
+          "message": "Opening unknown",
+          "evidence_ids": []
+        },
+        {
+          "issue_id": "a8a5a5b4-5a02-541b-8018-3c7b4427a980",
+          "axis": "FACT",
+          "severity": "WARNING",
+          "rule_code": "ROUTE_UNKNOWN",
+          "paths": [
+            "/days/0/route_legs/0",
+            "/days/1/route_legs/0",
+            "/days/2/route_legs/0"
+          ],
+          "message": "Route unknown",
+          "evidence_ids": []
+        },
+        {
+          "issue_id": "f2258b35-c968-5ffa-8b25-602e6ad31aea",
+          "axis": "FACT",
+          "severity": "WARNING",
+          "rule_code": "WALK_INCOMPLETE",
+          "paths": [
+            "/days/0/route_legs",
+            "/days/1/route_legs",
+            "/days/2/route_legs"
+          ],
+          "message": "Walk incomplete",
+          "evidence_ids": []
+        },
+        {
+          "issue_id": "746477b5-3cd5-5460-9d72-849a69d876a6",
+          "axis": "STRUCTURE",
+          "severity": "ERROR",
+          "rule_code": "OUTSIDE_TRAVEL_WINDOW",
+          "paths": [
+            "/days/2/stops/1/end_at",
+            "/days/2/stops/1/start_at"
+          ],
+          "message": "Outside travel window",
+          "evidence_ids": []
+        },
+        {
+          "issue_id": "6e304b34-de76-5c85-9e60-19a48a4f8f82",
+          "axis": "STRUCTURE",
+          "severity": "ERROR",
+          "rule_code": "ROUTE_GAP_TOO_SHORT",
+          "paths": [
+            "/days/0/route_legs/0/duration_minutes",
+            "/days/0/stops/1/start_at"
+          ],
+          "message": "Route gap too short",
+          "evidence_ids": []
+        },
+        {
+          "issue_id": "157972f7-1009-535f-9ab0-aecd8ae1bdc2",
+          "axis": "STRUCTURE",
+          "severity": "ERROR",
+          "rule_code": "TIME_OVERLAP",
+          "paths": [
+            "/days/0/stops/0/end_at",
+            "/days/0/stops/1/start_at"
+          ],
+          "message": "Time overlap",
+          "evidence_ids": []
+        },
+        {
+          "issue_id": "1e9875e0-22c7-5771-8c7d-725c36348815",
+          "axis": "STRUCTURE",
+          "severity": "WARNING",
+          "rule_code": "BUDGET_INCOMPLETE",
+          "paths": [
+            "/cost_summary"
+          ],
+          "message": "Budget incomplete",
+          "evidence_ids": []
+        }
+      ],
+      "unverified_items": [
+        "Arrival and departure transfers",
+        "COST_UNVERIFIED: see issue paths",
+        "Complete opening and reservation rules",
+        "FIXTURE: algorithm data, not real provider verification",
+        "Lodging transfers",
+        "OPENING_UNKNOWN: see issue paths",
+        "ROUTE_UNKNOWN: see issue paths",
+        "Ticket types and per-person price allocation",
+        "WALK_INCOMPLETE: see issue paths",
+        "Weather: no queried weather fact"
+      ],
+      "cost_summary": {
+        "known_minor": 0,
+        "estimated_minor": 39000,
+        "unknown_item_count": 3,
+        "currency": "CNY",
+        "basis": "PER_PERSON"
+      }
+    },
+    "after_report": {
+      "structure_status": "FAIL",
+      "fact_status": "PARTIAL",
+      "report_id": "caea9765-e2dd-5e8d-af2b-e4aceb0a9af7",
+      "engine_version": "p0.v1",
+      "checked_at": "2026-10-29T02:00:00Z",
+      "issues": [
+        {
+          "issue_id": "77848162-c8cd-54a7-8070-0115610b89e7",
+          "axis": "FACT",
+          "severity": "WARNING",
+          "rule_code": "COST_UNVERIFIED",
+          "paths": [
+            "/days/0/route_legs/0/costs/0",
+            "/days/0/stops/0/costs/0",
+            "/days/0/stops/1/costs/0",
+            "/days/1/route_legs/0/costs/0",
+            "/days/1/stops/0/costs/0",
+            "/days/1/stops/1/costs/0",
+            "/days/2/route_legs/0/costs/0",
+            "/days/2/stops/0/costs/0",
+            "/days/2/stops/1/costs/0"
+          ],
+          "message": "Cost unverified",
+          "evidence_ids": []
+        },
+        {
+          "issue_id": "ab148182-b8a4-5a3a-afe3-cc10ed5d2b73",
+          "axis": "FACT",
+          "severity": "WARNING",
+          "rule_code": "OPENING_UNKNOWN",
+          "paths": [
+            "/days/0/stops/0",
+            "/days/0/stops/1",
+            "/days/1/stops/0",
+            "/days/1/stops/1",
+            "/days/2/stops/0",
+            "/days/2/stops/1"
+          ],
+          "message": "Opening unknown",
+          "evidence_ids": []
+        },
+        {
+          "issue_id": "a8a5a5b4-5a02-541b-8018-3c7b4427a980",
+          "axis": "FACT",
+          "severity": "WARNING",
+          "rule_code": "ROUTE_UNKNOWN",
+          "paths": [
+            "/days/0/route_legs/0",
+            "/days/1/route_legs/0",
+            "/days/2/route_legs/0"
+          ],
+          "message": "Route unknown",
+          "evidence_ids": []
+        },
+        {
+          "issue_id": "f2258b35-c968-5ffa-8b25-602e6ad31aea",
+          "axis": "FACT",
+          "severity": "WARNING",
+          "rule_code": "WALK_INCOMPLETE",
+          "paths": [
+            "/days/0/route_legs",
+            "/days/1/route_legs",
+            "/days/2/route_legs"
+          ],
+          "message": "Walk incomplete",
+          "evidence_ids": []
+        },
+        {
+          "issue_id": "746477b5-3cd5-5460-9d72-849a69d876a6",
+          "axis": "STRUCTURE",
+          "severity": "ERROR",
+          "rule_code": "OUTSIDE_TRAVEL_WINDOW",
+          "paths": [
+            "/days/2/stops/1/end_at",
+            "/days/2/stops/1/start_at"
+          ],
+          "message": "Outside travel window",
+          "evidence_ids": []
+        },
+        {
+          "issue_id": "1e9875e0-22c7-5771-8c7d-725c36348815",
+          "axis": "STRUCTURE",
+          "severity": "WARNING",
+          "rule_code": "BUDGET_INCOMPLETE",
+          "paths": [
+            "/cost_summary"
+          ],
+          "message": "Budget incomplete",
+          "evidence_ids": []
+        }
+      ],
+      "unverified_items": [
+        "Arrival and departure transfers",
+        "COST_UNVERIFIED: see issue paths",
+        "Complete opening and reservation rules",
+        "FIXTURE: algorithm data, not real provider verification",
+        "Lodging transfers",
+        "OPENING_UNKNOWN: see issue paths",
+        "ROUTE_UNKNOWN: see issue paths",
+        "Ticket types and per-person price allocation",
+        "WALK_INCOMPLETE: see issue paths",
+        "Weather: no queried weather fact"
+      ],
+      "cost_summary": {
+        "known_minor": 0,
+        "estimated_minor": 39000,
+        "unknown_item_count": 3,
+        "currency": "CNY",
+        "basis": "PER_PERSON"
+      }
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "changes": [
+          {
+            "kind": "SHIFT",
+            "path": "/days/0/stops/1",
+            "before": {
+              "start_at": "2026-11-02T10:30:00+08:00",
+              "end_at": "2026-11-02T11:30:00+08:00"
+            },
+            "after": {
+              "start_at": "2026-11-02T11:20:00+08:00",
+              "end_at": "2026-11-02T12:20:00+08:00"
+            }
+          }
+        ],
+        "before_report": {
+          "structure_status": "FAIL",
+          "fact_status": "PARTIAL",
+          "report_id": "07fa3bc1-bf25-513f-abe8-5a7f488a1926",
+          "engine_version": "p0.v1",
+          "checked_at": "2026-10-29T02:00:00Z",
+          "issues": [
+            {
+              "issue_id": "77848162-c8cd-54a7-8070-0115610b89e7",
+              "axis": "FACT",
+              "severity": "WARNING",
+              "rule_code": "COST_UNVERIFIED",
+              "paths": [
+                "/days/0/route_legs/0/costs/0",
+                "/days/0/stops/0/costs/0",
+                "/days/0/stops/1/costs/0",
+                "/days/1/route_legs/0/costs/0",
+                "/days/1/stops/0/costs/0",
+                "/days/1/stops/1/costs/0",
+                "/days/2/route_legs/0/costs/0",
+                "/days/2/stops/0/costs/0",
+                "/days/2/stops/1/costs/0"
+              ],
+              "message": "Cost unverified",
+              "evidence_ids": []
+            },
+            {
+              "issue_id": "ab148182-b8a4-5a3a-afe3-cc10ed5d2b73",
+              "axis": "FACT",
+              "severity": "WARNING",
+              "rule_code": "OPENING_UNKNOWN",
+              "paths": [
+                "/days/0/stops/0",
+                "/days/0/stops/1",
+                "/days/1/stops/0",
+                "/days/1/stops/1",
+                "/days/2/stops/0",
+                "/days/2/stops/1"
+              ],
+              "message": "Opening unknown",
+              "evidence_ids": []
+            },
+            {
+              "issue_id": "a8a5a5b4-5a02-541b-8018-3c7b4427a980",
+              "axis": "FACT",
+              "severity": "WARNING",
+              "rule_code": "ROUTE_UNKNOWN",
+              "paths": [
+                "/days/0/route_legs/0",
+                "/days/1/route_legs/0",
+                "/days/2/route_legs/0"
+              ],
+              "message": "Route unknown",
+              "evidence_ids": []
+            },
+            {
+              "issue_id": "f2258b35-c968-5ffa-8b25-602e6ad31aea",
+              "axis": "FACT",
+              "severity": "WARNING",
+              "rule_code": "WALK_INCOMPLETE",
+              "paths": [
+                "/days/0/route_legs",
+                "/days/1/route_legs",
+                "/days/2/route_legs"
+              ],
+              "message": "Walk incomplete",
+              "evidence_ids": []
+            },
+            {
+              "issue_id": "746477b5-3cd5-5460-9d72-849a69d876a6",
+              "axis": "STRUCTURE",
+              "severity": "ERROR",
+              "rule_code": "OUTSIDE_TRAVEL_WINDOW",
+              "paths": [
+                "/days/2/stops/1/end_at",
+                "/days/2/stops/1/start_at"
+              ],
+              "message": "Outside travel window",
+              "evidence_ids": []
+            },
+            {
+              "issue_id": "6e304b34-de76-5c85-9e60-19a48a4f8f82",
+              "axis": "STRUCTURE",
+              "severity": "ERROR",
+              "rule_code": "ROUTE_GAP_TOO_SHORT",
+              "paths": [
+                "/days/0/route_legs/0/duration_minutes",
+                "/days/0/stops/1/start_at"
+              ],
+              "message": "Route gap too short",
+              "evidence_ids": []
+            },
+            {
+              "issue_id": "157972f7-1009-535f-9ab0-aecd8ae1bdc2",
+              "axis": "STRUCTURE",
+              "severity": "ERROR",
+              "rule_code": "TIME_OVERLAP",
+              "paths": [
+                "/days/0/stops/0/end_at",
+                "/days/0/stops/1/start_at"
+              ],
+              "message": "Time overlap",
+              "evidence_ids": []
+            },
+            {
+              "issue_id": "1e9875e0-22c7-5771-8c7d-725c36348815",
+              "axis": "STRUCTURE",
+              "severity": "WARNING",
+              "rule_code": "BUDGET_INCOMPLETE",
+              "paths": [
+                "/cost_summary"
+              ],
+              "message": "Budget incomplete",
+              "evidence_ids": []
+            }
+          ],
+          "unverified_items": [
+            "Arrival and departure transfers",
+            "COST_UNVERIFIED: see issue paths",
+            "Complete opening and reservation rules",
+            "FIXTURE: algorithm data, not real provider verification",
+            "Lodging transfers",
+            "OPENING_UNKNOWN: see issue paths",
+            "ROUTE_UNKNOWN: see issue paths",
+            "Ticket types and per-person price allocation",
+            "WALK_INCOMPLETE: see issue paths",
+            "Weather: no queried weather fact"
+          ],
+          "cost_summary": {
+            "known_minor": 0,
+            "estimated_minor": 39000,
+            "unknown_item_count": 3,
+            "currency": "CNY",
+            "basis": "PER_PERSON"
+          }
+        },
+        "after_report": {
+          "structure_status": "FAIL",
+          "fact_status": "PARTIAL",
+          "report_id": "caea9765-e2dd-5e8d-af2b-e4aceb0a9af7",
+          "engine_version": "p0.v1",
+          "checked_at": "2026-10-29T02:00:00Z",
+          "issues": [
+            {
+              "issue_id": "77848162-c8cd-54a7-8070-0115610b89e7",
+              "axis": "FACT",
+              "severity": "WARNING",
+              "rule_code": "COST_UNVERIFIED",
+              "paths": [
+                "/days/0/route_legs/0/costs/0",
+                "/days/0/stops/0/costs/0",
+                "/days/0/stops/1/costs/0",
+                "/days/1/route_legs/0/costs/0",
+                "/days/1/stops/0/costs/0",
+                "/days/1/stops/1/costs/0",
+                "/days/2/route_legs/0/costs/0",
+                "/days/2/stops/0/costs/0",
+                "/days/2/stops/1/costs/0"
+              ],
+              "message": "Cost unverified",
+              "evidence_ids": []
+            },
+            {
+              "issue_id": "ab148182-b8a4-5a3a-afe3-cc10ed5d2b73",
+              "axis": "FACT",
+              "severity": "WARNING",
+              "rule_code": "OPENING_UNKNOWN",
+              "paths": [
+                "/days/0/stops/0",
+                "/days/0/stops/1",
+                "/days/1/stops/0",
+                "/days/1/stops/1",
+                "/days/2/stops/0",
+                "/days/2/stops/1"
+              ],
+              "message": "Opening unknown",
+              "evidence_ids": []
+            },
+            {
+              "issue_id": "a8a5a5b4-5a02-541b-8018-3c7b4427a980",
+              "axis": "FACT",
+              "severity": "WARNING",
+              "rule_code": "ROUTE_UNKNOWN",
+              "paths": [
+                "/days/0/route_legs/0",
+                "/days/1/route_legs/0",
+                "/days/2/route_legs/0"
+              ],
+              "message": "Route unknown",
+              "evidence_ids": []
+            },
+            {
+              "issue_id": "f2258b35-c968-5ffa-8b25-602e6ad31aea",
+              "axis": "FACT",
+              "severity": "WARNING",
+              "rule_code": "WALK_INCOMPLETE",
+              "paths": [
+                "/days/0/route_legs",
+                "/days/1/route_legs",
+                "/days/2/route_legs"
+              ],
+              "message": "Walk incomplete",
+              "evidence_ids": []
+            },
+            {
+              "issue_id": "746477b5-3cd5-5460-9d72-849a69d876a6",
+              "axis": "STRUCTURE",
+              "severity": "ERROR",
+              "rule_code": "OUTSIDE_TRAVEL_WINDOW",
+              "paths": [
+                "/days/2/stops/1/end_at",
+                "/days/2/stops/1/start_at"
+              ],
+              "message": "Outside travel window",
+              "evidence_ids": []
+            },
+            {
+              "issue_id": "1e9875e0-22c7-5771-8c7d-725c36348815",
+              "axis": "STRUCTURE",
+              "severity": "WARNING",
+              "rule_code": "BUDGET_INCOMPLETE",
+              "paths": [
+                "/cost_summary"
+              ],
+              "message": "Budget incomplete",
+              "evidence_ids": []
+            }
+          ],
+          "unverified_items": [
+            "Arrival and departure transfers",
+            "COST_UNVERIFIED: see issue paths",
+            "Complete opening and reservation rules",
+            "FIXTURE: algorithm data, not real provider verification",
+            "Lodging transfers",
+            "OPENING_UNKNOWN: see issue paths",
+            "ROUTE_UNKNOWN: see issue paths",
+            "Ticket types and per-person price allocation",
+            "WALK_INCOMPLETE: see issue paths",
+            "Weather: no queried weather fact"
+          ],
+          "cost_summary": {
+            "known_minor": 0,
+            "estimated_minor": 39000,
+            "unknown_item_count": 3,
+            "currency": "CNY",
+            "basis": "PER_PERSON"
+          }
+        }
+      }
+    ],
+    "stop_reason": "NEEDS_DECISION"
+  }
+}

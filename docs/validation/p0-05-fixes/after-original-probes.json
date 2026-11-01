@@ -1,0 +1,94 @@
+{
+  "unknown_route_mixed_with_known": {
+    "baseline": {
+      "structure": "WARN",
+      "fact": "PARTIAL",
+      "route_conflicts": []
+    },
+    "mixed": {
+      "structure": "WARN",
+      "fact": "PARTIAL",
+      "route_conflicts": []
+    }
+  },
+  "repair_with_unknown_opening": {
+    "known_only": {
+      "start_at": "2026-11-02T11:20:00+08:00",
+      "end_at": "2026-11-02T12:20:00+08:00",
+      "rounds": 1,
+      "stop_reason": "STRUCTURE_RESOLVED",
+      "codes": [
+        "BUDGET_INCOMPLETE",
+        "COST_UNVERIFIED",
+        "OPENING_UNKNOWN",
+        "ROUTE_UNKNOWN",
+        "WALK_INCOMPLETE"
+      ]
+    },
+    "known_plus_unknown": {
+      "start_at": "2026-11-02T11:20:00+08:00",
+      "end_at": "2026-11-02T12:20:00+08:00",
+      "rounds": 1,
+      "stop_reason": "STRUCTURE_RESOLVED",
+      "codes": [
+        "BUDGET_INCOMPLETE",
+        "COST_UNVERIFIED",
+        "OPENING_UNKNOWN",
+        "ROUTE_UNKNOWN",
+        "WALK_INCOMPLETE"
+      ]
+    }
+  },
+  "unknown_planning_duration_against_known_fact": {
+    "structure": "WARN",
+    "fact": "PARTIAL",
+    "route_conflicts": []
+  },
+  "different_known_route_control": {
+    "structure": "WARN",
+    "fact": "CONFLICT",
+    "route_conflicts": [
+      {
+        "issue_id": "3607086c-349d-513e-8583-d85a38814f4e",
+        "axis": "FACT",
+        "severity": "ERROR",
+        "rule_code": "ROUTE_CONFLICT",
+        "paths": [
+          "/days/0/route_legs/0"
+        ],
+        "message": "Route conflict",
+        "evidence_ids": [
+          "00000000-0000-0000-0000-000000002712",
+          "00000000-0000-0000-0000-000000007530"
+        ]
+      }
+    ]
+  },
+  "closed_opening_control": {
+    "verify": {
+      "structure": "FAIL",
+      "fact": "CONFLICT",
+      "route_conflicts": []
+    },
+    "repair": {
+      "start_at": "2026-11-02T10:30:00+08:00",
+      "end_at": "2026-11-02T11:30:00+08:00",
+      "rounds": 0,
+      "stop_reason": "NEEDS_DECISION",
+      "codes": [
+        "BUDGET_INCOMPLETE",
+        "COST_UNVERIFIED",
+        "OPENING_CONFLICT",
+        "OPENING_UNKNOWN",
+        "ROUTE_GAP_TOO_SHORT",
+        "ROUTE_UNKNOWN",
+        "TIME_OVERLAP",
+        "WALK_INCOMPLETE"
+      ]
+    }
+  },
+  "findings_reproduced": {
+    "P0-05-R01": false,
+    "P0-05-R02": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "repair changes before reviewer acceptance documentation",
+  "compared_files": 277,
+  "changed_existing_files": [
+    "README.md",
+    "backend/app/domain/facts.py",
+    "backend/app/domain/repair.py",
+    "backend/app/domain/verify.py",
+    "docs/05-开发里程碑与进度追踪.md",
+    "docs/08-本地开发与Compose运行.md"
+  ],
+  "missing_files": [],
+  "only_expected_changes": true
+}

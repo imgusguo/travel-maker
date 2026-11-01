@@ -1,0 +1,1 @@
+Business HTTP smoke: PASS; evidence: C:\Users\gqs\Documents\CODE\github\travel-maker\docs\validation\p0-05\compose-business-http.json

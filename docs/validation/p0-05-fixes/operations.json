@@ -1,0 +1,44 @@
+[
+  {
+    "step": "domain-tests",
+    "command": "uv run --frozen pytest tests/domain -q --confcutdir=tests/domain",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "pytest",
+    "command": "uv run --frozen pytest -q --tb=short",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "migration-current",
+    "command": "uv run --frozen alembic current",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "migration-check",
+    "command": "uv run --frozen alembic check",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "fixed-cases",
+    "command": "uv run --project backend --frozen python scripts/verify_domain_cases.py --evidence .local/p005-fixes-cases.json",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "backend-build",
+    "command": "docker compose --profile full build backend",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "backend-deploy",
+    "command": "docker compose --profile full up -d --no-deps --wait backend",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  }
+]

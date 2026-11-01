@@ -1,0 +1,1 @@
+{"result": "PASS", "domain_scenarios": 9, "provider_calls": 0}

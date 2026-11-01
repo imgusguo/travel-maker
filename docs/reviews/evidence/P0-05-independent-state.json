@@ -1,0 +1,200 @@
+{
+  "scope": "read-only inventory checks, not milestone acceptance",
+  "shared_contracts_equal": {
+    "Itinerary": true,
+    "VerificationReport": true,
+    "TripRevisionView": true,
+    "TripStop": true,
+    "RouteLeg": true,
+    "TripRequirements": true,
+    "CostSummary": true
+  },
+  "project_business_rows": {
+    "auth_sessions": 0,
+    "change_proposals": 0,
+    "context_snapshots": 0,
+    "conversation_messages": 0,
+    "evidence_items": 0,
+    "idempotency_records": 0,
+    "run_artifacts": 0,
+    "run_events": 0,
+    "runs": 0,
+    "threads": 0,
+    "trip_revisions": 0,
+    "trips": 0,
+    "usage_records": 0,
+    "user_memories": 0,
+    "users": 0
+  },
+  "migration": "0003_run_result_source",
+  "leftover_test_databases": [],
+  "leftover_test_keys": 0,
+  "leftover_acl_users": 0,
+  "temporary_listeners": {
+    "8000": false,
+    "5173": false
+  },
+  "runtime_sources": {
+    "backend/app/__init__.py": {
+      "workspace_sha256": "ad6290e0021f454dc08a94c9397692a28bf6314e2fd8dd0aad84c950da2a40a2",
+      "container_sha256": "ad6290e0021f454dc08a94c9397692a28bf6314e2fd8dd0aad84c950da2a40a2",
+      "same": true
+    },
+    "backend/app/auth/__init__.py": {
+      "workspace_sha256": "e816e6043f5a776fc230b435384adab162ff73a2f4e4eb6b924913c487611067",
+      "container_sha256": "e816e6043f5a776fc230b435384adab162ff73a2f4e4eb6b924913c487611067",
+      "same": true
+    },
+    "backend/app/auth/limits.py": {
+      "workspace_sha256": "d8d996c767c8bfdc6af87d1190416e477bd9479c2e0f3626a164a6407fc008bf",
+      "container_sha256": "d8d996c767c8bfdc6af87d1190416e477bd9479c2e0f3626a164a6407fc008bf",
+      "same": true
+    },
+    "backend/app/auth/routes.py": {
+      "workspace_sha256": "8565cdb4f88fed9cebe600423544d12f0506ddd4d67280c9579462c7f48843d8",
+      "container_sha256": "8565cdb4f88fed9cebe600423544d12f0506ddd4d67280c9579462c7f48843d8",
+      "same": true
+    },
+    "backend/app/auth/security.py": {
+      "workspace_sha256": "ddb8f4b52ef622ec61ea3b0a070ec322fca7c68897a881ef9e357617fd1ddb67",
+      "container_sha256": "ddb8f4b52ef622ec61ea3b0a070ec322fca7c68897a881ef9e357617fd1ddb67",
+      "same": true
+    },
+    "backend/app/auth/service.py": {
+      "workspace_sha256": "52f51391898383c53be36a8af7e451f6d59123d81e9d9151bbd339f29aa650c4",
+      "container_sha256": "52f51391898383c53be36a8af7e451f6d59123d81e9d9151bbd339f29aa650c4",
+      "same": true
+    },
+    "backend/app/business/__init__.py": {
+      "workspace_sha256": "934acc233799b274c44c6474eede90dfcf7bab83e277672df2586924c0c2df41",
+      "container_sha256": "934acc233799b274c44c6474eede90dfcf7bab83e277672df2586924c0c2df41",
+      "same": true
+    },
+    "backend/app/business/cursors.py": {
+      "workspace_sha256": "a61643223a2156488be14d285465ec39afaa47565b520c8a85baf9627e6dbace",
+      "container_sha256": "a61643223a2156488be14d285465ec39afaa47565b520c8a85baf9627e6dbace",
+      "same": true
+    },
+    "backend/app/business/models.py": {
+      "workspace_sha256": "88701dd58c4c74eedc512cf8476046f645c385becc64be9cb33fb43c8421af45",
+      "container_sha256": "88701dd58c4c74eedc512cf8476046f645c385becc64be9cb33fb43c8421af45",
+      "same": true
+    },
+    "backend/app/business/routes.py": {
+      "workspace_sha256": "a7fb145a2dd105711ea6b246a102a04f16d922ac7837b16940e495a857413db8",
+      "container_sha256": "a7fb145a2dd105711ea6b246a102a04f16d922ac7837b16940e495a857413db8",
+      "same": true
+    },
+    "backend/app/config.py": {
+      "workspace_sha256": "560d3651c6d8f05ce5b54aa390eefcd1f5898679fe222befec1640d593e6a130",
+      "container_sha256": "560d3651c6d8f05ce5b54aa390eefcd1f5898679fe222befec1640d593e6a130",
+      "same": true
+    },
+    "backend/app/domain/__init__.py": {
+      "workspace_sha256": "a8def39707a40ce8543125ea4ac4d5d74ebe87cbb378c04997e5826a3f40a631",
+      "container_sha256": "a8def39707a40ce8543125ea4ac4d5d74ebe87cbb378c04997e5826a3f40a631",
+      "same": true
+    },
+    "backend/app/domain/contracts.py": {
+      "workspace_sha256": "435c76a8b6701ba6568379ab226d2c9e1b113560f87e57587be84f936d8de70b",
+      "container_sha256": "435c76a8b6701ba6568379ab226d2c9e1b113560f87e57587be84f936d8de70b",
+      "same": true
+    },
+    "backend/app/domain/costs.py": {
+      "workspace_sha256": "363a817d5fbe3a11d95eb1e8009d1199c69e4e8fe424591f209a354bebc8be1a",
+      "container_sha256": "363a817d5fbe3a11d95eb1e8009d1199c69e4e8fe424591f209a354bebc8be1a",
+      "same": true
+    },
+    "backend/app/domain/facts.py": {
+      "workspace_sha256": "b26e05943c359cd6a41bc122db3b890ad467755ee6e52879f375b557ab20bc02",
+      "container_sha256": "b26e05943c359cd6a41bc122db3b890ad467755ee6e52879f375b557ab20bc02",
+      "same": true
+    },
+    "backend/app/domain/repair.py": {
+      "workspace_sha256": "31f4af296c5713a9d05fac619a5ae8581f1a9979cf1697119a4c50996cd64669",
+      "container_sha256": "31f4af296c5713a9d05fac619a5ae8581f1a9979cf1697119a4c50996cd64669",
+      "same": true
+    },
+    "backend/app/domain/validation.py": {
+      "workspace_sha256": "a475619adc59f42536184024fafe3a8d97361b2e269b188f8c902a1197003e2e",
+      "container_sha256": "a475619adc59f42536184024fafe3a8d97361b2e269b188f8c902a1197003e2e",
+      "same": true
+    },
+    "backend/app/domain/verify.py": {
+      "workspace_sha256": "2a3173d2551af1f70487852020dee0f86332585700445dcc4b004361b54bb3e7",
+      "container_sha256": "2a3173d2551af1f70487852020dee0f86332585700445dcc4b004361b54bb3e7",
+      "same": true
+    },
+    "backend/app/health.py": {
+      "workspace_sha256": "4decd3bae77b8106738738ba396be9ceb3042ed0baf087691440c99adfc13b57",
+      "container_sha256": "4decd3bae77b8106738738ba396be9ceb3042ed0baf087691440c99adfc13b57",
+      "same": true
+    },
+    "backend/app/main.py": {
+      "workspace_sha256": "a5201afed9a49c4ecdc842258fbee983dc67aac69ae5236b6220feea0e594c3b",
+      "container_sha256": "a5201afed9a49c4ecdc842258fbee983dc67aac69ae5236b6220feea0e594c3b",
+      "same": true
+    },
+    "backend/app/persistence/__init__.py": {
+      "workspace_sha256": "aef411d5e81b7457455ba38b122ac3ce83bc2174bb081c051030cfa3dc989bab",
+      "container_sha256": "aef411d5e81b7457455ba38b122ac3ce83bc2174bb081c051030cfa3dc989bab",
+      "same": true
+    },
+    "backend/app/persistence/database.py": {
+      "workspace_sha256": "d253ba9d5f2c9d96488f58099ffae403796f1f9befed2f99fec6169fb53923f7",
+      "container_sha256": "d253ba9d5f2c9d96488f58099ffae403796f1f9befed2f99fec6169fb53923f7",
+      "same": true
+    },
+    "backend/app/persistence/models.py": {
+      "workspace_sha256": "73ae4d9c3669258a09be539f2eca375a81471940145e5c1b00b5313de24f2cd5",
+      "container_sha256": "73ae4d9c3669258a09be539f2eca375a81471940145e5c1b00b5313de24f2cd5",
+      "same": true
+    },
+    "backend/app/persistence/repositories.py": {
+      "workspace_sha256": "3df4d8d8b2c16cfaa991d84ed4caca9732d58d9c4209ca59191d42e7edd834be",
+      "container_sha256": "3df4d8d8b2c16cfaa991d84ed4caca9732d58d9c4209ca59191d42e7edd834be",
+      "same": true
+    },
+    "backend/app/persistence/types.py": {
+      "workspace_sha256": "89934676355adfcc2d744a7fffd15c7a503e56a3e18885d41eff49fcb03094f8",
+      "container_sha256": "89934676355adfcc2d744a7fffd15c7a503e56a3e18885d41eff49fcb03094f8",
+      "same": true
+    },
+    "backend/app/resources.py": {
+      "workspace_sha256": "55edcce97c1e2122cec794abcbd2a863c77a787402b8b767cedfaab6471493d7",
+      "container_sha256": "55edcce97c1e2122cec794abcbd2a863c77a787402b8b767cedfaab6471493d7",
+      "same": true
+    },
+    "backend/app/serve.py": {
+      "workspace_sha256": "a892e09b033b16e93b936c59495aebb51034f2f89779b322d1764e7bfcc59add",
+      "container_sha256": "a892e09b033b16e93b936c59495aebb51034f2f89779b322d1764e7bfcc59add",
+      "same": true
+    }
+  },
+  "protected_unchanged": {
+    "backend/migrations/versions/0001_baseline.py": true,
+    "backend/migrations/versions/0002_p0_persistence.py": true,
+    "backend/migrations/versions/0003_run_result_source.py": true,
+    "backend/migrations/p0_02_guards.py": true,
+    "contracts/p0.schema.json": true,
+    "contracts/fixtures/p0-cases.json": true,
+    "frontend/nginx.conf": true,
+    "frontend/vite.config.ts": true,
+    "backend/uv.lock": true,
+    "backend/app/persistence/models.py": true,
+    "backend/app/persistence/repositories.py": true,
+    "backend/app/auth/limits.py": true,
+    "backend/app/auth/routes.py": true,
+    "backend/app/auth/security.py": true,
+    "backend/app/auth/service.py": true,
+    "backend/app/auth/__init__.py": true
+  },
+  "test_count": 320,
+  "concurrency_groups": 17,
+  "test_cleanup": true,
+  "auth_cleanup_count": 36,
+  "business_cleanup_count": 51,
+  "git_head": "51cbda5443e1b9d0ba627bf2dcb2984b04613e03",
+  "staging_empty": true,
+  "result": "PASS"
+}

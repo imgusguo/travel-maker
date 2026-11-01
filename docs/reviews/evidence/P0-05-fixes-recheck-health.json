@@ -1,0 +1,55 @@
+{
+  "result": "PASS",
+  "date": "2026-11-01T16:42:04+08:00",
+  "fault_injection": false,
+  "observations": [
+    {
+      "phase": "healthy",
+      "url": "http://localhost:18000/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2170,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "healthy",
+      "url": "http://localhost:18000/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 2054,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    },
+    {
+      "phase": "healthy",
+      "url": "http://localhost:8080/api/health/live",
+      "status": 200,
+      "elapsed_ms": 2039,
+      "body": {
+        "status": "alive",
+        "app_env": "development",
+        "data_mode": "REAL"
+      }
+    },
+    {
+      "phase": "healthy",
+      "url": "http://localhost:8080/api/health/ready",
+      "status": 200,
+      "elapsed_ms": 2057,
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "postgresql": "ok",
+          "redis": "ok"
+        }
+      }
+    }
+  ]
+}

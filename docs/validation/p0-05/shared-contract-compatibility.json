@@ -1,0 +1,30 @@
+{
+  "Itinerary": {
+    "schema_equal": true,
+    "sha256": "cfa0604d681b4fdb49846c20bbfc98d19c0848b647b9473526635206a70ba448"
+  },
+  "VerificationReport": {
+    "schema_equal": true,
+    "sha256": "75720385a4b325f7cafd11ab4188092e404bc802ca50323d78ffe10ff5b46ade"
+  },
+  "TripRevisionView": {
+    "schema_equal": true,
+    "sha256": "99a7732b4e679e52e1c87e418e59081a76e0d9f3e3d682a89ac4760f5334bd2f"
+  },
+  "TripView": {
+    "schema_equal": true,
+    "sha256": "db40223a0d6c585347a755784d3a313b8c506a819d4dc9eb19316313964c5312"
+  },
+  "RevisionView": {
+    "schema_equal": true,
+    "sha256": "cf03917cc0530e7360c985a439c573cf3ce5864dc24648a13b25565ee404ca1c"
+  },
+  "Preference": {
+    "schema_equal": true,
+    "sha256": "e19a96be769bdda3590a570bf6ef35f6aff3d077ef7aaaaa770f925b2e276177"
+  },
+  "MessageView": {
+    "schema_equal": true,
+    "sha256": "8ea190d651717e8d50e90de00c731a793f197456e61a763bb51b594cec40c35b"
+  }
+}

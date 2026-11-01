@@ -1,0 +1,309 @@
+{
+  "result": "PASS",
+  "head": "51cbda5443e1b9d0ba627bf2dcb2984b04613e03",
+  "branch": "main",
+  "commit_count": 4,
+  "staging_empty": true,
+  "p0_05_committed": false,
+  "modified_since_fix_start": [
+    "README.md",
+    "backend/app/domain/facts.py",
+    "backend/app/domain/repair.py",
+    "backend/app/domain/verify.py",
+    "docs/05-开发里程碑与进度追踪.md",
+    "docs/08-本地开发与Compose运行.md"
+  ],
+  "added_since_fix_start": [
+    "backend/tests/domain/fix_cases.py",
+    "backend/tests/domain/test_fact_fixes.py",
+    "docs/implementation-reports/P0-05-R01-R02-修复报告.md",
+    "docs/validation/p0-05-fixes/after-behavior.json",
+    "docs/validation/p0-05-fixes/after-original-probes.json",
+    "docs/validation/p0-05-fixes/after-original-reproduction.txt",
+    "docs/validation/p0-05-fixes/backend-build.txt",
+    "docs/validation/p0-05-fixes/backend-deploy.txt",
+    "docs/validation/p0-05-fixes/before-behavior.json",
+    "docs/validation/p0-05-fixes/before-new-regressions.txt",
+    "docs/validation/p0-05-fixes/before-original-probes.json",
+    "docs/validation/p0-05-fixes/before-original-reproduction.txt",
+    "docs/validation/p0-05-fixes/before-workspace.json",
+    "docs/validation/p0-05-fixes/domain-tests.txt",
+    "docs/validation/p0-05-fixes/final-state.json",
+    "docs/validation/p0-05-fixes/fixed-cases.json",
+    "docs/validation/p0-05-fixes/fixed-cases.txt",
+    "docs/validation/p0-05-fixes/health-chain.json",
+    "docs/validation/p0-05-fixes/migration-check.txt",
+    "docs/validation/p0-05-fixes/migration-current.txt",
+    "docs/validation/p0-05-fixes/operations.json",
+    "docs/validation/p0-05-fixes/original-reproduction-after.json",
+    "docs/validation/p0-05-fixes/original-reproduction-before.json",
+    "docs/validation/p0-05-fixes/p0-00-regression.json",
+    "docs/validation/p0-05-fixes/postgresql-redis-tests.json",
+    "docs/validation/p0-05-fixes/pytest.txt",
+    "docs/validation/p0-05-fixes/source-changes.diff",
+    "scripts/verify_domain_fixes.py"
+  ],
+  "all_changes_relative_to_head": [
+    "README.md",
+    "backend/app/business/models.py",
+    "backend/app/domain/__init__.py",
+    "backend/app/domain/contracts.py",
+    "backend/app/domain/costs.py",
+    "backend/app/domain/facts.py",
+    "backend/app/domain/repair.py",
+    "backend/app/domain/validation.py",
+    "backend/app/domain/verify.py",
+    "backend/tests/domain/fix_cases.py",
+    "backend/tests/domain/test_fact_fixes.py",
+    "backend/tests/domain/test_rules.py",
+    "docs/05-开发里程碑与进度追踪.md",
+    "docs/07-P0实施规格与固定样例.md",
+    "docs/08-本地开发与Compose运行.md",
+    "docs/09-P0确定性规则内核.md",
+    "docs/implementation-reports/P0-05-R01-R02-修复报告.md",
+    "docs/implementation-reports/P0-05-实施报告.md",
+    "docs/reviews/P0-05-代码审查报告.md",
+    "docs/reviews/evidence/P0-05-independent-cases.json",
+    "docs/reviews/evidence/P0-05-independent-health.json",
+    "docs/reviews/evidence/P0-05-independent-probes.json",
+    "docs/reviews/evidence/P0-05-independent-state.json",
+    "docs/reviews/evidence/P0-05-independent-tests.json",
+    "docs/reviews/evidence/reproduce_p0_05_findings.py",
+    "docs/validation/p0-05-fixes/after-behavior.json",
+    "docs/validation/p0-05-fixes/after-original-probes.json",
+    "docs/validation/p0-05-fixes/after-original-reproduction.txt",
+    "docs/validation/p0-05-fixes/backend-build.txt",
+    "docs/validation/p0-05-fixes/backend-deploy.txt",
+    "docs/validation/p0-05-fixes/before-behavior.json",
+    "docs/validation/p0-05-fixes/before-new-regressions.txt",
+    "docs/validation/p0-05-fixes/before-original-probes.json",
+    "docs/validation/p0-05-fixes/before-original-reproduction.txt",
+    "docs/validation/p0-05-fixes/before-workspace.json",
+    "docs/validation/p0-05-fixes/domain-tests.txt",
+    "docs/validation/p0-05-fixes/final-state.json",
+    "docs/validation/p0-05-fixes/fixed-cases.json",
+    "docs/validation/p0-05-fixes/fixed-cases.txt",
+    "docs/validation/p0-05-fixes/health-chain.json",
+    "docs/validation/p0-05-fixes/migration-check.txt",
+    "docs/validation/p0-05-fixes/migration-current.txt",
+    "docs/validation/p0-05-fixes/operations.json",
+    "docs/validation/p0-05-fixes/original-reproduction-after.json",
+    "docs/validation/p0-05-fixes/original-reproduction-before.json",
+    "docs/validation/p0-05-fixes/p0-00-regression.json",
+    "docs/validation/p0-05-fixes/postgresql-redis-tests.json",
+    "docs/validation/p0-05-fixes/pytest.txt",
+    "docs/validation/p0-05-fixes/source-changes.diff",
+    "docs/validation/p0-05/accepted-baseline.json",
+    "docs/validation/p0-05/backend-build.txt",
+    "docs/validation/p0-05/compose-business-http.json",
+    "docs/validation/p0-05/compose-http.txt",
+    "docs/validation/p0-05/compose-up.txt",
+    "docs/validation/p0-05/container-check.txt",
+    "docs/validation/p0-05/container-current.txt",
+    "docs/validation/p0-05/domain-tests.txt",
+    "docs/validation/p0-05/domain-tests.xml",
+    "docs/validation/p0-05/final-source-backend-build.txt",
+    "docs/validation/p0-05/final-source-compose-up.txt",
+    "docs/validation/p0-05/final-source-domain-tests.txt",
+    "docs/validation/p0-05/final-source-fixed-scenarios.txt",
+    "docs/validation/p0-05/final-source-pytest.txt",
+    "docs/validation/p0-05/final-state.json",
+    "docs/validation/p0-05/fixed-scenarios.json",
+    "docs/validation/p0-05/fixed-scenarios.txt",
+    "docs/validation/p0-05/health-chain.json",
+    "docs/validation/p0-05/initial-infrastructure-failure.json",
+    "docs/validation/p0-05/intermediate-regression.json",
+    "docs/validation/p0-05/local-business-http.json",
+    "docs/validation/p0-05/local-http.txt",
+    "docs/validation/p0-05/migration-check.txt",
+    "docs/validation/p0-05/migration-current.txt",
+    "docs/validation/p0-05/operations.json",
+    "docs/validation/p0-05/p0-00-regression.json",
+    "docs/validation/p0-05/postgresql-redis-tests.json",
+    "docs/validation/p0-05/pytest.txt",
+    "docs/validation/p0-05/services.txt",
+    "docs/validation/p0-05/shared-contract-compatibility.json",
+    "scripts/verify_domain_cases.py",
+    "scripts/verify_domain_fixes.py"
+  ],
+  "other_prior_files_preserved": 271,
+  "review_original_evidence_report_09_contracts_old_tests_preserved": true,
+  "public_models_and_api_unchanged_since_fix_start": true,
+  "credential_scan": "PASS",
+  "git_diff_check": 0,
+  "test_counts": {
+    "full": 370,
+    "old_full": 320,
+    "domain": 171,
+    "old_domain": 121,
+    "new": 50,
+    "independent_pg_races": 17
+  },
+  "same_inputs_compared": 47,
+  "before_correct": 38,
+  "after_correct": 47,
+  "original_script_before_exit": 0,
+  "original_script_after_exit": 1,
+  "deployment_hashes": {
+    "backend/app/__init__.py": {
+      "workspace": "ad6290e0021f454dc08a94c9397692a28bf6314e2fd8dd0aad84c950da2a40a2",
+      "container": "ad6290e0021f454dc08a94c9397692a28bf6314e2fd8dd0aad84c950da2a40a2"
+    },
+    "backend/app/auth/__init__.py": {
+      "workspace": "e816e6043f5a776fc230b435384adab162ff73a2f4e4eb6b924913c487611067",
+      "container": "e816e6043f5a776fc230b435384adab162ff73a2f4e4eb6b924913c487611067"
+    },
+    "backend/app/auth/limits.py": {
+      "workspace": "d8d996c767c8bfdc6af87d1190416e477bd9479c2e0f3626a164a6407fc008bf",
+      "container": "d8d996c767c8bfdc6af87d1190416e477bd9479c2e0f3626a164a6407fc008bf"
+    },
+    "backend/app/auth/routes.py": {
+      "workspace": "8565cdb4f88fed9cebe600423544d12f0506ddd4d67280c9579462c7f48843d8",
+      "container": "8565cdb4f88fed9cebe600423544d12f0506ddd4d67280c9579462c7f48843d8"
+    },
+    "backend/app/auth/security.py": {
+      "workspace": "ddb8f4b52ef622ec61ea3b0a070ec322fca7c68897a881ef9e357617fd1ddb67",
+      "container": "ddb8f4b52ef622ec61ea3b0a070ec322fca7c68897a881ef9e357617fd1ddb67"
+    },
+    "backend/app/auth/service.py": {
+      "workspace": "52f51391898383c53be36a8af7e451f6d59123d81e9d9151bbd339f29aa650c4",
+      "container": "52f51391898383c53be36a8af7e451f6d59123d81e9d9151bbd339f29aa650c4"
+    },
+    "backend/app/business/__init__.py": {
+      "workspace": "934acc233799b274c44c6474eede90dfcf7bab83e277672df2586924c0c2df41",
+      "container": "934acc233799b274c44c6474eede90dfcf7bab83e277672df2586924c0c2df41"
+    },
+    "backend/app/business/cursors.py": {
+      "workspace": "a61643223a2156488be14d285465ec39afaa47565b520c8a85baf9627e6dbace",
+      "container": "a61643223a2156488be14d285465ec39afaa47565b520c8a85baf9627e6dbace"
+    },
+    "backend/app/business/models.py": {
+      "workspace": "88701dd58c4c74eedc512cf8476046f645c385becc64be9cb33fb43c8421af45",
+      "container": "88701dd58c4c74eedc512cf8476046f645c385becc64be9cb33fb43c8421af45"
+    },
+    "backend/app/business/routes.py": {
+      "workspace": "a7fb145a2dd105711ea6b246a102a04f16d922ac7837b16940e495a857413db8",
+      "container": "a7fb145a2dd105711ea6b246a102a04f16d922ac7837b16940e495a857413db8"
+    },
+    "backend/app/config.py": {
+      "workspace": "560d3651c6d8f05ce5b54aa390eefcd1f5898679fe222befec1640d593e6a130",
+      "container": "560d3651c6d8f05ce5b54aa390eefcd1f5898679fe222befec1640d593e6a130"
+    },
+    "backend/app/domain/__init__.py": {
+      "workspace": "a8def39707a40ce8543125ea4ac4d5d74ebe87cbb378c04997e5826a3f40a631",
+      "container": "a8def39707a40ce8543125ea4ac4d5d74ebe87cbb378c04997e5826a3f40a631"
+    },
+    "backend/app/domain/contracts.py": {
+      "workspace": "435c76a8b6701ba6568379ab226d2c9e1b113560f87e57587be84f936d8de70b",
+      "container": "435c76a8b6701ba6568379ab226d2c9e1b113560f87e57587be84f936d8de70b"
+    },
+    "backend/app/domain/costs.py": {
+      "workspace": "363a817d5fbe3a11d95eb1e8009d1199c69e4e8fe424591f209a354bebc8be1a",
+      "container": "363a817d5fbe3a11d95eb1e8009d1199c69e4e8fe424591f209a354bebc8be1a"
+    },
+    "backend/app/domain/facts.py": {
+      "workspace": "e6f2fb4782c6967180d57f66cb5b0d399eaf719cc63e5b40731f73ec0746f125",
+      "container": "e6f2fb4782c6967180d57f66cb5b0d399eaf719cc63e5b40731f73ec0746f125"
+    },
+    "backend/app/domain/repair.py": {
+      "workspace": "175e84c490e21cf008a69f722bf427346e3b62addfaa99b0cadddab5c7b3d919",
+      "container": "175e84c490e21cf008a69f722bf427346e3b62addfaa99b0cadddab5c7b3d919"
+    },
+    "backend/app/domain/validation.py": {
+      "workspace": "a475619adc59f42536184024fafe3a8d97361b2e269b188f8c902a1197003e2e",
+      "container": "a475619adc59f42536184024fafe3a8d97361b2e269b188f8c902a1197003e2e"
+    },
+    "backend/app/domain/verify.py": {
+      "workspace": "cd3a7122a1dd25044c45702a65d99b743a8d54b14ac290f1938aa1e626e0efc9",
+      "container": "cd3a7122a1dd25044c45702a65d99b743a8d54b14ac290f1938aa1e626e0efc9"
+    },
+    "backend/app/health.py": {
+      "workspace": "4decd3bae77b8106738738ba396be9ceb3042ed0baf087691440c99adfc13b57",
+      "container": "4decd3bae77b8106738738ba396be9ceb3042ed0baf087691440c99adfc13b57"
+    },
+    "backend/app/main.py": {
+      "workspace": "a5201afed9a49c4ecdc842258fbee983dc67aac69ae5236b6220feea0e594c3b",
+      "container": "a5201afed9a49c4ecdc842258fbee983dc67aac69ae5236b6220feea0e594c3b"
+    },
+    "backend/app/persistence/__init__.py": {
+      "workspace": "aef411d5e81b7457455ba38b122ac3ce83bc2174bb081c051030cfa3dc989bab",
+      "container": "aef411d5e81b7457455ba38b122ac3ce83bc2174bb081c051030cfa3dc989bab"
+    },
+    "backend/app/persistence/database.py": {
+      "workspace": "d253ba9d5f2c9d96488f58099ffae403796f1f9befed2f99fec6169fb53923f7",
+      "container": "d253ba9d5f2c9d96488f58099ffae403796f1f9befed2f99fec6169fb53923f7"
+    },
+    "backend/app/persistence/models.py": {
+      "workspace": "73ae4d9c3669258a09be539f2eca375a81471940145e5c1b00b5313de24f2cd5",
+      "container": "73ae4d9c3669258a09be539f2eca375a81471940145e5c1b00b5313de24f2cd5"
+    },
+    "backend/app/persistence/repositories.py": {
+      "workspace": "3df4d8d8b2c16cfaa991d84ed4caca9732d58d9c4209ca59191d42e7edd834be",
+      "container": "3df4d8d8b2c16cfaa991d84ed4caca9732d58d9c4209ca59191d42e7edd834be"
+    },
+    "backend/app/persistence/types.py": {
+      "workspace": "89934676355adfcc2d744a7fffd15c7a503e56a3e18885d41eff49fcb03094f8",
+      "container": "89934676355adfcc2d744a7fffd15c7a503e56a3e18885d41eff49fcb03094f8"
+    },
+    "backend/app/resources.py": {
+      "workspace": "55edcce97c1e2122cec794abcbd2a863c77a787402b8b767cedfaab6471493d7",
+      "container": "55edcce97c1e2122cec794abcbd2a863c77a787402b8b767cedfaab6471493d7"
+    },
+    "backend/app/serve.py": {
+      "workspace": "a892e09b033b16e93b936c59495aebb51034f2f89779b322d1764e7bfcc59add",
+      "container": "a892e09b033b16e93b936c59495aebb51034f2f89779b322d1764e7bfcc59add"
+    }
+  },
+  "domain_source_matches": 7,
+  "container_configuration": {
+    "app_env": "development",
+    "data_mode": "REAL",
+    "database": "travel_maker"
+  },
+  "migration": "0003_run_result_source",
+  "postgresql": "16.13",
+  "redis": "7.4.8",
+  "project_business_rows": {
+    "auth_sessions": 0,
+    "change_proposals": 0,
+    "context_snapshots": 0,
+    "conversation_messages": 0,
+    "evidence_items": 0,
+    "idempotency_records": 0,
+    "run_artifacts": 0,
+    "run_events": 0,
+    "runs": 0,
+    "threads": 0,
+    "trip_revisions": 0,
+    "trips": 0,
+    "usage_records": 0,
+    "user_memories": 0,
+    "users": 0
+  },
+  "created_databases": [
+    "tm_p002_test_0d9784838c71",
+    "tm_p002_test_9bdfb1186ed7",
+    "tm_p002_test_21e4a0156d39"
+  ],
+  "cleaned_databases": [
+    "tm_p002_test_9bdfb1186ed7",
+    "tm_p002_test_21e4a0156d39",
+    "tm_p002_test_0d9784838c71"
+  ],
+  "own_test_databases_remaining": [],
+  "business_namespaces_cleaned": 51,
+  "authentication_namespaces_cleaned": 36,
+  "shared_login_ip_counters_retained_or_naturally_expired": [],
+  "temporary_local_listeners": {
+    "8000": false,
+    "5173": false
+  },
+  "project_volumes": {
+    "postgres": [
+      "travel-maker-pgdata"
+    ],
+    "redis": [
+      "travel-maker-redisdata"
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 # Travel Maker 本地开发与 Compose 运行
 
-更新：2026-10-31 ｜ 运行范围：P0-01～P0-04 已验收，P0-05 未开始
+更新：2026-11-01 ｜ 运行范围：P0-01～P0-05 已验收，P0-06 未开始
 
-P0-01～P0-04 已验收，head=0003_run_result_source。P0-04 十个偏好与个人历史 API 通过 [独立审查](reviews/P0-04-代码审查报告.md)，原 [实施报告](implementation-reports/P0-04-实施报告.md) 保留提交时状态。前端仍为连接状态页；规划/Agent 未实现，P0-05 未开始。唯一状态见 [05](05-开发里程碑与进度追踪.md)，原报告保留历史记录。
+P0-01～P0-04 已验收，head=0003_run_result_source。P0-04 十个偏好与个人历史 API 通过 [独立审查](reviews/P0-04-代码审查报告.md)，原 [实施报告](implementation-reports/P0-04-实施报告.md) 保留提交时状态。前端仍为连接状态页；规划/Agent 未实现，P0-05 纯领域内核通过 [独立复审](reviews/P0-05-R01-R02-复审报告.md)，P0-06 未开始。唯一状态见 [05](05-开发里程碑与进度追踪.md)，原报告保留历史记录。
 
 ## 1. 前置条件与配置
 
@@ -158,7 +158,7 @@ uv run --frozen pytest tests/test_persistence.py tests/test_persistence_review_f
 Pop-Location
 ```
 
-完整后端套件当前 199 项，原 144 项继续通过，P0-04 新增 55 项。原持久化 11 组加本批 6 组，共 17 组独立 PG 连接竞争。其中 P0-02 修复的 3 组用第三连接锁住 trip，并通过 pg_stat_activity 确认两个请求都阻塞在 CAS 后才释放，覆盖同动作同内容、同动作异内容、不同动作；不替换仓储方法或 Mock 返回。证据默认写入 `.local/p0-02-db-tests.json`，可通过进程环境 `TM_PERSISTENCE_EVIDENCE` 指定，不包含连接密码。只跑修复回归可用 `uv run --frozen pytest tests/test_persistence_review_fixes.py -q`，预期 9 项通过。若进程被强制终止，按该次证据中的 created_databases/cleaned_databases 核对残留，不按库名前缀批量删除。0002/0003 的 downgrade 明确禁用；生产回退策略本批未实现。0003 校验后续写入，不自动修复迁移前的错误来源记录；本项目库升级时 15 张业务表均为空。
+完整后端套件当前 370 项：P0-04 已验收 199 项保留，P0-05 首轮 121 项领域专项加 R01/R02 新增 50 项，领域共 171 项。原持久化 11 组加 P0-04 的 6 组，共 17 组独立 PG 连接竞争。其中 P0-02 修复的 3 组用第三连接锁住 trip，并通过 pg_stat_activity 确认两个请求都阻塞在 CAS 后才释放，覆盖同动作同内容、同动作异内容、不同动作；不替换仓储方法或 Mock 返回。证据默认写入 `.local/p0-02-db-tests.json`，可通过进程环境 `TM_PERSISTENCE_EVIDENCE` 指定，不包含连接密码。只跑修复回归可用 `uv run --frozen pytest tests/test_persistence_review_fixes.py -q`，预期 9 项通过。若进程被强制终止，按该次证据中的 created_databases/cleaned_databases 核对残留，不按库名前缀批量删除。0002/0003 的 downgrade 明确禁用；生产回退策略本批未实现。0003 校验后续写入，不自动修复迁移前的错误来源记录；本项目库升级时 15 张业务表均为空。
 
 以下故障检查会短暂停止本项目 PostgreSQL/Redis，并在 finally 中恢复；不要在另一个会话同时修改这些服务。默认不注入故障，必须显式给出开关：
 
@@ -269,3 +269,31 @@ uv run --project backend --frozen python scripts/verify_business_http.py --base-
 本机 8000 须空闲，脚本不接管已有进程。Compose 模式会暂时将本项目 backend 指向临时库（test/FIXTURE）并实际重启；PG/Redis/前端和卷保留，结束后先恢复项目正常 Compose 配置，再 DROP 本次临时库。应在没有其他人同时操作该 backend 时复跑；不要与故障注入并行。脚本仅清本次用户/会话专用 Redis 键，**不删除共享登录 IP 限流键**。失败返回非零，证据不保存凭据。
 
 本机临时进程结束后停止；Compose 正常服务继续运行。未改动冻结迁移，head 仍为 0003_run_result_source。重复读取及跨真实 API 重启的摘要/消息顺序/偏好和版本证据见 [P0-04 实施报告](implementation-reports/P0-04-实施报告.md)。
+
+## 8. P0-05 纯领域核验
+
+P0-05 R01/R02 已通过 [独立复审](reviews/P0-05-R01-R02-复审报告.md) 关闭，本节点已验收；原 [首轮审查](reviews/P0-05-代码审查报告.md) 保留历史发现。实际修复结果见 [修复报告](implementation-reports/P0-05-R01-R02-修复报告.md)。没有新增 HTTP 体检路由或业务写库；不需要模型/高德/Tavily Key。规则/事实/两轴口径见 [09](09-P0确定性规则内核.md)，实际命令和结果见 [实施报告](implementation-reports/P0-05-实施报告.md)。
+
+以下根目录命令不需要 PG/Redis、不读取 .env；测试内另有禁止配置文件读取/socket 的隔离子进程证明：
+
+```powershell
+$env:PYTHONUTF8='1'
+uv run --project backend --frozen pytest backend/tests/domain -q --confcutdir=backend/tests/domain
+uv run --project backend --frozen python scripts/verify_domain_cases.py --evidence .local/p005-domain-cases.json
+```
+
+首轮实施记录为 121 项领域专项、320 项完整 backend pytest；本次修复为 171/370 项，完整套件仍需真实项目 PG/Redis。共享类型抽取后已重建 backend，并跑本机及 Compose 原 P0-04 HTTP 驱动，各 58 项及一次实际 API 重启，公开 Schema 一致。无前端改动，不据此声明业务页面验收。规则函数只接受显式参数，不因本机服务运行就获得数据库或网络能力。
+
+机械修复返回独立快照、before_report/after_report、逐轮 changes 和 stop_reason，最多两轮；不能证明营业/时间安全、需要内容选择时停止。原始九场景仅为 FIXTURE 算法验证，P0-C09/C31 和原始业务场景状态不改。项目 head 仍为 0003，PG/Redis/前后端及数据卷保留；停止沿用第 2/3 节命令，不删除卷。
+
+### R01/R02 修复复跑
+
+本次只改事实解析/核验/修复，不改共享公开契约或 HTTP 接线。最终 171 项领域、370 项全套（含原 320）、九场景、迁移与健康通过。原本机/Compose 116 项 HTTP 重启为首轮历史，本次没有重跑浏览器、Vite 或完整 HTTP 重启矩阵。
+
+```powershell
+$env:PYTHONUTF8='1'
+uv run --project backend --frozen python scripts/verify_domain_fixes.py --phase after --evidence .local/p005-fixes-behavior.json
+uv run --project backend --frozen pytest backend/tests/domain -q --confcutdir=backend/tests/domain
+```
+
+47 组 FIXTURE 输入含明确矛盾/关闭/缺证据拒绝及乱序/输入不变性；额外 3 个测试验证模拟 REAL 标签下未知缺口保留及多条一致 CLOSED 的拒绝和来源稳定。原独立复现脚本退出 0 的含义是缺陷成功复现；修复后预期退出 1（旧缺陷断言失效），以新的正确行为回归为准。历史脚本/证据和 09 规则口径保留，不改为 CLOSED。

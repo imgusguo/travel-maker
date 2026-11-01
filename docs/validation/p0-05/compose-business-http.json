@@ -1,0 +1,511 @@
+{
+  "scope": "P0-04 FIXTURE HTTP/read-only history, real PG/Redis, no planner write API",
+  "base_url": "http://localhost:8080",
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "operation": "/api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "operation": "/api/auth/login",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "operation": "/api/auth/register",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "operation": "/api/auth/login",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/health/live",
+      "operation": "/api/health/live",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/health/ready",
+      "operation": "/api/health/ready",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "operation": "/api/me",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/threads",
+      "operation": "/api/threads",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/threads",
+      "operation": "/api/threads",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/threads",
+      "operation": "/api/threads",
+      "expected": 409,
+      "actual": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/threads",
+      "operation": "/api/threads",
+      "expected": 201,
+      "actual": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/me/memories/prefer_indoor",
+      "operation": "/api/me/memories/prefer_indoor",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/me/memories/prefer_indoor",
+      "operation": "/api/me/memories/prefer_indoor",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/me/memories/prefer_indoor",
+      "operation": "/api/me/memories/prefer_indoor",
+      "expected": 204,
+      "actual": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/me/memories/prefer_indoor",
+      "operation": "/api/me/memories/prefer_indoor",
+      "expected": 204,
+      "actual": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/memories",
+      "operation": "/api/me/memories",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/me/memories/prefer_indoor",
+      "operation": "/api/me/memories/prefer_indoor",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/8ec29746-7b8e-48b2-afc6-863cf358c425",
+      "operation": "/api/trips/8ec29746-7b8e-48b2-afc6-863cf358c425",
+      "expected": 404,
+      "actual": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/8ec29746-7b8e-48b2-afc6-863cf358c425/revisions",
+      "operation": "/api/trips/8ec29746-7b8e-48b2-afc6-863cf358c425/revisions",
+      "expected": 404,
+      "actual": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/8ec29746-7b8e-48b2-afc6-863cf358c425/revisions/1",
+      "operation": "/api/trips/8ec29746-7b8e-48b2-afc6-863cf358c425/revisions/1",
+      "expected": 404,
+      "actual": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads/b97f23c3-5876-4761-9184-652dc5015450/messages",
+      "operation": "/api/threads/b97f23c3-5876-4761-9184-652dc5015450/messages",
+      "expected": 404,
+      "actual": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads",
+      "operation": "/api/threads",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "operation": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "operation": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "operation": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/memories",
+      "operation": "/api/me/memories",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads",
+      "operation": "/api/threads",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads",
+      "operation": "/api/threads",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips",
+      "operation": "/api/trips",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43",
+      "operation": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions",
+      "operation": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions",
+      "operation": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions/1",
+      "operation": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions/1",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "operation": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "operation": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "operation": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/memories",
+      "operation": "/api/me/memories",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads",
+      "operation": "/api/threads",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads",
+      "operation": "/api/threads",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips",
+      "operation": "/api/trips",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43",
+      "operation": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions",
+      "operation": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions",
+      "operation": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions/1",
+      "operation": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions/1",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/8ec29746-7b8e-48b2-afc6-863cf358c425",
+      "operation": "/api/trips/8ec29746-7b8e-48b2-afc6-863cf358c425",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads",
+      "operation": "/api/threads",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "operation": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "operation": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "operation": "/api/threads/84e62639-e8f9-41d7-9b3b-faddc82e539a/messages",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/memories",
+      "operation": "/api/me/memories",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads",
+      "operation": "/api/threads",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/threads",
+      "operation": "/api/threads",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips",
+      "operation": "/api/trips",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43",
+      "operation": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions",
+      "operation": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions",
+      "operation": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions/1",
+      "operation": "/api/trips/7bb84bb2-be2e-4efd-870f-62514a754b43/revisions/1",
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "operation": "/api/auth/logout",
+      "expected": 204,
+      "actual": 204
+    }
+  ],
+  "shared_ip_counters": "retained with normal TTL",
+  "redis_owned_keys_cleaned": true,
+  "deliberate_failure_control": false,
+  "compose_operations": [
+    {
+      "operation": [
+        "up",
+        "-d",
+        "--no-deps",
+        "--wait",
+        "backend"
+      ],
+      "temporary_database": true,
+      "exit_code": 0
+    },
+    {
+      "operation": [
+        "restart",
+        "backend"
+      ],
+      "temporary_database": true,
+      "exit_code": 0
+    },
+    {
+      "operation": [
+        "up",
+        "-d",
+        "--no-deps",
+        "--wait",
+        "backend"
+      ],
+      "temporary_database": false,
+      "exit_code": 0
+    }
+  ],
+  "result": "PASS",
+  "restart": {
+    "before_pid": 14051,
+    "after_pid": 17378,
+    "changed": true
+  },
+  "snapshot_before_sha256": "5686a16ba22fad3d2deefef47199f49a3386484bd2fb92b05a8678f34c5e4817",
+  "snapshot_after_sha256": "5686a16ba22fad3d2deefef47199f49a3386484bd2fb92b05a8678f34c5e4817",
+  "messages": {
+    "ids": [
+      "616c5e31-4ef6-4f1a-8cbc-abec982fb4bf",
+      "c696de99-f6c3-410b-9fd4-b4959868124f",
+      "0fccbac3-a460-42b4-897d-c6488e244915",
+      "37aefbd7-8ada-42da-a41c-b47e99a81798",
+      "42bcbfc1-5c72-4f27-bf46-d696ddb8aaec",
+      "c8077a7e-b5db-4ddf-9211-1e8db2c1ce76",
+      "a3dc9d66-6e1e-4716-bbfb-30c91052bf45",
+      "c305aa36-a273-4143-b29f-5a94f4c4d03d"
+    ],
+    "sequences": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "preference_versions": [
+    {
+      "key": "prefer_indoor",
+      "version": 3,
+      "deleted": false
+    }
+  ],
+  "current_revision": 3,
+  "history_revisions": [
+    1,
+    2,
+    3
+  ],
+  "saved_quality": {
+    "structure_status": "WARN",
+    "fact_status": "PARTIAL"
+  },
+  "old_cursor_valid_after_restart": true,
+  "owned_redis_keys": [
+    "tm:test:ratelimit:login-user:6d6c803b6eee0b3bd1d9564bf1c6204ab1ac490527bbbebce97ef93b359b7fce",
+    "tm:test:ratelimit:login-user:a4642e315314111a656bc442e333c2ea9751b80c846025ed6474f48e65062520",
+    "tm:test:ratelimit:protected-user:676590749b5eede0bcc58a8ab579ec70eaf2d8298bccda18092ddbb90c012c2d",
+    "tm:test:ratelimit:protected-user:684ddb3cb9bc62e3ba1ada9a4863b2b6e56ef224c53e20be1fba10fe5dd9afb3",
+    "tm:test:session:36c6f6f064479a8b03dcdffea768cfe6e4bfc02c1960c0af4d1bca3392ca6ef5",
+    "tm:test:session:5b63b2b889518cc126c3b097a7a7acf6f55ae1bfb90458a4d365e7bc17c9f2cb"
+  ],
+  "normal_compose_restored_before_db_drop": true,
+  "created_databases": [
+    "tm_p002_test_fe7cd69305db"
+  ],
+  "cleaned_databases": [
+    "tm_p002_test_fe7cd69305db"
+  ],
+  "database_cleanup_complete": true
+}

@@ -4,8 +4,8 @@
 
 ## 当前状态
 
-- 文档版本：v0.4，实施状态更新于 2026-10-31。
-- 阶段：P0-00～P0-04 已验收（5/23）；P0-04 通过 [独立审查](docs/reviews/P0-04-代码审查报告.md)，下一节点 P0-05，当前未开始。
+- 文档版本：v0.4，实施状态更新于 2026-11-01。
+- 阶段：P0-00～P0-05 已验收（6/23）；P0-05 R01/R02 通过 [独立复审](docs/reviews/P0-05-R01-R02-复审报告.md) 关闭；下一节点 P0-06，当前未开始。
 - 已建立独立 PG/Redis、15 张业务表、认证及归属仓储；新增手动偏好、幂等创建会话、原始消息及行程/版本历史查询 API。前端仍为连接状态页，未开放消息/run 提交、规划或 Agent，未调用真实旅游提供方。
 - 已确定方向：Python、LangChain / LangGraph、FastAPI、JavaScript / TypeScript；账密账户、历史行程与偏好；Redis；本机与 Docker；三线协作与受控 Leader–Worker，后续可能部署 Render。
 - 新增工程目标：薄 Harness、统一工具执行与应用级授权、上下文压缩、父子预算、调用账本、执行轨迹工作台与可重复评测。
@@ -41,6 +41,9 @@
 | [P0-02 R01/R02 修复报告](docs/implementation-reports/P0-02-R01-R02-修复报告.md) | 同动作并发重放、草稿来源校验、0003 增量迁移及真实 PG 回归 |
 | [P0-03 实施报告](docs/implementation-reports/P0-03-实施报告.md) | 已验收 P0-02 提交、认证与撤销、限流、真实 HTTP/故障/重启验证及限制 |
 | [P0-04 实施报告](docs/implementation-reports/P0-04-实施报告.md) | P0-03 提交、偏好 CAS/墓碑、会话幂等、私有投影/分页与真实 HTTP 重启验证 |
+| [确定性规则表](docs/09-P0确定性规则内核.md) | 纯领域输入/事实契约、规则码、两轴聚合与机械修复白名单 |
+| [P0-05 实施报告](docs/implementation-reports/P0-05-实施报告.md) | P0-04 提交、121 项领域专项、9 场景与完整兼容性回归、限制及审查入口 |
+| [P0-05 R01/R02 修复报告](docs/implementation-reports/P0-05-R01-R02-修复报告.md) | 统一事实分类、UNKNOWN 混合观测与安全顺延回归、部署及复审入口 |
 
 ## 当前工程运行
 
@@ -55,9 +58,9 @@ docker compose exec -T backend alembic current
 Invoke-RestMethod http://localhost:8080/api/health/ready
 ```
 
-打开 [连接状态页面](http://localhost:8080)，页面真实读取健康 API。存活检查 `/api/health/live` 返回 200；就绪检查 `/api/health/ready` 实际查询 PG/Redis，依赖失败返回 503。当前 head 为 `0003_run_result_source`，在 0002 的 15 张业务表上补齐草稿结果来源校验；不代表认证或规划业务已可用。停止用 `docker compose --profile full stop`，保留独立数据卷。两条路径的运行说明见 [08](docs/08-本地开发与Compose运行.md)。
+打开 [连接状态页面](http://localhost:8080)，页面真实读取健康 API。存活检查 `/api/health/live` 返回 200；就绪检查 `/api/health/ready` 实际查询 PG/Redis，依赖失败返回 503。当前 head 为 `0003_run_result_source`，在 0002 的 15 张业务表上补齐草稿结果来源校验；认证、偏好与历史 API 已验收，规划执行尚未实现。停止用 `docker compose --profile full stop`，保留独立数据卷。两条路径的运行说明见 [08](docs/08-本地开发与Compose运行.md)。
 
-已验收 P0-03 在 main 本地提交为 `ef3c3380eca2326588388ae6e78b71113e25e06f`，父提交为 P0-02 的 `43cf19d122584d0f91afd3ba09eb7c8f423c3f8a`。P0-04 已验收但尚未提交；下一批由编码会话先提交本批实现和审查材料，再开始 P0-05。backend 下 `uv run --frozen pytest -q` 当前 199 项通过，包含原 144 项；使用真实 PG/Redis、唯一临时库及专用键，测试资源最终清理。
+已验收 P0-04 已在 main 本地提交为 `51cbda5443e1b9d0ba627bf2dcb2984b04613e03`，父提交为 P0-03 的 `ef3c3380eca2326588388ae6e78b71113e25e06f`。本批 P0-05 已验收但尚未提交，下一批由编码会话先提交本批代码和审查材料，再开始 P0-06：纯领域规则和有限机械修复，未接入 HTTP/规划或写库。首轮全套 320 项（199 + 领域 121）和 116 项 HTTP/两次 API 重启为历史记录；本次 R01/R02 修复回归为 370 项（原 320 + 新 50）、171 项领域专项、9 固定场景及 4 项健康通过，未重跑不受影响的完整 HTTP 重启矩阵。
 
 启动前重新执行 `./scripts/setup-local.ps1`，为被忽略的 `.env` 追加缺少的独立游标签名密钥，既有口令不变。历史查询使用明确投影、owner 条件与签名 keyset 游标，消息按 sequence；质量来自已保存的结构/事实报告，FIXTURE 保留标记。不会因 GET 触发生成或体检。完整复现见 [08 第 7 节](docs/08-本地开发与Compose运行.md)。
 
@@ -96,7 +99,7 @@ Agent Worker 是逻辑角色，后台 Python Worker 是运行进程；多个子 
 
 P0 完成业务基线、已用执行接口、基础轨迹与评测；P1 完成最小 Leader + Web 子 Agent、上下文压缩、持久执行与工作台，达成第一里程碑。P2 接入私有历史经验和精选资料 RAG、确认后记忆及独立 Planning Worker，完成三类 Worker 的协作与对照评测。只读分享、行中增强和 MCP 后续扩展。
 
-P0-00～P0-03 已验收并完成本地基线提交，P0-04 也已通过 [独立审查](docs/reviews/P0-04-代码审查报告.md)；下一批先提交本批，再实施 P0-05；实际状态见 [唯一进度看板](docs/05-开发里程碑与进度追踪.md)。高德实调、主模型和 Tavily 仍待落实，Embedding 在 P2 验证；这些不阻塞本批偏好与历史交付。
+P0-00～P0-03 已验收并完成本地基线提交，P0-04 也已通过 [独立审查](docs/reviews/P0-04-代码审查报告.md)；已提交 P0-04，本批 P0-05 已验收、尚未提交，P0-06 未开始；实际状态见 [唯一进度看板](docs/05-开发里程碑与进度追踪.md)。高德实调、主模型和 Tavily 仍待落实，Embedding 在 P2 验证；这些不阻塞本批纯规则内核交付。
 
 ## 设计原则
 

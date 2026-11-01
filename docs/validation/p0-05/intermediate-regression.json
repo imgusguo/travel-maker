@@ -1,0 +1,17 @@
+{
+  "pytest_exit": 0,
+  "created_databases": [
+    "tm_p002_test_4cdc95041bb2",
+    "tm_p002_test_436de96ad7f4",
+    "tm_p002_test_26fc0b6d4e0f"
+  ],
+  "cleaned_databases": [
+    "tm_p002_test_436de96ad7f4",
+    "tm_p002_test_26fc0b6d4e0f",
+    "tm_p002_test_4cdc95041bb2"
+  ],
+  "cleanup_complete": true,
+  "tests": 301,
+  "all_passed": true,
+  "note": "Intermediate 301-test run before final missing-fact boundary additions; final suite is recorded separately"
+}

@@ -1,0 +1,13 @@
+{
+  "command": "uv run --project backend --frozen python docs/reviews/evidence/reproduce_p0_05_findings.py",
+  "exit_code": 1,
+  "meaning": "EXPECTED: historical bug assertions no longer hold; correct-behavior matrix PASS",
+  "findings_reproduced": {
+    "P0-05-R01": false,
+    "P0-05-R02": false
+  },
+  "after_probe_capture": "Historical script executed unchanged in-process; locals captured only after expected assertion",
+  "identical_before_after_inputs": 47,
+  "before_correct_cases": 38,
+  "after_correct_cases": 47
+}

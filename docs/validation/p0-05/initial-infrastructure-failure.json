@@ -1,0 +1,13 @@
+{
+  "command": "uv run --frozen pytest -q --tb=short",
+  "exit_code": 1,
+  "result": "FAIL",
+  "passed": 126,
+  "failed": 5,
+  "setup_errors": 166,
+  "seconds": 34.12,
+  "confirmed_cause": "Docker Linux engine pipe absent; real PostgreSQL and Redis unavailable",
+  "action": "Started installed Docker Desktop, then project services before sequential rerun",
+  "raw_log": "Ignored .local/p005-infra-unavailable.txt; not delivery evidence due to verbose driver internals",
+  "contract_or_expected_value_changes": false
+}

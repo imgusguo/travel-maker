@@ -1,0 +1,98 @@
+[
+  {
+    "step": "domain-tests",
+    "command": "uv run --frozen pytest tests/domain -q --confcutdir=tests/domain --junitxml=C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\docs\\validation\\p0-05\\domain-tests.xml",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "pytest",
+    "command": "uv run --frozen pytest -q --tb=short",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "migration-current",
+    "command": "uv run --frozen alembic current",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "migration-check",
+    "command": "uv run --frozen alembic check",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "fixed-scenarios",
+    "command": "uv run --project backend --frozen python scripts/verify_domain_cases.py --evidence C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\docs\\validation\\p0-05\\fixed-scenarios.json",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "backend-build",
+    "command": "docker compose --profile full build backend",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "compose-up",
+    "command": "docker compose --profile full up -d --wait",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "local-http",
+    "command": "uv run --project backend --frozen python scripts/verify_business_http.py --base-url http://localhost:8000 --origin http://localhost:5173 --start-local --evidence C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\docs\\validation\\p0-05\\local-business-http.json",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "compose-http",
+    "command": "uv run --project backend --frozen python scripts/verify_business_http.py --base-url http://localhost:8080 --origin http://localhost:8080 --compose --evidence C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\docs\\validation\\p0-05\\compose-business-http.json",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "container-current",
+    "command": "docker compose exec -T backend alembic current",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "container-check",
+    "command": "docker compose exec -T backend alembic check",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "final-source-domain-tests",
+    "command": "uv run --frozen pytest tests/domain -q --confcutdir=tests/domain --junitxml=C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\docs\\validation\\p0-05\\domain-tests.xml",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "final-source-pytest",
+    "command": "uv run --frozen pytest -q --tb=short",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "final-source-fixed-scenarios",
+    "command": "uv run --project backend --frozen python scripts/verify_domain_cases.py --evidence C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\docs\\validation\\p0-05\\fixed-scenarios.json",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "final-source-backend-build",
+    "command": "docker compose --profile full build backend",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  },
+  {
+    "step": "final-source-compose-up",
+    "command": "docker compose --profile full up -d --wait",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker",
+    "exit_code": 0
+  }
+]

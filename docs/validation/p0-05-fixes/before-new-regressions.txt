@@ -1,0 +1,78 @@
+FFFF..............FFFF.F.......................                          [100%]
+================================== FAILURES ===================================
+___ test_r01_route_classification_order_and_purity[known_plus_unknown_null] ___
+tests\domain\test_fact_fixes.py:20: in test_r01_route_classification_order_and_purity
+    assert ('ROUTE_CONFLICT' in codes(report)) == expected['route_conflict']
+E   AssertionError: assert ('ROUTE_CONFLICT' in {'BUDGET_INCOMPLETE', 'COST_UNVERIFIED', 'OPENING_UNKNOWN', 'ROUTE_CONFLICT', 'ROUTE_UNKNOWN', 'WALK_INCOMPLETE'}) == False
+E    +  where {'BUDGET_INCOMPLETE', 'COST_UNVERIFIED', 'OPENING_UNKNOWN', 'ROUTE_CONFLICT', 'ROUTE_UNKNOWN', 'WALK_INCOMPLETE'} = codes(VerificationReport(structure_status='WARN', fact_status='CONFLICT', report_id=UUID('b19ec050-803e-5d8b-b2f0-cde44a6e1e...st_summary=CostSummary(known_minor=0, estimated_minor=39000, unknown_item_count=3, currency='CNY', basis='PER_PERSON')))
+_ test_r01_route_classification_order_and_purity[known_plus_unknown_residual] _
+tests\domain\test_fact_fixes.py:20: in test_r01_route_classification_order_and_purity
+    assert ('ROUTE_CONFLICT' in codes(report)) == expected['route_conflict']
+E   AssertionError: assert ('ROUTE_CONFLICT' in {'BUDGET_INCOMPLETE', 'COST_UNVERIFIED', 'OPENING_UNKNOWN', 'ROUTE_CONFLICT', 'ROUTE_UNKNOWN', 'WALK_INCOMPLETE'}) == False
+E    +  where {'BUDGET_INCOMPLETE', 'COST_UNVERIFIED', 'OPENING_UNKNOWN', 'ROUTE_CONFLICT', 'ROUTE_UNKNOWN', 'WALK_INCOMPLETE'} = codes(VerificationReport(structure_status='WARN', fact_status='CONFLICT', report_id=UUID('52dbc6a7-b391-5ea1-9c51-8be05aeb4a...st_summary=CostSummary(known_minor=0, estimated_minor=39000, unknown_item_count=3, currency='CNY', basis='PER_PERSON')))
+____ test_r01_route_classification_order_and_purity[leg_unknown_residual] _____
+tests\domain\test_fact_fixes.py:20: in test_r01_route_classification_order_and_purity
+    assert ('ROUTE_CONFLICT' in codes(report)) == expected['route_conflict']
+E   AssertionError: assert ('ROUTE_CONFLICT' in {'BUDGET_INCOMPLETE', 'COST_UNVERIFIED', 'OPENING_UNKNOWN', 'ROUTE_CONFLICT', 'ROUTE_UNKNOWN', 'WALK_INCOMPLETE'}) == False
+E    +  where {'BUDGET_INCOMPLETE', 'COST_UNVERIFIED', 'OPENING_UNKNOWN', 'ROUTE_CONFLICT', 'ROUTE_UNKNOWN', 'WALK_INCOMPLETE'} = codes(VerificationReport(structure_status='WARN', fact_status='CONFLICT', report_id=UUID('81ad2370-638f-53fb-9127-0a8a320246...st_summary=CostSummary(known_minor=0, estimated_minor=39000, unknown_item_count=3, currency='CNY', basis='PER_PERSON')))
+__ test_r01_route_classification_order_and_purity[leg_not_checked_residual] ___
+tests\domain\test_fact_fixes.py:20: in test_r01_route_classification_order_and_purity
+    assert ('ROUTE_CONFLICT' in codes(report)) == expected['route_conflict']
+E   AssertionError: assert ('ROUTE_CONFLICT' in {'BUDGET_INCOMPLETE', 'COST_UNVERIFIED', 'OPENING_UNKNOWN', 'ROUTE_CONFLICT', 'ROUTE_UNKNOWN', 'WALK_INCOMPLETE'}) == False
+E    +  where {'BUDGET_INCOMPLETE', 'COST_UNVERIFIED', 'OPENING_UNKNOWN', 'ROUTE_CONFLICT', 'ROUTE_UNKNOWN', 'WALK_INCOMPLETE'} = codes(VerificationReport(structure_status='WARN', fact_status='CONFLICT', report_id=UUID('f82151ff-d0ce-51d0-8837-72b078c658...st_summary=CostSummary(known_minor=0, estimated_minor=39000, unknown_item_count=3, currency='CNY', basis='PER_PERSON')))
+__________ test_r02_safe_repair_order_and_purity[open_plus_unknown] ___________
+tests\domain\test_fact_fixes.py:41: in test_r02_safe_repair_order_and_purity
+    assert stop.start_at.isoformat()=='2026-11-02T11:20:00+08:00'
+E   AssertionError: assert '2026-11-02T10:30:00+08:00' == '2026-11-02T11:20:00+08:00'
+E     
+E     - 2026-11-02T11:20:00+08:00
+E     ?             ^ ^
+E     + 2026-11-02T10:30:00+08:00
+E     ?             ^ ^
+_________ test_r02_safe_repair_order_and_purity[open_plus_empty_open] _________
+tests\domain\test_fact_fixes.py:41: in test_r02_safe_repair_order_and_purity
+    assert stop.start_at.isoformat()=='2026-11-02T11:20:00+08:00'
+E   AssertionError: assert '2026-11-02T10:30:00+08:00' == '2026-11-02T11:20:00+08:00'
+E     
+E     - 2026-11-02T11:20:00+08:00
+E     ?             ^ ^
+E     + 2026-11-02T10:30:00+08:00
+E     ?             ^ ^
+_______ test_r02_safe_repair_order_and_purity[route_plus_unknown_null] ________
+tests\domain\test_fact_fixes.py:41: in test_r02_safe_repair_order_and_purity
+    assert stop.start_at.isoformat()=='2026-11-02T11:20:00+08:00'
+E   AssertionError: assert '2026-11-02T10:30:00+08:00' == '2026-11-02T11:20:00+08:00'
+E     
+E     - 2026-11-02T11:20:00+08:00
+E     ?             ^ ^
+E     + 2026-11-02T10:30:00+08:00
+E     ?             ^ ^
+_____ test_r02_safe_repair_order_and_purity[route_plus_unknown_residual] ______
+tests\domain\test_fact_fixes.py:41: in test_r02_safe_repair_order_and_purity
+    assert stop.start_at.isoformat()=='2026-11-02T11:20:00+08:00'
+E   AssertionError: assert '2026-11-02T10:30:00+08:00' == '2026-11-02T11:20:00+08:00'
+E     
+E     - 2026-11-02T11:20:00+08:00
+E     ?             ^ ^
+E     + 2026-11-02T10:30:00+08:00
+E     ?             ^ ^
+___________ test_r02_safe_repair_order_and_purity[all_with_unknown] ___________
+tests\domain\test_fact_fixes.py:41: in test_r02_safe_repair_order_and_purity
+    assert stop.start_at.isoformat()=='2026-11-02T11:20:00+08:00'
+E   AssertionError: assert '2026-11-02T10:30:00+08:00' == '2026-11-02T11:20:00+08:00'
+E     
+E     - 2026-11-02T11:20:00+08:00
+E     ?             ^ ^
+E     + 2026-11-02T10:30:00+08:00
+E     ?             ^ ^
+=========================== short test summary info ===========================
+FAILED tests/domain/test_fact_fixes.py::test_r01_route_classification_order_and_purity[known_plus_unknown_null]
+FAILED tests/domain/test_fact_fixes.py::test_r01_route_classification_order_and_purity[known_plus_unknown_residual]
+FAILED tests/domain/test_fact_fixes.py::test_r01_route_classification_order_and_purity[leg_unknown_residual]
+FAILED tests/domain/test_fact_fixes.py::test_r01_route_classification_order_and_purity[leg_not_checked_residual]
+FAILED tests/domain/test_fact_fixes.py::test_r02_safe_repair_order_and_purity[open_plus_unknown]
+FAILED tests/domain/test_fact_fixes.py::test_r02_safe_repair_order_and_purity[open_plus_empty_open]
+FAILED tests/domain/test_fact_fixes.py::test_r02_safe_repair_order_and_purity[route_plus_unknown_null]
+FAILED tests/domain/test_fact_fixes.py::test_r02_safe_repair_order_and_purity[route_plus_unknown_residual]
+FAILED tests/domain/test_fact_fixes.py::test_r02_safe_repair_order_and_purity[all_with_unknown]
+9 failed, 38 passed in 0.72s

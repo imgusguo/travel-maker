@@ -1,0 +1,165 @@
+--- before/backend/app/domain/facts.py
++++ after/backend/app/domain/facts.py
+@@ -1,5 +1,6 @@
+ """Small caller-normalized facts. This is not a provider adapter or trust service."""
+ from datetime import datetime, time, timedelta, timezone
++from dataclasses import dataclass
+ from typing import Literal
+ from uuid import UUID
+ 
+@@ -101,8 +102,51 @@
+     def routes(self, first, second, day, mode):
+         return [x for x in self.facts.routes if identity(x.from_place) == identity(first.place_ref)
+                 and identity(x.to_place) == identity(second.place_ref) and x.date == day and x.mode == mode
+-                and not (x.status == 'KNOWN' and x.duration_minutes is None)
+                 and self.supports(x.evidence_ids, [first.place_ref, second.place_ref], day)]
++
++    def opening_facts(self, stop, day):
++        return resolve_openings(self.openings(stop, day))
++
++    def route_facts(self, first, second, day, leg):
++        return resolve_routes(self.routes(first, second, day, leg.mode), leg)
++
++
++@dataclass(frozen=True)
++class ResolvedFacts:
++    """Keep applicable observations separate from their explicit conclusions.
++
++    Unknown values remain observations/gaps, never contradictory claims. The
++    caller-owned Facts bundle also retains unavailable/unmatched observations.
++    """
++    observations: tuple
++    conclusions: tuple
++    unknown: tuple
++    conflict: bool
++
++    @property
++    def evidence_ids(self):
++        rows = self.conclusions + tuple(x for x in self.observations if x.status == 'CONFLICT')
++        return sorted({key for row in rows for key in row.evidence_ids}, key=str)
++
++
++def resolve_openings(observations):
++    rows = tuple(observations)
++    conclusions = tuple(x for x in rows if x.status == 'CLOSED' or (x.status == 'OPEN' and x.windows))
++    unknown = tuple(x for x in rows if x.status == 'UNKNOWN' or (x.status == 'OPEN' and not x.windows))
++    conflict = any(x.status == 'CONFLICT' for x in rows) or len({opening_signature(x) for x in conclusions}) > 1
++    return ResolvedFacts(rows, conclusions, unknown, conflict)
++
++
++def resolve_routes(observations, leg):
++    rows = tuple(observations)
++    conclusions = tuple(x for x in rows if x.status == 'KNOWN' and x.duration_minutes is not None)
++    unknown = tuple(x for x in rows if x.status == 'UNKNOWN' or (x.status == 'KNOWN' and x.duration_minutes is None))
++    durations = {x.duration_minutes for x in conclusions}
++    # A stale numeric field on UNKNOWN/NOT_CHECKED is not a planning claim.
++    claimed = leg.duration_minutes if leg.status == 'VERIFIED' else None
++    conflict = (leg.status == 'CONFLICT' or any(x.status == 'CONFLICT' for x in rows)
++                or len(durations) > 1 or (claimed is not None and any(x != claimed for x in durations)))
++    return ResolvedFacts(rows, conclusions, unknown, conflict)
+ 
+ 
+ def opening_signature(row):
+--- before/backend/app/domain/verify.py
++++ after/backend/app/domain/verify.py
+@@ -6,7 +6,7 @@
+ 
+ from app.domain.contracts import Issue, VerificationReport
+ from app.domain.costs import summarize
+-from app.domain.facts import FactIndex, covers, identity, opening_signature
++from app.domain.facts import FactIndex, covers, identity
+ from app.domain.validation import HANGZHOU, inputs
+ 
+ 
+@@ -77,19 +77,19 @@
+                     add('DUPLICATE_PLACE', [seen_places[place], path + '/place_ref'])
+                 else:
+                     seen_places[place] = path + '/place_ref'
+-                openings = [x for x in index.openings(stop, day.date)
+-                            if x.status != 'UNKNOWN' and not (x.status == 'OPEN' and not x.windows)]
+-                if any(x.status == 'CONFLICT' for x in openings) or len({opening_signature(x) for x in openings}) > 1:
+-                    add('OPENING_CONFLICT', [path], 'FACT', 'ERROR', [e for x in openings for e in x.evidence_ids])
+-                elif not openings or any(x.status == 'UNKNOWN' or (x.status == 'OPEN' and not x.windows) for x in openings):
++                opening_facts = index.opening_facts(stop, day.date)
++                openings = opening_facts.conclusions
++                if opening_facts.conflict:
++                    add('OPENING_CONFLICT', [path], 'FACT', 'ERROR', opening_facts.evidence_ids)
++                elif not openings:
+                     add('OPENING_UNKNOWN', [path], 'FACT', 'WARNING')
+                 elif openings[0].status == 'CLOSED':
+-                    add('PLACE_CLOSED', [path], 'FACT', 'ERROR', openings[0].evidence_ids)
++                    add('PLACE_CLOSED', [path], 'FACT', 'ERROR', opening_facts.evidence_ids)
+                 elif not covers(openings[0], stop.start_at, stop.end_at):
+-                    add('OUTSIDE_OPENING_HOURS', [path + '/start_at', path + '/end_at'], 'FACT', 'ERROR', openings[0].evidence_ids)
++                    add('OUTSIDE_OPENING_HOURS', [path + '/start_at', path + '/end_at'], 'FACT', 'ERROR', opening_facts.evidence_ids)
+                 else:
+                     supported += 1
+-                    if not all(index.real(x.evidence_ids) for x in openings):
++                    if opening_facts.unknown or not all(index.real(x.evidence_ids) for x in openings):
+                         add('OPENING_UNKNOWN', [path], 'FACT', 'WARNING')
+             for k, cost in enumerate(stop.costs):
+                 if cost.status != 'UNKNOWN' and cost.category in r.budget.included_categories:
+@@ -122,15 +122,12 @@
+                 add('ROUTE_UNKNOWN', [path], 'FACT', 'WARNING')
+                 continue
+             valid_legs.add((i, j))
+-            route_facts = index.routes(first, second, day.date, leg.mode)
+-            signatures = {(x.status, x.duration_minutes) for x in route_facts}
+-            conflict = (leg.status == 'CONFLICT' or any(x.status == 'CONFLICT' for x in route_facts)
+-                        or len(signatures) > 1 or any(x.status == 'KNOWN' and leg.duration_minutes is not None
+-                            and x.duration_minutes != leg.duration_minutes for x in route_facts))
++            route_facts = index.route_facts(first, second, day.date, leg)
++            conflict = route_facts.conflict
+             duration = leg.duration_minutes
+             usable = duration is not None and leg.status == 'VERIFIED' and not conflict
+             if conflict:
+-                add('ROUTE_CONFLICT', [path], 'FACT', 'ERROR', [e for x in route_facts for e in x.evidence_ids])
++                add('ROUTE_CONFLICT', [path], 'FACT', 'ERROR', route_facts.evidence_ids)
+             if not usable:
+                 incomplete = True
+             else:
+@@ -139,7 +136,8 @@
+                     add('ROUTE_GAP_TOO_SHORT', [path + '/duration_minutes', f'{root}/stops/{k+1}/start_at'])
+                 if leg.mode == 'walk':
+                     walk += duration
+-            real_route = (usable and bool(route_facts) and all(x.status == 'KNOWN' and index.real(x.evidence_ids) for x in route_facts))
++            real_route = (usable and bool(route_facts.conclusions) and not route_facts.unknown
++                          and all(index.real(x.evidence_ids) for x in route_facts.conclusions))
+             if not real_route:
+                 add('ROUTE_UNKNOWN', [path], 'FACT', 'WARNING')
+                 # Numeric planning estimates do not prove the walking limit against unknown facts.
+--- before/backend/app/domain/repair.py
++++ after/backend/app/domain/repair.py
+@@ -5,7 +5,7 @@
+ from pydantic import Field
+ 
+ from app.domain.contracts import StrictModel, Itinerary, VerificationReport, RouteLeg, Cost
+-from app.domain.facts import FactIndex, covers, identity, opening_signature
++from app.domain.facts import FactIndex, covers, identity
+ from app.domain.validation import HANGZHOU, InvalidRequest, inputs
+ from app.domain.verify import fingerprint, stable_id, verify
+ 
+@@ -38,9 +38,9 @@
+         return False
+     if stop.kind != 'VISIT':
+         return True
+-    opening = index.openings(stop, day.date)
+-    return (bool(opening) and len({opening_signature(x) for x in opening}) == 1
+-            and all(covers(x, start, end) for x in opening))
++    opening = index.opening_facts(stop, day.date)
++    return (bool(opening.conclusions) and not opening.conflict
++            and all(covers(x, start, end) for x in opening.conclusions))
+ 
+ 
+ def equivalent(first, second):
+@@ -107,8 +107,8 @@
+                 if len(legs) != 1 or legs[0].status != 'VERIFIED' or legs[0].duration_minutes is None:
+                     continue
+                 leg = legs[0]
+-                facts = index.routes(previous, stop, day.date, leg.mode)
+-                if not facts or any(x.status != 'KNOWN' or x.duration_minutes != leg.duration_minutes for x in facts):
++                facts = index.route_facts(previous, stop, day.date, leg)
++                if not facts.conclusions or facts.conflict:
+                     continue
+                 earliest = max(earliest, previous.end_at + timedelta(minutes=leg.duration_minutes))
+             if stop.start_at >= earliest or stop.end_at <= stop.start_at:

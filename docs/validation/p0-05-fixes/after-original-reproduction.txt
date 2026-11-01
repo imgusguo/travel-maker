@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\gqs\Documents\CODE\github\travel-maker\docs\reviews\evidence\reproduce_p0_05_findings.py", line 88, in <module>
+    assert all(results['findings_reproduced'].values()), 'Original finding no longer reproduces; inspect updated behavior'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Original finding no longer reproduces; inspect updated behavior

@@ -1,0 +1,68 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 588B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 639B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.23
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/python:3.12.15-slim-bookworm
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 170B done
+#5 DONE 0.0s
+
+#6 [stage-0 1/9] FROM docker.io/library/python:3.12.15-slim-bookworm@sha256:6a0e06f5ba0b373d051aabd3fffb9b873f27f9a2a3a14bcbe37dee6f0e3bbc70
+#6 resolve docker.io/library/python:3.12.15-slim-bookworm@sha256:6a0e06f5ba0b373d051aabd3fffb9b873f27f9a2a3a14bcbe37dee6f0e3bbc70 0.0s done
+#6 DONE 0.0s
+
+#7 FROM ghcr.io/astral-sh/uv:0.12.23@sha256:61d393e44e249f2e4b526b6c7ddcecce245946826e608e11c93ad4f5bba55b21
+#7 resolve ghcr.io/astral-sh/uv:0.12.23@sha256:61d393e44e249f2e4b526b6c7ddcecce245946826e608e11c93ad4f5bba55b21 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 27.73kB done
+#8 DONE 0.0s
+
+#9 [stage-0 2/9] COPY --from=ghcr.io/astral-sh/uv:0.12.23 /uv /usr/local/bin/uv
+#9 CACHED
+
+#10 [stage-0 4/9] COPY backend/pyproject.toml backend/uv.lock ./
+#10 CACHED
+
+#11 [stage-0 3/9] WORKDIR /app
+#11 CACHED
+
+#12 [stage-0 5/9] RUN uv sync --frozen --no-dev --no-install-project
+#12 CACHED
+
+#13 [stage-0 6/9] COPY backend/app ./app
+#13 DONE 0.0s
+
+#14 [stage-0 7/9] COPY backend/alembic.ini ./
+#14 DONE 0.0s
+
+#15 [stage-0 8/9] COPY backend/migrations ./migrations
+#15 DONE 0.0s
+
+#16 [stage-0 9/9] RUN useradd --uid 10001 --create-home appuser
+#16 DONE 0.5s
+
+#17 exporting to image
+#17 exporting layers 0.1s done
+#17 exporting manifest sha256:c429061a78e344e72533d9c6df29c6e3fdb5afde5137bdbb9bd92cc76c8646c1 0.0s done
+#17 exporting config sha256:24fe2e6df02d60223cdc2a4d2991b850200c89ded9345d76d62ee24d4ef1c076 0.0s done
+#17 exporting attestation manifest sha256:67de6a7381f71ba17cb354a5a56224db98db62ac9075786b5a1cd0e78ba4e1da 0.0s done
+#17 exporting manifest list sha256:63abba9b0840cef46d547be6b67322ab3d8043e791bdcd6e70e507c69a1c3bd4 done
+#17 naming to docker.io/library/travel-maker-backend:p0-01 done
+#17 unpacking to docker.io/library/travel-maker-backend:p0-01 0.1s done
+#17 DONE 0.2s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image travel-maker-backend:p0-01 Building 
+ Image travel-maker-backend:p0-01 Built 

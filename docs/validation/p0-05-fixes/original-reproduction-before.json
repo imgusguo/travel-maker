@@ -1,0 +1,9 @@
+{
+  "command": "uv run --project backend --frozen python docs/reviews/evidence/reproduce_p0_05_findings.py",
+  "exit_code": 0,
+  "meaning": "Original R01/R02 successfully reproduced; not product PASS",
+  "findings_reproduced": {
+    "P0-05-R01": true,
+    "P0-05-R02": true
+  }
+}
