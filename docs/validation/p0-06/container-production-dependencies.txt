@@ -1,0 +1,1 @@
+{"httpx": "0.28.1", "httpcore": "1.0.9", "optional_provider_presence": {"LLM_BASE_URL": true, "LLM_MODEL": true, "LLM_API_KEY": true, "TAVILY_API_KEY": true, "AMAP_WEB_SERVICE_KEY": true}}

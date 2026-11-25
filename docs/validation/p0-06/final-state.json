@@ -1,0 +1,736 @@
+{
+  "checked_at": "2026-11-01T14:10:07.793831+00:00",
+  "result": "PASS",
+  "scope": "engineering reconciliation, not complete provider acceptance",
+  "git": {
+    "head": "6340f0ffad0b76418d60228a555bbbaa9b28134d",
+    "branch": "main",
+    "commit_count": 5,
+    "staged_paths": [],
+    "modified": [
+      ".env.example",
+      "README.md",
+      "backend/app/persistence/models.py",
+      "backend/pyproject.toml",
+      "backend/tests/conftest.py",
+      "backend/tests/persistence_support.py",
+      "backend/tests/test_persistence.py",
+      "backend/tests/test_persistence_review_fixes.py",
+      "backend/uv.lock",
+      "compose.yaml",
+      "docs/04-外部依赖与开发准入.md",
+      "docs/05-开发里程碑与进度追踪.md",
+      "docs/07-P0实施规格与固定样例.md",
+      "docs/08-本地开发与Compose运行.md"
+    ],
+    "untracked": [
+      "backend/app/execution/__init__.py",
+      "backend/app/execution/contracts.py",
+      "backend/app/execution/executor.py",
+      "backend/app/execution/ledger.py",
+      "backend/app/providers/__init__.py",
+      "backend/app/providers/adapters.py",
+      "backend/app/providers/config.py",
+      "backend/app/providers/domain_facts.py",
+      "backend/app/providers/http.py",
+      "backend/app/providers/security.py",
+      "backend/migrations/versions/0004_execution_usage.py",
+      "backend/tests/provider_stub.py",
+      "backend/tests/test_execution.py",
+      "backend/tests/test_providers.py",
+      "docs/10-P0工具执行与提供方契约.md",
+      "docs/implementation-reports/P0-06-实施报告.md",
+      "docs/validation/p0-06/accepted-baseline.json",
+      "docs/validation/p0-06/backend-build.txt",
+      "docs/validation/p0-06/backend-deploy.txt",
+      "docs/validation/p0-06/configuration-presence.json",
+      "docs/validation/p0-06/container-check.txt",
+      "docs/validation/p0-06/container-current.txt",
+      "docs/validation/p0-06/container-production-dependencies.txt",
+      "docs/validation/p0-06/execution-provider-tests-first.txt",
+      "docs/validation/p0-06/execution-provider-tests.txt",
+      "docs/validation/p0-06/execution-wait-audit-deadlock.txt",
+      "docs/validation/p0-06/final-execution-provider-tests.txt",
+      "docs/validation/p0-06/final-pytest.txt",
+      "docs/validation/p0-06/final-state.json",
+      "docs/validation/p0-06/health-chain.json",
+      "docs/validation/p0-06/intermediate-438-pytest.txt",
+      "docs/validation/p0-06/live-providers.json",
+      "docs/validation/p0-06/live-summary.json",
+      "docs/validation/p0-06/live-supplement.json",
+      "docs/validation/p0-06/migration-before.txt",
+      "docs/validation/p0-06/migration-check.txt",
+      "docs/validation/p0-06/migration-current.txt",
+      "docs/validation/p0-06/migration-upgrade.txt",
+      "docs/validation/p0-06/operations-first-full.json",
+      "docs/validation/p0-06/operations.json",
+      "docs/validation/p0-06/p0-00-regression.json",
+      "docs/validation/p0-06/postgresql-redis-tests-first-full.json",
+      "docs/validation/p0-06/postgresql-redis-tests-first.json",
+      "docs/validation/p0-06/postgresql-redis-tests.json",
+      "docs/validation/p0-06/pytest-first.txt",
+      "docs/validation/p0-06/pytest.txt",
+      "docs/validation/p0-06/scenario-mapping.json",
+      "docs/validation/p0-06/wait-audit-deadlock.json",
+      "scripts/verify_execution_cases.py",
+      "scripts/verify_providers_live.py"
+    ],
+    "all_changed_files": [
+      ".env.example",
+      "README.md",
+      "backend/app/execution/__init__.py",
+      "backend/app/execution/contracts.py",
+      "backend/app/execution/executor.py",
+      "backend/app/execution/ledger.py",
+      "backend/app/persistence/models.py",
+      "backend/app/providers/__init__.py",
+      "backend/app/providers/adapters.py",
+      "backend/app/providers/config.py",
+      "backend/app/providers/domain_facts.py",
+      "backend/app/providers/http.py",
+      "backend/app/providers/security.py",
+      "backend/migrations/versions/0004_execution_usage.py",
+      "backend/pyproject.toml",
+      "backend/tests/conftest.py",
+      "backend/tests/persistence_support.py",
+      "backend/tests/provider_stub.py",
+      "backend/tests/test_execution.py",
+      "backend/tests/test_persistence.py",
+      "backend/tests/test_persistence_review_fixes.py",
+      "backend/tests/test_providers.py",
+      "backend/uv.lock",
+      "compose.yaml",
+      "docs/04-外部依赖与开发准入.md",
+      "docs/05-开发里程碑与进度追踪.md",
+      "docs/07-P0实施规格与固定样例.md",
+      "docs/08-本地开发与Compose运行.md",
+      "docs/10-P0工具执行与提供方契约.md",
+      "docs/implementation-reports/P0-06-实施报告.md",
+      "docs/validation/p0-06/accepted-baseline.json",
+      "docs/validation/p0-06/backend-build.txt",
+      "docs/validation/p0-06/backend-deploy.txt",
+      "docs/validation/p0-06/configuration-presence.json",
+      "docs/validation/p0-06/container-check.txt",
+      "docs/validation/p0-06/container-current.txt",
+      "docs/validation/p0-06/container-production-dependencies.txt",
+      "docs/validation/p0-06/execution-provider-tests-first.txt",
+      "docs/validation/p0-06/execution-provider-tests.txt",
+      "docs/validation/p0-06/execution-wait-audit-deadlock.txt",
+      "docs/validation/p0-06/final-execution-provider-tests.txt",
+      "docs/validation/p0-06/final-pytest.txt",
+      "docs/validation/p0-06/final-state.json",
+      "docs/validation/p0-06/health-chain.json",
+      "docs/validation/p0-06/intermediate-438-pytest.txt",
+      "docs/validation/p0-06/live-providers.json",
+      "docs/validation/p0-06/live-summary.json",
+      "docs/validation/p0-06/live-supplement.json",
+      "docs/validation/p0-06/migration-before.txt",
+      "docs/validation/p0-06/migration-check.txt",
+      "docs/validation/p0-06/migration-current.txt",
+      "docs/validation/p0-06/migration-upgrade.txt",
+      "docs/validation/p0-06/operations-first-full.json",
+      "docs/validation/p0-06/operations.json",
+      "docs/validation/p0-06/p0-00-regression.json",
+      "docs/validation/p0-06/postgresql-redis-tests-first-full.json",
+      "docs/validation/p0-06/postgresql-redis-tests-first.json",
+      "docs/validation/p0-06/postgresql-redis-tests.json",
+      "docs/validation/p0-06/pytest-first.txt",
+      "docs/validation/p0-06/pytest.txt",
+      "docs/validation/p0-06/scenario-mapping.json",
+      "docs/validation/p0-06/wait-audit-deadlock.json",
+      "scripts/verify_execution_cases.py",
+      "scripts/verify_providers_live.py"
+    ],
+    "implementation_committed": false
+  },
+  "frozen_paths_unchanged": [
+    "contracts",
+    "backend/migrations/versions/0001_baseline.py",
+    "backend/migrations/versions/0002_p0_persistence.py",
+    "backend/migrations/versions/0003_run_result_source.py",
+    "backend/migrations/sql",
+    "backend/app/auth",
+    "backend/app/domain",
+    "backend/app/business",
+    "backend/app/main.py",
+    "frontend",
+    "docs/reviews",
+    "\"docs/implementation-reports/P0-01-R01-\\344\\277\\256\\345\\244\\215\\346\\212\\245\\345\\221\\212.md\"",
+    "\"docs/implementation-reports/P0-01-\\345\\256\\236\\346\\226\\275\\346\\212\\245\\345\\221\\212.md\"",
+    "\"docs/implementation-reports/P0-02-R01-R02-\\344\\277\\256\\345\\244\\215\\346\\212\\245\\345\\221\\212.md\"",
+    "\"docs/implementation-reports/P0-02-\\345\\256\\236\\346\\226\\275\\346\\212\\245\\345\\221\\212.md\"",
+    "\"docs/implementation-reports/P0-03-\\345\\256\\236\\346\\226\\275\\346\\212\\245\\345\\221\\212.md\"",
+    "\"docs/implementation-reports/P0-04-\\345\\256\\236\\346\\226\\275\\346\\212\\245\\345\\221\\212.md\"",
+    "\"docs/implementation-reports/P0-05-R01-R02-\\344\\277\\256\\345\\244\\215\\346\\212\\245\\345\\221\\212.md\"",
+    "\"docs/implementation-reports/P0-05-\\345\\256\\236\\346\\226\\275\\346\\212\\245\\345\\221\\212.md\""
+  ],
+  "tests": {
+    "all": 439,
+    "previous": 370,
+    "new": 69,
+    "real_postgresql": true,
+    "real_redis": true,
+    "concurrency_observations": [
+      {
+        "scenario": "p004_preference_create",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28678,
+            "result": "OK",
+            "value": 1
+          },
+          {
+            "pid": 28679,
+            "result": "PREFERENCE_CONFLICT",
+            "constraint": null
+          }
+        ]
+      },
+      {
+        "scenario": "p004_preference_update",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28680,
+            "result": "OK",
+            "value": 2
+          },
+          {
+            "pid": 28681,
+            "result": "PREFERENCE_CONFLICT",
+            "constraint": null
+          }
+        ]
+      },
+      {
+        "scenario": "p004_preference_delete",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28682,
+            "result": "OK",
+            "value": null
+          },
+          {
+            "pid": 28683,
+            "result": "OK",
+            "value": null
+          }
+        ]
+      },
+      {
+        "scenario": "p004_preference_update_delete",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28684,
+            "result": "OK",
+            "value": 2
+          },
+          {
+            "pid": 28685,
+            "result": "PREFERENCE_CONFLICT",
+            "constraint": null
+          }
+        ]
+      },
+      {
+        "scenario": "p004_thread_idempotency_True",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28686,
+            "result": "OK",
+            "value": {
+              "payload": {
+                "title": "[FIXTURE] idem 0",
+                "thread_id": "03f89f25-3cb0-4a55-8e0a-11db1ef2d5a7",
+                "created_at": "2026-11-01T14:06:52.732644Z"
+              },
+              "replayed": true
+            }
+          },
+          {
+            "pid": 28687,
+            "result": "OK",
+            "value": {
+              "payload": {
+                "thread_id": "03f89f25-3cb0-4a55-8e0a-11db1ef2d5a7",
+                "title": "[FIXTURE] idem 0",
+                "created_at": "2026-11-01T14:06:52.732644Z"
+              },
+              "replayed": false
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "p004_thread_idempotency_False",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28688,
+            "result": "IDEMPOTENCY_CONFLICT",
+            "constraint": null
+          },
+          {
+            "pid": 28689,
+            "result": "OK",
+            "value": {
+              "payload": {
+                "thread_id": "43452fc4-1c10-4155-ac99-5ef1cfeb8500",
+                "title": "[FIXTURE] idem 1",
+                "created_at": "2026-11-01T14:06:53.012280Z"
+              },
+              "replayed": false
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "message_sequence",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28575,
+            "result": "OK",
+            "value": 3
+          },
+          {
+            "pid": 28801,
+            "result": "OK",
+            "value": 4
+          }
+        ]
+      },
+      {
+        "scenario": "event_sequence",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28575,
+            "result": "OK",
+            "value": 1
+          },
+          {
+            "pid": 28801,
+            "result": "OK",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "scenario": "active_run_same_thread",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28801,
+            "result": "RUN_CONFLICT",
+            "constraint": "uq_run_active_thread"
+          },
+          {
+            "pid": 28575,
+            "result": "OK",
+            "value": "01ad1944-4dba-47f5-9f60-c2e5e615b144"
+          }
+        ]
+      },
+      {
+        "scenario": "active_run_same_user",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28575,
+            "result": "OK",
+            "value": "4b707a68-3249-4b65-9f1b-5b35768de19b"
+          },
+          {
+            "pid": 28801,
+            "result": "RUN_CONFLICT",
+            "constraint": "uq_run_active_user"
+          }
+        ]
+      },
+      {
+        "scenario": "same_idempotency_key",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28575,
+            "result": "OK",
+            "value": "205eed90-2f77-487b-a89d-abfefb2dc3a9"
+          },
+          {
+            "pid": 28801,
+            "result": "OK",
+            "value": "205eed90-2f77-487b-a89d-abfefb2dc3a9"
+          }
+        ]
+      },
+      {
+        "scenario": "conflicting_idempotency_key",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28575,
+            "result": "IDEMPOTENCY_CONFLICT",
+            "constraint": null
+          },
+          {
+            "pid": 28801,
+            "result": "OK",
+            "value": "9837c32d-4cd4-4ab0-bc39-8110de13bad1"
+          }
+        ]
+      },
+      {
+        "scenario": "preference_compare_and_swap",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28575,
+            "result": "OK",
+            "value": 2
+          },
+          {
+            "pid": 28801,
+            "result": "PREFERENCE_CONFLICT",
+            "constraint": null
+          }
+        ]
+      },
+      {
+        "scenario": "trip_revision_compare_and_swap",
+        "independent_postgresql_connections": true,
+        "results": [
+          {
+            "pid": 28575,
+            "result": "REVISION_CONFLICT",
+            "constraint": null
+          },
+          {
+            "pid": 28801,
+            "result": "OK",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "scenario": "same_action_same_content",
+        "independent_postgresql_connections": true,
+        "gate_pid": 28575,
+        "both_waiting_at_cas": [
+          {
+            "pid": 28801,
+            "wait_event_type": "Lock",
+            "query": "UPDATE trips SET current_revision=(trips.current_revision + $1::INTEGER), updated_at=now() WHERE trips.trip_id = $2::UUID AND trips.user_id = $3::UUID AND trips.current_revision = $4::INTEGER RETURNING trips.current_revision"
+          },
+          {
+            "pid": 28802,
+            "wait_event_type": "Lock",
+            "query": "UPDATE trips SET current_revision=(trips.current_revision + $1::INTEGER), updated_at=now() WHERE trips.trip_id = $2::UUID AND trips.user_id = $3::UUID AND trips.current_revision = $4::INTEGER RETURNING trips.current_revision"
+          }
+        ],
+        "results": [
+          {
+            "pid": 28801,
+            "result": "OK",
+            "value": {
+              "revision_id": "060fcbcd-882c-4d1f-aa27-a94efaf53765",
+              "revision": 2,
+              "replayed": false,
+              "itinerary": {
+                "schema_version": "p0.v1",
+                "data_origin": "FIXTURE",
+                "variant": 0
+              }
+            }
+          },
+          {
+            "pid": 28802,
+            "result": "OK",
+            "value": {
+              "revision_id": "060fcbcd-882c-4d1f-aa27-a94efaf53765",
+              "revision": 2,
+              "replayed": true,
+              "itinerary": {
+                "variant": 0,
+                "data_origin": "FIXTURE",
+                "schema_version": "p0.v1"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "same_action_different_content",
+        "independent_postgresql_connections": true,
+        "gate_pid": 28801,
+        "both_waiting_at_cas": [
+          {
+            "pid": 28802,
+            "wait_event_type": "Lock",
+            "query": "UPDATE trips SET current_revision=(trips.current_revision + $1::INTEGER), updated_at=now() WHERE trips.trip_id = $2::UUID AND trips.user_id = $3::UUID AND trips.current_revision = $4::INTEGER RETURNING trips.current_revision"
+          },
+          {
+            "pid": 28803,
+            "wait_event_type": "Lock",
+            "query": "UPDATE trips SET current_revision=(trips.current_revision + $1::INTEGER), updated_at=now() WHERE trips.trip_id = $2::UUID AND trips.user_id = $3::UUID AND trips.current_revision = $4::INTEGER RETURNING trips.current_revision"
+          }
+        ],
+        "results": [
+          {
+            "pid": 28802,
+            "result": "IDEMPOTENCY_CONFLICT",
+            "http_status": 409
+          },
+          {
+            "pid": 28803,
+            "result": "OK",
+            "value": {
+              "revision_id": "59136d00-8aae-4203-9f99-7a2497fb0df8",
+              "revision": 2,
+              "replayed": false,
+              "itinerary": {
+                "schema_version": "p0.v1",
+                "data_origin": "FIXTURE",
+                "variant": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "different_action",
+        "independent_postgresql_connections": true,
+        "gate_pid": 28803,
+        "both_waiting_at_cas": [
+          {
+            "pid": 28575,
+            "wait_event_type": "Lock",
+            "query": "UPDATE trips SET current_revision=(trips.current_revision + $1::INTEGER), updated_at=now() WHERE trips.trip_id = $2::UUID AND trips.user_id = $3::UUID AND trips.current_revision = $4::INTEGER RETURNING trips.current_revision"
+          },
+          {
+            "pid": 28802,
+            "wait_event_type": "Lock",
+            "query": "UPDATE trips SET current_revision=(trips.current_revision + $1::INTEGER), updated_at=now() WHERE trips.trip_id = $2::UUID AND trips.user_id = $3::UUID AND trips.current_revision = $4::INTEGER RETURNING trips.current_revision"
+          }
+        ],
+        "results": [
+          {
+            "pid": 28802,
+            "result": "REVISION_CONFLICT",
+            "http_status": 409
+          },
+          {
+            "pid": 28575,
+            "result": "OK",
+            "value": {
+              "revision_id": "c8a83ed2-621c-4359-b4ac-dfb5c4c9e1eb",
+              "revision": 2,
+              "replayed": false,
+              "itinerary": {
+                "schema_version": "p0.v1",
+                "data_origin": "FIXTURE",
+                "variant": 0
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "execution_independent_connections": [
+      {
+        "scenario": "independent_budget",
+        "backend_pids": [
+          28729,
+          28730
+        ],
+        "outbound": 1,
+        "cleanup": "PASS"
+      }
+    ]
+  },
+  "database": {
+    "version": "16.13",
+    "revision": "0004_execution_usage",
+    "business_tables": 15,
+    "project_row_counts_read_only": {
+      "users": 0,
+      "auth_sessions": 0,
+      "threads": 0,
+      "conversation_messages": 0,
+      "runs": 0,
+      "user_memories": 0,
+      "trip_revisions": 0,
+      "trips": 0,
+      "run_events": 0,
+      "change_proposals": 0,
+      "evidence_items": 0,
+      "context_snapshots": 0,
+      "run_artifacts": 0,
+      "idempotency_records": 0,
+      "usage_records": 0
+    },
+    "final_full_and_live_database_list": [
+      "tm_p002_test_33cf3c0f9d20",
+      "tm_p002_test_4a5896b8ecbd",
+      "tm_p002_test_64350948f15f",
+      "tm_p002_test_aab9982d9eeb",
+      "tm_p002_test_aef122a0d1e0",
+      "tm_p002_test_c5ee05c6649f"
+    ],
+    "remaining_owned_databases": [],
+    "earlier_batch_cleanup": "See preserved batch JSONs; only exact created names cleaned"
+  },
+  "redis": {
+    "version": "7.4.8",
+    "owned_namespace_count_checked": 114,
+    "remaining_owned_namespaces": [],
+    "temporary_acl_users_remaining": [],
+    "shared_login_rate_limits": "untouched, no FLUSH"
+  },
+  "runtime": {
+    "services": [
+      {
+        "Service": "backend",
+        "Name": "travel-maker-backend",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 8000,
+            "PublishedPort": 18000,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "frontend",
+        "Name": "travel-maker-frontend",
+        "State": "running",
+        "Health": "",
+        "Publishers": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 80,
+            "PublishedPort": 8080,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "postgres",
+        "Name": "travel-maker-postgres",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 5432,
+            "PublishedPort": 55432,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "Service": "redis",
+        "Name": "travel-maker-redis",
+        "State": "running",
+        "Health": "healthy",
+        "Publishers": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 6379,
+            "PublishedPort": 56379,
+            "Protocol": "tcp"
+          }
+        ]
+      }
+    ],
+    "volumes_preserved": [
+      "travel-maker-pgdata",
+      "travel-maker-redisdata"
+    ],
+    "temporary_8000_5173_listeners": [],
+    "app_source_sha256": {
+      "app/config.py": "560d3651c6d8f05ce5b54aa390eefcd1f5898679fe222befec1640d593e6a130",
+      "app/health.py": "4decd3bae77b8106738738ba396be9ceb3042ed0baf087691440c99adfc13b57",
+      "app/main.py": "a5201afed9a49c4ecdc842258fbee983dc67aac69ae5236b6220feea0e594c3b",
+      "app/resources.py": "55edcce97c1e2122cec794abcbd2a863c77a787402b8b767cedfaab6471493d7",
+      "app/serve.py": "a892e09b033b16e93b936c59495aebb51034f2f89779b322d1764e7bfcc59add",
+      "app/__init__.py": "ad6290e0021f454dc08a94c9397692a28bf6314e2fd8dd0aad84c950da2a40a2",
+      "app/auth/limits.py": "d8d996c767c8bfdc6af87d1190416e477bd9479c2e0f3626a164a6407fc008bf",
+      "app/auth/routes.py": "8565cdb4f88fed9cebe600423544d12f0506ddd4d67280c9579462c7f48843d8",
+      "app/auth/security.py": "ddb8f4b52ef622ec61ea3b0a070ec322fca7c68897a881ef9e357617fd1ddb67",
+      "app/auth/service.py": "52f51391898383c53be36a8af7e451f6d59123d81e9d9151bbd339f29aa650c4",
+      "app/auth/__init__.py": "e816e6043f5a776fc230b435384adab162ff73a2f4e4eb6b924913c487611067",
+      "app/business/cursors.py": "a61643223a2156488be14d285465ec39afaa47565b520c8a85baf9627e6dbace",
+      "app/business/models.py": "88701dd58c4c74eedc512cf8476046f645c385becc64be9cb33fb43c8421af45",
+      "app/business/routes.py": "a7fb145a2dd105711ea6b246a102a04f16d922ac7837b16940e495a857413db8",
+      "app/business/__init__.py": "934acc233799b274c44c6474eede90dfcf7bab83e277672df2586924c0c2df41",
+      "app/domain/contracts.py": "435c76a8b6701ba6568379ab226d2c9e1b113560f87e57587be84f936d8de70b",
+      "app/domain/costs.py": "363a817d5fbe3a11d95eb1e8009d1199c69e4e8fe424591f209a354bebc8be1a",
+      "app/domain/facts.py": "e6f2fb4782c6967180d57f66cb5b0d399eaf719cc63e5b40731f73ec0746f125",
+      "app/domain/repair.py": "175e84c490e21cf008a69f722bf427346e3b62addfaa99b0cadddab5c7b3d919",
+      "app/domain/validation.py": "a475619adc59f42536184024fafe3a8d97361b2e269b188f8c902a1197003e2e",
+      "app/domain/verify.py": "cd3a7122a1dd25044c45702a65d99b743a8d54b14ac290f1938aa1e626e0efc9",
+      "app/domain/__init__.py": "a8def39707a40ce8543125ea4ac4d5d74ebe87cbb378c04997e5826a3f40a631",
+      "app/execution/contracts.py": "37032dc5e7f4bd1cc2fede04ae361264bd26a61303c2f232870ddfa114a81720",
+      "app/execution/executor.py": "9fa5a9940f150d06c559917e19213acc6b7199ce1ab46c0aaea1e08735e37c23",
+      "app/execution/ledger.py": "cef8dcb3579959dc231338f36958b7927dee142adff0d572da7f8c4d0fd7fa61",
+      "app/execution/__init__.py": "914a08a1c625eac3eca449f99d2f8609d66c7b222184ec9fb548d49b49c8ebd8",
+      "app/persistence/database.py": "d253ba9d5f2c9d96488f58099ffae403796f1f9befed2f99fec6169fb53923f7",
+      "app/persistence/models.py": "93f65bf501be1248f1ef6e7342ddeab1587abe0e01cf104824d9bb98fc7ea8ff",
+      "app/persistence/repositories.py": "3df4d8d8b2c16cfaa991d84ed4caca9732d58d9c4209ca59191d42e7edd834be",
+      "app/persistence/types.py": "89934676355adfcc2d744a7fffd15c7a503e56a3e18885d41eff49fcb03094f8",
+      "app/persistence/__init__.py": "aef411d5e81b7457455ba38b122ac3ce83bc2174bb081c051030cfa3dc989bab",
+      "app/providers/adapters.py": "18b0e5d77c4cc040202f0d1a10f4423e27ae60bad4d0b6117dafdecf878bfe02",
+      "app/providers/config.py": "baeae2272c9e2c19d8a939d52fdfab2ac85cac6c93ee1628475880d541f7e84c",
+      "app/providers/domain_facts.py": "1eb6be65fa4ced655b7991a62e8ac9a2d5cf6326f782546542a85d505290e6e2",
+      "app/providers/http.py": "898aab63c801169be0b0325cdd4961ba6ec2c19b3d9522e15bc910468e11cbc5",
+      "app/providers/security.py": "c5d9588c1f280968ccc2181e4c78bb3ed669e156bb77724e3f784d4b80198b43",
+      "app/providers/__init__.py": "9b695703ad1680075649096797b90f5bf2e787e9a281df0f1f5f0793c8b5ba5f"
+    },
+    "container_source_matches": true,
+    "source_file_count": 37
+  },
+  "secret_scan": {
+    "actual_local_secret_values_scanned": 5,
+    "hits": [],
+    "env_ignored": true
+  },
+  "provider_validation": {
+    "states": {
+      "EXT-LLM": "FAIL",
+      "EXT-WEB": "PARTIAL",
+      "EXT-AMAP": "PARTIAL"
+    },
+    "actual_requests": 10,
+    "persistent_cap_counters": {
+      "p006-live-call-counts.json": {
+        "model": 1,
+        "search_web_guides": 1,
+        "extract_web_content": 1,
+        "search_places": 1,
+        "get_place_details": 1,
+        "get_route:walk": 1,
+        "get_route:public_transit": 1,
+        "get_route:taxi": 1
+      },
+      "p006-live-supplement-counts.json": {
+        "model": 1,
+        "extract_web_content": 1
+      }
+    },
+    "additional_external_calls_after_supplement": 0,
+    "known_unknowns": "Model structured live not passed; full fees unknown; taxi driving estimate"
+  },
+  "handoff": {
+    "P0-06": "待验收",
+    "accepted": "6/23",
+    "P0-07": "未开始"
+  }
+}

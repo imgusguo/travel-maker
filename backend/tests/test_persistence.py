@@ -24,7 +24,7 @@ from tests.conftest import RACES
 from tests.persistence_support import actor, submission, isolated_database, end_fixture_run
 
 
-def graph(engine):
+def graph(engine, *, legacy_usage=False):
     """Storage-only fixture: not a generated itinerary or completed business flow."""
     with transaction(engine) as session:
         user = actor(session)
@@ -32,7 +32,14 @@ def graph(engine):
         run = submission(session,user)
         evidence = repo.record_evidence(run.run_id,'WEB','fixture',datetime.now(timezone.utc),
             datetime.now(timezone.utc)+timedelta(days=1),'FIXTURE',{'notice':'storage fixture'})
-        usage = repo.record_usage(run.run_id,uuid4(),'MODEL','fixture','UNKNOWN',1,datetime.now(timezone.utc))
+        if legacy_usage:
+            # Frozen pre-0004 databases cannot use the current Usage mapper's
+            # new columns. Seed the same old row through its historical shape.
+            usage_id=uuid4()
+            session.execute(text('INSERT INTO usage_records(usage_id,user_id,run_id,invocation_id,kind,provider,status,attempt,started_at) VALUES (:id,:user,:run,:inv,:kind,:provider,:status,1,now())'),
+                {'id':usage_id,'user':user.user_id,'run':run.run_id,'inv':uuid4(),'kind':'MODEL','provider':'fixture','status':'UNKNOWN'})
+        else:
+            usage_id=repo.record_usage(run.run_id,uuid4(),'MODEL','fixture','UNKNOWN',1,datetime.now(timezone.utc)).usage_id
         context = repo.record_context(run.run_id,'fixture','p0.test','test',[run.input_message_id],
             [evidence.evidence_id],{},12000,'a'*64,{'data_origin':'FIXTURE'})
         artifact = repo.record_artifact(run.run_id,'CONTEXT_SNAPSHOT',context.snapshot_id,'a'*64)
@@ -45,7 +52,7 @@ def graph(engine):
         proposal = repo.record_proposal(modify.run_id,revision.trip_id,1,'b'*64,
             {'data_origin':'FIXTURE'},{'data_origin':'FIXTURE'},{'days':[2]},[2],datetime.now(timezone.utc)+timedelta(days=1))
         identities = dict(run=run.run_id,thread=run.thread_id,message=run.input_message_id,
-            evidence=evidence.evidence_id,usage=usage.usage_id,context=context.snapshot_id,
+            evidence=evidence.evidence_id,usage=usage_id,context=context.snapshot_id,
             artifact=artifact.artifact_id,event=event.event_id,trip=revision.trip_id,
             revision=revision.revision_id,modify=modify.run_id,proposal=proposal.proposal_id)
     return user,identities

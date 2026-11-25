@@ -1,0 +1,1 @@
+Runtime verification: PASS; 4 HTTP observations; evidence: docs/validation/p0-06-fixes/health.json

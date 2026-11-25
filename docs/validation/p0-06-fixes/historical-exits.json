@@ -1,0 +1,12 @@
+[
+  {
+    "script": "docs\\validation\\p0-06-fixes\\historical_after_provider.py",
+    "exit_code": 0,
+    "meaning": "Historical defect assertion, not product acceptance"
+  },
+  {
+    "script": "docs\\validation\\p0-06-fixes\\historical_after_executor.py",
+    "exit_code": 1,
+    "meaning": "Historical defect assertion, not product acceptance"
+  }
+]

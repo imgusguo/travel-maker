@@ -1,0 +1,6 @@
+{
+  "command": "uv run --no-project --python 3.12 --with jsonschema==4.26.0 python docs/validation/verify_p0_contracts.py",
+  "exit_code": 0,
+  "stdout": "{\n  \"scope\": \"P0-00 contract/document checks only\",\n  \"python\": \"3.12.15\",\n  \"jsonschema\": \"4.26.0\",\n  \"definitions\": 47,\n  \"valid_examples\": 38,\n  \"invalid_examples_rejected\": 13,\n  \"future_scenarios_not_run\": 32,\n  \"markdown_files\": 29,\n  \"local_links\": 426,\n  \"baseline_estimated_minor\": 39000,\n  \"baseline_unknown_cost_items\": 3,\n  \"proposal_content_hash\": \"27fc2ae63de9020d81b8c4c9918904f30b34d6d4eb674e6f2701228a57921ed8\",\n  \"accepted_spec_nodes\": 1,\n  \"accepted_core_nodes\": 6,\n  \"core_nodes\": 23,\n  \"optional_nodes\": 3,\n  \"product_tests_executed\": 0,\n  \"provider_calls\": 0,\n  \"result\": \"PASS\"\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "step": "focused",
+    "command": "uv run --frozen pytest tests/test_provider_review_fixes.py -q --tb=short",
+    "exit_code": 0
+  },
+  {
+    "step": "full",
+    "command": "uv run --frozen pytest -q --tb=short",
+    "exit_code": 0
+  },
+  {
+    "step": "history",
+    "command": "uv run --project backend --frozen python .local/p006fix_history.py",
+    "exit_code": 0
+  },
+  {
+    "step": "build",
+    "command": "docker compose --profile full build backend",
+    "exit_code": 0
+  },
+  {
+    "step": "deploy",
+    "command": "docker compose --profile full up -d --no-deps --wait backend",
+    "exit_code": 0
+  },
+  {
+    "step": "current",
+    "command": "docker compose exec -T backend alembic current",
+    "exit_code": 0
+  },
+  {
+    "step": "check",
+    "command": "docker compose exec -T backend alembic check",
+    "exit_code": 0
+  },
+  {
+    "step": "production",
+    "command": "docker compose exec -T backend python -c \"import importlib.metadata;from app.providers.adapters import StructuredChat;print(importlib.metadata.version('jsonschema'))\"",
+    "exit_code": 0
+  },
+  {
+    "step": "health",
+    "command": "pwsh -NoProfile -Command \"./scripts/verify-runtime.ps1 -BaseUrls @('http://localhost:18000','http://localhost:8080') -EvidencePath 'docs/validation/p0-06-fixes/health.json'\"",
+    "exit_code": 0
+  },
+  {
+    "step": "state-and-cleanup",
+    "exit_code": 0,
+    "evidence": "state.json"
+  },
+  {
+    "step": "contracts",
+    "command": "uv run --no-project --python 3.12 --with jsonschema==4.26.0 python docs/validation/verify_p0_contracts.py",
+    "exit_code": 0,
+    "evidence": "contracts.json"
+  },
+  {
+    "step": "git-diff-check",
+    "command": "git diff --check",
+    "exit_code": 0
+  }
+]

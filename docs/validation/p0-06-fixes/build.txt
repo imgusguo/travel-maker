@@ -1,0 +1,117 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 588B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 639B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.15-slim-bookworm
+#3 DONE 0.1s
+
+#4 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.23
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 170B done
+#5 DONE 0.0s
+
+#6 FROM ghcr.io/astral-sh/uv:0.12.23@sha256:61d393e44e249f2e4b526b6c7ddcecce245946826e608e11c93ad4f5bba55b21
+#6 resolve ghcr.io/astral-sh/uv:0.12.23@sha256:61d393e44e249f2e4b526b6c7ddcecce245946826e608e11c93ad4f5bba55b21 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-0 1/9] FROM docker.io/library/python:3.12.15-slim-bookworm@sha256:6a0e06f5ba0b373d051aabd3fffb9b873f27f9a2a3a14bcbe37dee6f0e3bbc70
+#7 resolve docker.io/library/python:3.12.15-slim-bookworm@sha256:6a0e06f5ba0b373d051aabd3fffb9b873f27f9a2a3a14bcbe37dee6f0e3bbc70 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 86.22kB 0.0s done
+#8 DONE 0.0s
+
+#9 [stage-0 2/9] COPY --from=ghcr.io/astral-sh/uv:0.12.23 /uv /usr/local/bin/uv
+#9 CACHED
+
+#10 [stage-0 3/9] WORKDIR /app
+#10 CACHED
+
+#11 [stage-0 4/9] COPY backend/pyproject.toml backend/uv.lock ./
+#11 DONE 0.0s
+
+#12 [stage-0 5/9] RUN uv sync --frozen --no-dev --no-install-project
+#12 1.098 Using CPython 3.12.15 interpreter at: /usr/local/bin/python3
+#12 1.101 Creating virtual environment at: .venv
+#12 5.005 Downloading pydantic-core (2.1MiB)
+#12 5.006 Downloading psycopg-binary (5.0MiB)
+#12 5.008 Downloading sqlalchemy (3.3MiB)
+#12 11.15  Downloaded pydantic-core
+#12 12.89  Downloaded sqlalchemy
+#12 13.85  Downloaded psycopg-binary
+#12 13.85 Prepared 36 packages in 12.69s
+#12 13.96 Installed 36 packages in 112ms
+#12 14.42 Bytecode compiled 1158 files in 458ms
+#12 14.42  + alembic==1.20.1
+#12 14.42  + annotated-doc==0.0.5
+#12 14.42  + annotated-types==0.8.0
+#12 14.42  + anyio==4.15.1
+#12 14.42  + argon2-cffi==25.1.0
+#12 14.42  + argon2-cffi-bindings==26.1.0
+#12 14.42  + attrs==26.1.0
+#12 14.42  + certifi==2026.10.23
+#12 14.42  + cffi==2.1.1
+#12 14.42  + click==8.5.0
+#12 14.42  + fastapi==0.162.0
+#12 14.42  + greenlet==3.5.6
+#12 14.42  + h11==0.16.0
+#12 14.42  + httpcore==1.0.9
+#12 14.42  + httpx==0.28.1
+#12 14.42  + idna==3.20
+#12 14.42  + jsonschema==4.26.0
+#12 14.42  + jsonschema-specifications==2025.9.1
+#12 14.42  + mako==1.4.3
+#12 14.42  + markupsafe==3.0.4
+#12 14.42  + opentelemetry-api==1.45.1
+#12 14.42  + psycopg==3.3.6
+#12 14.42  + psycopg-binary==3.3.6
+#12 14.42  + pycparser==3.12
+#12 14.42  + pydantic==2.14.1
+#12 14.42  + pydantic-core==2.50.1
+#12 14.42  + pydantic-settings==2.16.2
+#12 14.42  + python-dotenv==1.2.4
+#12 14.42  + redis==7.4.1
+#12 14.42  + referencing==0.37.0
+#12 14.42  + rpds-py==2026.9.1
+#12 14.42  + sqlalchemy==2.0.55
+#12 14.42  + starlette==1.10.0
+#12 14.42  + typing-extensions==4.16.0
+#12 14.42  + typing-inspection==0.4.4
+#12 14.42  + uvicorn==0.54.0
+#12 DONE 14.6s
+
+#13 [stage-0 6/9] COPY backend/app ./app
+#13 DONE 0.1s
+
+#14 [stage-0 7/9] COPY backend/alembic.ini ./
+#14 DONE 0.0s
+
+#15 [stage-0 8/9] COPY backend/migrations ./migrations
+#15 DONE 0.0s
+
+#16 [stage-0 9/9] RUN useradd --uid 10001 --create-home appuser
+#16 DONE 0.2s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 2.9s done
+#17 exporting manifest sha256:57fe3b7834478da41dcf24f819b483775b7c077e8a92f79d3d0c8015c301220c done
+#17 exporting config sha256:9d62be59206bda7bca1edc742b2504f51ed6d218c107faff26b585568eaf54df done
+#17 exporting attestation manifest sha256:5a4892bf974a3bf080d7c58af94516b44a8e93aa92abae08875ceca09007d8f6 0.0s done
+#17 exporting manifest list sha256:ed2ee19ae99818e1b62bfa0aaaf4a41f111eb8df674a7083367a6576b9254a19 done
+#17 naming to docker.io/library/travel-maker-backend:p0-01 done
+#17 unpacking to docker.io/library/travel-maker-backend:p0-01
+#17 unpacking to docker.io/library/travel-maker-backend:p0-01 1.5s done
+#17 DONE 4.4s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image travel-maker-backend:p0-01 Building 
+ Image travel-maker-backend:p0-01 Built 

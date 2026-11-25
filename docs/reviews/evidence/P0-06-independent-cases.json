@@ -1,0 +1,43 @@
+{
+  "result": "PASS",
+  "scope": "C22/C23 stub versus live boundaries; C24 real Redis; not full planning acceptance",
+  "original_execution_status": "NOT_RUN unchanged",
+  "excluded_full_business": [
+    "P0-C25",
+    "P0-C27",
+    "P0-C28"
+  ],
+  "cases": {
+    "P0-C22": {
+      "stub_http": "PASS",
+      "miss": "miss",
+      "fault": {
+        "observation": "error",
+        "code": "RATE_LIMITED",
+        "category": "AMAP_QPS"
+      },
+      "absence_claimed": false,
+      "live": "PARTIAL",
+      "boundary": "Real hit tested separately; no extra paid forced-miss/fault queries"
+    },
+    "P0-C23": {
+      "stub_http": "PASS",
+      "available_evidence_kept": true,
+      "per_url_status": [
+        "hit",
+        "error"
+      ],
+      "private_access_claimed": false,
+      "live": "PARTIAL",
+      "boundary": "Live public extract succeeds; Ctrip request timed out; Xiaohongshu/Qunar body not verified"
+    },
+    "P0-C24": {
+      "real_redis": "PASS",
+      "test": "tests/test_execution.py::test_real_chain_cache_evidence_scope_and_route_mapping",
+      "observed_at_unchanged": true,
+      "expires_at_unchanged": true,
+      "new_owned_evidence_id": true,
+      "external_facts": "FIXTURE, real Redis runtime only"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "presence": {
+    "LLM_BASE_URL": true,
+    "LLM_MODEL": true,
+    "LLM_API_KEY": true,
+    "TAVILY_API_KEY": true,
+    "AMAP_WEB_SERVICE_KEY": true
+  },
+  "source": "Ignored project .env",
+  "credential_values_printed": false
+}

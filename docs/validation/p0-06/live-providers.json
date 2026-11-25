@@ -1,0 +1,419 @@
+{
+  "scope": "P0-06 live adapters with temporary authorized internal context; not planning acceptance",
+  "configuration_presence": {
+    "LLM_BASE_URL": true,
+    "LLM_MODEL": true,
+    "LLM_API_KEY": true,
+    "TAVILY_API_KEY": true,
+    "AMAP_WEB_SERVICE_KEY": true
+  },
+  "authorized_caps": {
+    "model": 1,
+    "search_web_guides": 1,
+    "extract_web_content": 1,
+    "search_places": 1,
+    "get_place_details": 1,
+    "get_route:walk": 1,
+    "get_route:public_transit": 1,
+    "get_route:taxi": 1
+  },
+  "operations": {
+    "model": {
+      "status": "FAIL",
+      "structured_valid": false,
+      "actual_model": "qwen3.8-max",
+      "input_tokens": 82,
+      "output_tokens": 254,
+      "cost": null,
+      "currency": null,
+      "error": {
+        "code": "INVALID_RESPONSE",
+        "message": "MODEL_TRUNCATED_OR_INCOMPLETE",
+        "retryable": false
+      }
+    },
+    "search_web_guides": {
+      "status": "PASS",
+      "observation": "hit",
+      "source": "tavily",
+      "observed_at": "2026-11-01T09:30:12.934640+00:00",
+      "expires_at": "2026-11-01T15:30:12.934640+00:00",
+      "error": null,
+      "items": [
+        {
+          "missing_fields": [],
+          "domain": "you.ctrip.com"
+        },
+        {
+          "missing_fields": [],
+          "domain": "hz.bendibao.com"
+        },
+        {
+          "missing_fields": [],
+          "domain": "zhuanlan.zhihu.com"
+        }
+      ]
+    },
+    "extract_web_content": {
+      "status": "FAIL",
+      "observation": "error",
+      "source": "tavily",
+      "observed_at": "2026-11-01T09:30:28.070633+00:00",
+      "expires_at": null,
+      "error": {
+        "code": "TIMEOUT",
+        "message": "TIMEOUT",
+        "retryable": true
+      }
+    },
+    "search_places": {
+      "status": "PASS",
+      "observation": "hit",
+      "source": "amap",
+      "observed_at": "2026-11-01T09:30:28.515495+00:00",
+      "expires_at": "2026-11-02T09:30:28.515495+00:00",
+      "error": null,
+      "items": [
+        {
+          "place_id": "B023B13L9M",
+          "coordinate_system": "GCJ-02",
+          "adcode": "330106",
+          "missing_fields": [
+            "opening",
+            "price"
+          ]
+        },
+        {
+          "place_id": "B0FFFEDKS3",
+          "coordinate_system": "GCJ-02",
+          "adcode": "330106",
+          "missing_fields": [
+            "opening",
+            "price"
+          ]
+        },
+        {
+          "place_id": "B023B05MLT",
+          "coordinate_system": "GCJ-02",
+          "adcode": "330102",
+          "missing_fields": [
+            "opening",
+            "price"
+          ]
+        },
+        {
+          "place_id": "B023B01EE6",
+          "coordinate_system": "GCJ-02",
+          "adcode": "330106",
+          "missing_fields": [
+            "opening",
+            "price"
+          ]
+        },
+        {
+          "place_id": "B0FFKACQZ6",
+          "coordinate_system": "GCJ-02",
+          "adcode": "330106",
+          "missing_fields": [
+            "opening",
+            "price"
+          ]
+        }
+      ]
+    },
+    "get_place_details": {
+      "status": "PASS",
+      "observation": "hit",
+      "source": "amap",
+      "observed_at": "2026-11-01T09:30:28.829477+00:00",
+      "expires_at": "2026-11-02T09:30:28.829477+00:00",
+      "error": null,
+      "items": [
+        {
+          "place_id": "B023B13L9M",
+          "coordinate_system": "GCJ-02",
+          "adcode": "330106",
+          "missing_fields": [
+            "opening",
+            "price"
+          ]
+        }
+      ]
+    },
+    "get_route:walk": {
+      "status": "PASS",
+      "observation": "hit",
+      "source": "amap",
+      "observed_at": "2026-11-01T09:30:29.033476+00:00",
+      "expires_at": "2026-11-01T09:45:29.033476+00:00",
+      "error": null,
+      "mode": "walk",
+      "duration_minutes": 74,
+      "distance_meters": 5497,
+      "profile": "walk",
+      "quote_total_minor": null,
+      "quote_currency": "CNY",
+      "quote_basis": "PERSON",
+      "per_person_cost_minor": null,
+      "missing_fields": [
+        "price"
+      ],
+      "limitations": []
+    },
+    "get_route:public_transit": {
+      "status": "PASS",
+      "observation": "hit",
+      "source": "amap",
+      "observed_at": "2026-11-01T09:30:29.400498+00:00",
+      "expires_at": "2026-11-01T09:45:29.400498+00:00",
+      "error": null,
+      "mode": "public_transit",
+      "duration_minutes": 71,
+      "distance_meters": 8433,
+      "profile": "public_transit",
+      "quote_total_minor": 200,
+      "quote_currency": "CNY",
+      "quote_basis": "PERSON",
+      "per_person_cost_minor": null,
+      "missing_fields": [],
+      "limitations": []
+    },
+    "get_route:taxi": {
+      "status": "PARTIAL",
+      "observation": "hit",
+      "source": "amap",
+      "observed_at": "2026-11-01T09:30:29.591744+00:00",
+      "expires_at": "2026-11-01T09:45:29.591744+00:00",
+      "error": null,
+      "mode": "taxi",
+      "duration_minutes": 46,
+      "distance_meters": 8860,
+      "profile": "driving_estimate_not_taxi_dispatch",
+      "quote_total_minor": 2500,
+      "quote_currency": "CNY",
+      "quote_basis": "VEHICLE",
+      "per_person_cost_minor": null,
+      "missing_fields": [],
+      "limitations": [
+        "No verified per-person taxi fare or live taxi dispatch"
+      ]
+    }
+  },
+  "cost_currency": null,
+  "fixture_fallback": false,
+  "usage": [
+    {
+      "operation": "model",
+      "dispatch": "OUTBOUND",
+      "attempt": 1,
+      "status": "FAILED",
+      "model": "qwen3.8-max",
+      "input_tokens": 82,
+      "output_tokens": 254,
+      "estimated_cost_minor": null,
+      "pricing_version": null,
+      "audit": {
+        "sent": true,
+        "billing": {
+          "cost": null,
+          "currency": null,
+          "error_category": "MODEL_TRUNCATED_OR_INCOMPLETE"
+        },
+        "accepted": true,
+        "outcome_code": "RETURNED",
+        "cache_failure": false,
+        "over_estimate": false,
+        "schema_version": "p0.v1"
+      }
+    },
+    {
+      "operation": "search_web_guides",
+      "dispatch": "OUTBOUND",
+      "attempt": 1,
+      "status": "SUCCEEDED",
+      "model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_minor": null,
+      "pricing_version": null,
+      "audit": {
+        "sent": true,
+        "billing": {
+          "cost": null,
+          "unit": "credit",
+          "credits": 1,
+          "currency": null
+        },
+        "accepted": true,
+        "outcome_code": "RETURNED",
+        "cache_failure": false,
+        "over_estimate": false,
+        "schema_version": "p0.v1"
+      }
+    },
+    {
+      "operation": "extract_web_content",
+      "dispatch": "OUTBOUND",
+      "attempt": 1,
+      "status": "UNKNOWN",
+      "model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_minor": null,
+      "pricing_version": null,
+      "audit": {
+        "sent": true,
+        "billing": {
+          "cost": null,
+          "currency": null,
+          "error_category": "TIMEOUT"
+        },
+        "accepted": true,
+        "outcome_code": "RETURNED",
+        "cache_failure": false,
+        "over_estimate": false,
+        "schema_version": "p0.v1"
+      }
+    },
+    {
+      "operation": "search_places",
+      "dispatch": "OUTBOUND",
+      "attempt": 1,
+      "status": "SUCCEEDED",
+      "model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_minor": null,
+      "pricing_version": null,
+      "audit": {
+        "sent": true,
+        "billing": {
+          "cost": null,
+          "currency": null
+        },
+        "accepted": true,
+        "outcome_code": "RETURNED",
+        "cache_failure": false,
+        "over_estimate": false,
+        "schema_version": "p0.v1"
+      }
+    },
+    {
+      "operation": "get_place_details",
+      "dispatch": "OUTBOUND",
+      "attempt": 1,
+      "status": "SUCCEEDED",
+      "model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_minor": null,
+      "pricing_version": null,
+      "audit": {
+        "sent": true,
+        "billing": {
+          "cost": null,
+          "currency": null
+        },
+        "accepted": true,
+        "outcome_code": "RETURNED",
+        "cache_failure": false,
+        "over_estimate": false,
+        "schema_version": "p0.v1"
+      }
+    },
+    {
+      "operation": "get_route",
+      "dispatch": "OUTBOUND",
+      "attempt": 1,
+      "status": "SUCCEEDED",
+      "model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_minor": null,
+      "pricing_version": null,
+      "audit": {
+        "sent": true,
+        "billing": {
+          "cost": null,
+          "currency": null
+        },
+        "accepted": true,
+        "outcome_code": "RETURNED",
+        "cache_failure": false,
+        "over_estimate": false,
+        "schema_version": "p0.v1"
+      }
+    },
+    {
+      "operation": "get_route",
+      "dispatch": "OUTBOUND",
+      "attempt": 1,
+      "status": "SUCCEEDED",
+      "model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_minor": null,
+      "pricing_version": null,
+      "audit": {
+        "sent": true,
+        "billing": {
+          "cost": null,
+          "currency": null
+        },
+        "accepted": true,
+        "outcome_code": "RETURNED",
+        "cache_failure": false,
+        "over_estimate": false,
+        "schema_version": "p0.v1"
+      }
+    },
+    {
+      "operation": "get_route",
+      "dispatch": "OUTBOUND",
+      "attempt": 1,
+      "status": "SUCCEEDED",
+      "model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_minor": null,
+      "pricing_version": null,
+      "audit": {
+        "sent": true,
+        "billing": {
+          "cost": null,
+          "currency": null
+        },
+        "accepted": true,
+        "outcome_code": "RETURNED",
+        "cache_failure": false,
+        "over_estimate": false,
+        "schema_version": "p0.v1"
+      }
+    }
+  ],
+  "redis_owned_namespace_cleaned": true,
+  "owned_redis_namespace": "tm:test:p006_live_02f79699e63c430d86bd81808a0c37ce:",
+  "dependencies": {
+    "EXT-LLM": "FAIL",
+    "EXT-WEB": "PARTIAL",
+    "EXT-AMAP": "PARTIAL"
+  },
+  "result": "PARTIAL",
+  "actual_call_counts": {
+    "model": 1,
+    "search_web_guides": 1,
+    "extract_web_content": 1,
+    "search_places": 1,
+    "get_place_details": 1,
+    "get_route:walk": 1,
+    "get_route:public_transit": 1,
+    "get_route:taxi": 1
+  },
+  "created_databases": [
+    "tm_p002_test_4a5896b8ecbd"
+  ],
+  "cleaned_databases": [
+    "tm_p002_test_4a5896b8ecbd"
+  ],
+  "database_cleanup_complete": true
+}

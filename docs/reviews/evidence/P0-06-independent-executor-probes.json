@@ -1,0 +1,52 @@
+{
+  "scope": "real temporary PG/Redis and loopback HTTP only; no live provider calls",
+  "observations": {
+    "null_message": {
+      "outcome": "exception",
+      "type": "AttributeError",
+      "audit": {
+        "status": "UNKNOWN",
+        "accepted": false,
+        "input_tokens": null,
+        "output_tokens": null,
+        "sent": true
+      }
+    },
+    "coercible_string": {
+      "outcome": "hit",
+      "candidate": {
+        "value": "7"
+      },
+      "candidate_schema_valid": false,
+      "audit": {
+        "status": "SUCCEEDED",
+        "accepted": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "sent": true
+      }
+    },
+    "valid_integer": {
+      "outcome": "hit",
+      "candidate": {
+        "value": 7
+      },
+      "candidate_schema_valid": true,
+      "audit": {
+        "status": "SUCCEEDED",
+        "accepted": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "sent": true
+      }
+    }
+  },
+  "owned_redis_cleanup": true,
+  "created_databases": [
+    "tm_p002_test_298f990ea50a"
+  ],
+  "cleaned_databases": [
+    "tm_p002_test_298f990ea50a"
+  ],
+  "database_cleanup_complete": true
+}

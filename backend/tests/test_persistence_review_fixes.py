@@ -162,7 +162,7 @@ def test_0002_incremental_upgrade_preserves_data_and_installs_source_guard():
     kept = {}
 
     def seed_0002(engine):
-        user, ids = graph(engine)
+        user, ids = graph(engine,legacy_usage=True)
         with transaction(engine) as session:
             succeed_fixture_run(UserResources(session, user.scope).get_run(ids['run']), ids['trip'])
             old_sql = session.scalar(text("SELECT pg_get_functiondef('tm_guard_references()'::regprocedure)"))
@@ -174,7 +174,7 @@ def test_0002_incremental_upgrade_preserves_data_and_installs_source_guard():
         user, ids = kept['user'], kept['ids']
         with transaction(engine) as session:
             repo = UserResources(session, user.scope)
-            assert session.scalar(text('SELECT version_num FROM alembic_version')) == '0003_run_result_source'
+            assert session.scalar(text('SELECT version_num FROM alembic_version')) == '0004_execution_usage'
             assert repo.get_run(ids['run']).status == 'SUCCEEDED'
             assert repo.get_trip_revision(ids['trip'], 1).revision_id == ids['revision']
             sql = session.scalar(text("SELECT pg_get_functiondef('tm_guard_references()'::regprocedure)"))

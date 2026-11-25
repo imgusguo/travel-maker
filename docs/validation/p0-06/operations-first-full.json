@@ -1,0 +1,14 @@
+[
+  {
+    "step": "execution-provider-tests",
+    "command": "uv run --frozen pytest tests/test_execution.py tests/test_providers.py -q --tb=short",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 0
+  },
+  {
+    "step": "pytest",
+    "command": "uv run --frozen pytest -q --tb=short",
+    "cwd": "C:\\Users\\gqs\\Documents\\CODE\\github\\travel-maker\\backend",
+    "exit_code": 1
+  }
+]

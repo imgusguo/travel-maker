@@ -343,6 +343,11 @@ class Usage(Owned, Base):
     pricing_version = Column(String(100))
     started_at = Column(AwareTimestamp(), nullable=False)
     finished_at = Column(AwareTimestamp())
+    dispatch_kind = Column(String(16), nullable=False, server_default='LEGACY')
+    reserved_input_tokens = Column(BigInteger, nullable=False, server_default='0')
+    reserved_output_tokens = Column(BigInteger, nullable=False, server_default='0')
+    request_hash = Column(String(64))
+    audit_json = Column(Snapshot())
     __table_args__ = (
         identity(__tablename__, "usage_id"),
         UQ("usage_id", "run_id", "user_id", name="uq_usage_run_owner"),
@@ -351,6 +356,9 @@ class Usage(Owned, Base):
         CK("attempt >= 1 AND (input_tokens IS NULL OR input_tokens >= 0) AND (output_tokens IS NULL OR output_tokens >= 0) AND (estimated_cost_minor IS NULL OR estimated_cost_minor >= 0)", name="ck_usage_counts"),
         CK("finished_at IS NULL OR finished_at >= started_at", name="ck_usage_time"),
         enum("status", "PENDING SUCCEEDED FAILED PARTIAL UNKNOWN", "ck_usage_status"),
+        enum("dispatch_kind", "LEGACY OUTBOUND CACHE COALESCED REJECTED", "ck_usage_dispatch"),
+        CK("reserved_input_tokens>=0 AND reserved_output_tokens>=0 AND (request_hash IS NULL OR request_hash ~ '^[0-9a-f]{64}$')", name="ck_usage_reservation"),
+        versioned('audit_json', 'ck_usage_audit'),
     )
 
 

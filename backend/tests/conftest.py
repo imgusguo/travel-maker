@@ -47,5 +47,6 @@ def pytest_sessionfinish(session, exitstatus):
         'authentication_cleanup':getattr(sys.modules.get('tests.test_auth'), 'AUTH_RESULTS', []),
         'authentication_observations':getattr(sys.modules.get('tests.test_auth'), 'AUTH_OBSERVATIONS', []),
         'business_cleanup':getattr(sys.modules.get('tests.test_business'), 'BUSINESS_RESULTS', []),
+        'execution_cleanup':getattr(sys.modules.get('tests.test_execution'), 'EXECUTION_RESULTS', []),
         'schema':SCHEMA},
         ensure_ascii=False,indent=2,default=str)+'\n',encoding='utf-8')

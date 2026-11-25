@@ -1,0 +1,33 @@
+{
+  "scope": "loopback HTTP only, no live providers",
+  "observations": {
+    "null_message": {
+      "outcome": "ProviderFailure",
+      "code": "INVALID_RESPONSE",
+      "category": "MODEL_INVALID_ENVELOPE"
+    },
+    "list_message": {
+      "outcome": "ProviderFailure",
+      "code": "INVALID_RESPONSE",
+      "category": "MODEL_INVALID_ENVELOPE"
+    },
+    "boolean_message": {
+      "outcome": "ProviderFailure",
+      "code": "INVALID_RESPONSE",
+      "category": "MODEL_INVALID_ENVELOPE"
+    },
+    "valid_integer": {
+      "outcome": "hit",
+      "candidate": {
+        "value": 7
+      },
+      "candidate_schema_valid": true,
+      "candidate_schema_errors": []
+    },
+    "coercible_string": {
+      "outcome": "ProviderFailure",
+      "code": "INVALID_RESPONSE",
+      "category": "MODEL_INVALID_SCHEMA"
+    }
+  }
+}

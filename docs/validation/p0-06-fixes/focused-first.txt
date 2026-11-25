@@ -1,0 +1,78 @@
+..................................................................FFFF   [100%]
+================================== FAILURES ===================================
+_______________ test_invalid_usage_preserves_reservation[None] ________________
+tests\test_provider_review_fixes.py:102: in test_invalid_usage_preserves_reservation
+    asyncio.run(scenario())
+C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\test_provider_review_fixes.py:99: in scenario
+    result=await ex.model(ctx,'FIXTURE unknown usage',Answer,max_output_tokens=128)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: ToolExecutor.model() got an unexpected keyword argument 'max_output_tokens'
+______________ test_invalid_usage_preserves_reservation[usage1] _______________
+tests\test_provider_review_fixes.py:102: in test_invalid_usage_preserves_reservation
+    asyncio.run(scenario())
+C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\test_provider_review_fixes.py:99: in scenario
+    result=await ex.model(ctx,'FIXTURE unknown usage',Answer,max_output_tokens=128)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: ToolExecutor.model() got an unexpected keyword argument 'max_output_tokens'
+______________ test_invalid_usage_preserves_reservation[usage2] _______________
+tests\test_provider_review_fixes.py:102: in test_invalid_usage_preserves_reservation
+    asyncio.run(scenario())
+C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\test_provider_review_fixes.py:99: in scenario
+    result=await ex.model(ctx,'FIXTURE unknown usage',Answer,max_output_tokens=128)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: ToolExecutor.model() got an unexpected keyword argument 'max_output_tokens'
+______________ test_invalid_usage_preserves_reservation[usage3] _______________
+tests\test_provider_review_fixes.py:102: in test_invalid_usage_preserves_reservation
+    asyncio.run(scenario())
+C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\gqs\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\test_provider_review_fixes.py:99: in scenario
+    result=await ex.model(ctx,'FIXTURE unknown usage',Answer,max_output_tokens=128)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: ToolExecutor.model() got an unexpected keyword argument 'max_output_tokens'
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\gqs\Documents\CODE\github\travel-maker\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_provider_review_fixes.py::test_invalid_usage_preserves_reservation[None]
+FAILED tests/test_provider_review_fixes.py::test_invalid_usage_preserves_reservation[usage1]
+FAILED tests/test_provider_review_fixes.py::test_invalid_usage_preserves_reservation[usage2]
+FAILED tests/test_provider_review_fixes.py::test_invalid_usage_preserves_reservation[usage3]
+4 failed, 66 passed, 1 warning in 44.59s

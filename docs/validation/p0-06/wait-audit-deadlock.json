@@ -1,0 +1,25 @@
+{
+  "source": "docker compose logs --no-color postgres",
+  "scope": "isolated test database, 2026-11-01 09:58:13 UTC",
+  "excerpt": [
+    "travel-maker-postgres  | 2026-11-01 09:58:13.384 UTC [7484] ERROR:  deadlock detected",
+    "travel-maker-postgres  | 2026-11-01 09:58:13.384 UTC [7484] DETAIL:  Process 7484 waits for ShareLock on transaction 24417; blocked by process 7485.",
+    "travel-maker-postgres  | \tProcess 7485 waits for ShareLock on transaction 24418; blocked by process 7484.",
+    "travel-maker-postgres  | \tProcess 7484: SELECT runs.run_id, runs.thread_id, runs.kind, runs.status, runs.stage, runs.requirements_version, runs.request_json, runs.input_message_id, runs.input_message_role, runs.requirements_snapshot, runs.preference_snapshot, runs.target_trip_id, runs.base_revision, runs.result_ref, runs.error_json, runs.usage_ref, runs.execution_owner_id, runs.auth_version, runs.session_digest, runs.attempt, runs.next_event_sequence, runs.cancel_requested_at, runs.started_at, runs.finished_at, runs.user_id, runs.created_at, runs.updated_at ",
+    "travel-maker-postgres  | \tFROM runs ",
+    "travel-maker-postgres  | \tWHERE runs.run_id = $1::UUID AND runs.user_id = $2::UUID FOR UPDATE",
+    "travel-maker-postgres  | \tProcess 7485: INSERT INTO usage_records (usage_id, run_id, invocation_id, kind, provider, model, status, attempt, input_tokens, output_tokens, estimated_cost_minor, pricing_version, started_at, finished_at, dispatch_kind, request_hash, audit_json, user_id) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::INTEGER, $9::BIGINT, $10::BIGINT, $11::BIGINT, $12::VARCHAR, $13::TIMESTAMP WITH TIME ZONE, $14::TIMESTAMP WITH TIME ZONE, $15::VARCHAR, $16::VARCHAR, $17::JSONB, $18::UUID) RETURNING usage_records.reserved_input_tokens, usage_records.reserved_output_tokens, usage_records.created_at, usage_records.updated_at",
+    "travel-maker-postgres  | 2026-11-01 09:58:13.384 UTC [7484] HINT:  See server log for query details.",
+    "travel-maker-postgres  | 2026-11-01 09:58:13.384 UTC [7484] CONTEXT:  while locking tuple (0,25) in relation \"runs\"",
+    "travel-maker-postgres  | 2026-11-01 09:58:13.384 UTC [7484] STATEMENT:  SELECT runs.run_id, runs.thread_id, runs.kind, runs.status, runs.stage, runs.requirements_version, runs.request_json, runs.input_message_id, runs.input_message_role, runs.requirements_snapshot, runs.preference_snapshot, runs.target_trip_id, runs.base_revision, runs.result_ref, runs.error_json, runs.usage_ref, runs.execution_owner_id, runs.auth_version, runs.session_digest, runs.attempt, runs.next_event_sequence, runs.cancel_requested_at, runs.started_at, runs.finished_at, runs.user_id, runs.created_at, runs.updated_at ",
+    "travel-maker-postgres  | \tFROM runs ",
+    "travel-maker-postgres  | \tWHERE runs.run_id = $1::UUID AND runs.user_id = $2::UUID FOR UPDATE",
+    "travel-maker-postgres  | 2026-11-01 09:58:22.009 UTC [27] LOG:  checkpoint starting: immediate force wait",
+    "travel-maker-postgres  | 2026-11-01 09:58:22.139 UTC [27] LOG:  checkpoint complete: wrote 1074 buffers (6.6%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.038 s, sync=0.085 s, total=0.131 s; sync files=396, longest=0.002 s, average=0.001 s; distance=10394 kB, estimate=10394 kB; lsn=0/2A3AD1B0, redo lsn=0/2A3AD178",
+    "travel-maker-postgres  | 2026-11-01 09:58:38.188 UTC [27] LOG:  checkpoint starting: immediate force wait",
+    "travel-maker-postgres  | 2026-11-01 09:58:38.196 UTC [27] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.002 s, total=0.009 s; sync files=2, longest=0.001 s, average=0.001 s; distance=2 kB, estimate=9354 kB; lsn=0/2A3ADB28, redo lsn=0/2A3ADAF0",
+    "travel-maker-postgres  | 2026-11-01 10:03:38.280 UTC [27] LOG:  checkpoint starting: time"
+  ],
+  "diagnosis": "User -> Run authorization versus Run -> User FK insertion; fixed User -> Run order",
+  "final_regression": "69 focused /439 full passed"
+}

@@ -1,0 +1,126 @@
+{
+  "scope": "P0-06 live adapters with temporary authorized internal context; not planning acceptance",
+  "configuration_presence": {
+    "LLM_BASE_URL": true,
+    "LLM_MODEL": true,
+    "LLM_API_KEY": true,
+    "TAVILY_API_KEY": true,
+    "AMAP_WEB_SERVICE_KEY": true
+  },
+  "authorized_caps": {
+    "model": 1,
+    "extract_web_content": 1
+  },
+  "operations": {
+    "model": {
+      "status": "FAIL",
+      "structured_valid": false,
+      "actual_model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost": null,
+      "currency": null,
+      "error": {
+        "code": "UNAUTHORIZED",
+        "message": "PROVIDER_PERMISSION",
+        "retryable": false
+      },
+      "elapsed_ms": 656
+    },
+    "extract_web_content": {
+      "status": "PASS",
+      "observation": "hit",
+      "source": "tavily",
+      "observed_at": "2026-11-01T09:37:34.806300+00:00",
+      "expires_at": "2026-11-01T15:37:34.806300+00:00",
+      "error": null,
+      "items": [
+        {
+          "missing_fields": [],
+          "status": "hit",
+          "error": null,
+          "domain": "zh.wikipedia.org",
+          "content_characters": 20000,
+          "content_sha256": "4d6d3818b0b6c9853bd7847d4912a17bedb3761c7f1981e3af503432d9ac35ba"
+        }
+      ],
+      "elapsed_ms": 6515
+    }
+  },
+  "cost_currency": null,
+  "fixture_fallback": false,
+  "supplement_only": true,
+  "usage": [
+    {
+      "operation": "model",
+      "dispatch": "OUTBOUND",
+      "attempt": 1,
+      "status": "FAILED",
+      "model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_minor": null,
+      "pricing_version": null,
+      "audit": {
+        "sent": true,
+        "billing": {
+          "cost": null,
+          "currency": null,
+          "error_category": "PROVIDER_PERMISSION"
+        },
+        "accepted": false,
+        "outcome_code": "RETURNED",
+        "cache_failure": false,
+        "over_estimate": false,
+        "schema_version": "p0.v1",
+        "reservation_to_settlement_ms": 630
+      }
+    },
+    {
+      "operation": "extract_web_content",
+      "dispatch": "OUTBOUND",
+      "attempt": 1,
+      "status": "SUCCEEDED",
+      "model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_cost_minor": null,
+      "pricing_version": null,
+      "audit": {
+        "sent": true,
+        "billing": {
+          "cost": null,
+          "unit": "credit",
+          "credits": 0,
+          "partial": false,
+          "currency": null
+        },
+        "accepted": true,
+        "outcome_code": "RETURNED",
+        "cache_failure": false,
+        "over_estimate": false,
+        "schema_version": "p0.v1",
+        "reservation_to_settlement_ms": 6440
+      }
+    }
+  ],
+  "redis_owned_namespace_cleaned": true,
+  "owned_redis_namespace": "tm:test:p006_live_a98f0d4bb6b14e549729afa7654bed35:",
+  "dependencies": {
+    "EXT-LLM": "FAIL",
+    "EXT-WEB": "PARTIAL",
+    "EXT-AMAP": "NOT_RUN"
+  },
+  "result": "PARTIAL",
+  "actual_call_counts": {
+    "model": 1,
+    "extract_web_content": 1
+  },
+  "created_databases": [
+    "tm_p002_test_c5ee05c6649f"
+  ],
+  "cleaned_databases": [
+    "tm_p002_test_c5ee05c6649f"
+  ],
+  "database_cleanup_complete": true
+}

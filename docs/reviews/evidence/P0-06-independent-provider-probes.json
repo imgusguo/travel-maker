@@ -1,0 +1,35 @@
+{
+  "scope": "loopback HTTP only, no live providers",
+  "observations": {
+    "null_message": {
+      "outcome": "unclassified_exception",
+      "type": "AttributeError"
+    },
+    "list_message": {
+      "outcome": "unclassified_exception",
+      "type": "AttributeError"
+    },
+    "boolean_message": {
+      "outcome": "unclassified_exception",
+      "type": "AttributeError"
+    },
+    "valid_integer": {
+      "outcome": "hit",
+      "candidate": {
+        "value": 7
+      },
+      "candidate_schema_valid": true,
+      "candidate_schema_errors": []
+    },
+    "coercible_string": {
+      "outcome": "hit",
+      "candidate": {
+        "value": "7"
+      },
+      "candidate_schema_valid": false,
+      "candidate_schema_errors": [
+        "'7' is not of type 'integer'"
+      ]
+    }
+  }
+}

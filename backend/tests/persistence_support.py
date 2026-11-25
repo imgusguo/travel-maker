@@ -56,7 +56,7 @@ def isolated_database(incremental=False, before_upgrade=None):
             command.upgrade(config, 'head')
             with engine.connect() as connection:
                 revision = connection.scalar(text("SELECT version_num FROM alembic_version"))
-                assert revision == '0003_run_result_source'
+                assert revision == '0004_execution_usage'
             MIGRATIONS.append({'database':name,'upgrade':'head twice','from':start if incremental else 'empty','revision':revision,'result':'PASS'})
         finally:
             if old is None:

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\gqs\Documents\CODE\github\travel-maker\docs\validation\p0-06-fixes\historical_after_executor.py", line 66, in <module>
+    assert result['observations']['null_message']['type']=='AttributeError'
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'type'
