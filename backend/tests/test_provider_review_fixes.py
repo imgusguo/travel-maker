@@ -1,9 +1,11 @@
-"""R01/R02 expected behavior, loopback only; real scoped PG/Redis chain."""
+"""P0-06 model response regressions using loopback HTTP and scoped PG/Redis."""
 import asyncio
 import json
 import pytest
-from pydantic import BaseModel,ConfigDict
-from jsonschema import Draft202012Validator
+from pydantic import BaseModel,ConfigDict,ValidationError
+from jsonschema import Draft202012Validator,FormatChecker
+from app.config import ROOT
+from app.domain.contracts import TripRequirements,TripStop
 from app.providers.adapters import StructuredChat
 from app.providers.http import ProviderFailure
 from app.execution.contracts import Policy,ExecutionRejected
@@ -36,7 +38,7 @@ def cases():
         if value=='MISSING':del raw['choices']
         else:raw['choices']=value
         result.append(('choices_'+name,raw,'MODEL_INVALID_ENVELOPE'))
-    for field,values in [('value',['7',True,7.5,7.0,None]),('flag',['true',1,0]),('nested',[{'count':'2'},{'count':True},{'count':2,'extra':1},{}]),('items',[[1,'2'],[True],[1.5]])]:
+    for field,values in [('value',['7',True,7.5,7.0,None]),('flag',['true',1,0]),('nested',[{'count':'2'},{'count':True},{'count':2,'extra':1},{},{'count':2.0}]),('items',[[1,'2'],[True],[1.5]])]:
         for i,value in enumerate(values):
             candidate={**GOOD,field:value};result.append((field+str(i),envelope(candidate),'MODEL_INVALID_SCHEMA'))
     result.append(('extra',envelope({**GOOD,'extra':1}),'MODEL_INVALID_SCHEMA'))
@@ -87,6 +89,57 @@ def test_real_executor_expected(execution_env,name,payload,category):
     assert row.audit_json['accepted']==(category is None)
     assert row.input_tokens==12 and row.output_tokens==8
     assert row.reserved_input_tokens>0 and row.reserved_output_tokens>0
+
+
+def domain_cases():
+    examples = json.loads((ROOT / 'contracts/fixtures/p0-cases.json').read_text(encoding='utf-8'))['examples']
+    trip = next(example['value'] for example in examples if example['id'] == 'itinerary')
+    requirements = trip['requirements']
+    stop = trip['days'][0]['stops'][0]
+    costs = [{**stop['costs'][0], 'status': 'UNKNOWN'}, *stop['costs'][1:]]
+    return [
+        pytest.param(TripRequirements, requirements, None, id='requirements'),
+        pytest.param(TripStop, stop, None, id='stop'),
+        pytest.param(TripRequirements, {**requirements, 'start_date': '2026-02-30'}, 'date', id='invalid-date'),
+        pytest.param(TripStop, {**stop, 'start_at': stop['start_at'].replace('T', ' ')},
+                     'date-time', id='invalid-timestamp-format'),
+        pytest.param(TripStop, {**stop, 'costs': costs}, 'cost', id='inconsistent-cost'),
+    ]
+
+
+@pytest.mark.parametrize('model,candidate,invalid_field', domain_cases())
+def test_domain_candidate(execution_env, model, candidate, invalid_field):
+    auth, principal, run_id, stub, factory, _ = execution_env
+    stub.handler = lambda *_: (200, envelope(candidate), {})
+
+    async def scenario():
+        async with factory() as executor:
+            return await executor.model(executor.bind(principal, run_id), 'FIXTURE domain candidate', model)
+
+    result = asyncio.run(scenario())
+    assert len(stub.requests) == 1
+    wire = stub.requests[0]['body']['response_format']['json_schema']
+    assert wire['strict'] and wire['schema'] == model.model_json_schema()
+    schema = Draft202012Validator(wire['schema'], format_checker=FormatChecker())
+    row, = rows(auth, run_id)
+    assert (result.input_tokens, result.output_tokens) == (row.input_tokens, row.output_tokens) == (12, 8)
+    assert row.audit_json['sent'] is True
+    if invalid_field is None:
+        assert result.status == 'hit' and result.candidate == candidate
+        schema.validate(result.candidate)
+        model.model_validate(result.candidate)
+        assert row.status == 'SUCCEEDED' and row.audit_json['accepted'] is True
+    else:
+        if invalid_field == 'cost':
+            schema.validate(candidate)
+            with pytest.raises(ValidationError, match='Unknown amount must be null'):
+                model.model_validate(candidate)
+        elif invalid_field == 'date-time':
+            model.model_validate(candidate)
+        assert result.status == 'error' and result.candidate is None
+        assert (result.error.code, result.error.message) == ('INVALID_RESPONSE', 'MODEL_INVALID_SCHEMA')
+        assert row.status == 'FAILED' and row.audit_json['accepted'] is False
+
 
 @pytest.mark.parametrize('usage',[None,{}, {'prompt_tokens':True,'completion_tokens':-1},{'prompt_tokens':'bad','completion_tokens':None}])
 def test_invalid_usage_preserves_reservation(execution_env,usage):

@@ -1,8 +1,8 @@
 # Travel Maker 本地开发与 Compose 运行
 
-更新：2026-11-01 ｜ 运行范围：P0-01～P0-05 已验收，P0-06 待验收，真实能力部分待补齐
+更新日期 2026-12-01 ｜ 本地运行范围已覆盖 P0-01～P0-06。
 
-P0-01～P0-05 已验收，当前 head=0004_execution_usage，P0-06 新增最小用量预占与审计字段，[独立审查](reviews/P0-06-代码审查报告.md) 发现 R01/R02 两项 P2，待修复复审。P0-04 十个偏好与个人历史 API 通过 [独立审查](reviews/P0-04-代码审查报告.md)，原 [实施报告](implementation-reports/P0-04-实施报告.md) 保留提交时状态。前端仍为连接状态页；规划流程未实现，P0-05 纯领域内核通过 [独立复审](reviews/P0-05-R01-R02-复审报告.md)。本期工程及提供方部分结果见第 9 节，模型真实结构化能力未通过；唯一状态见 [05](05-开发里程碑与进度追踪.md)，原报告保留历史记录。
+P0-06 已验收，当前迁移为 `0004_execution_usage`。前端仍为连接状态页，P0-07 将接入规划流程。后端回归与容器复验见第 9 节，真实提供方的通过范围与缺口见[节点验收报告](reviews/P0-06-节点验收报告.md)。
 
 ## 1. 前置条件与配置
 
@@ -298,9 +298,9 @@ uv run --project backend --frozen pytest backend/tests/domain -q --confcutdir=ba
 
 47 组 FIXTURE 输入含明确矛盾/关闭/缺证据拒绝及乱序/输入不变性；额外 3 个测试验证模拟 REAL 标签下未知缺口保留及多条一致 CLOSED 的拒绝和来源稳定。原独立复现脚本退出 0 的含义是缺陷成功复现；修复后预期退出 1（旧缺陷断言失效），以新的正确行为回归为准。历史脚本/证据和 09 规则口径保留，不改为 CLOSED。
 
-## 9. P0-06 工程待验收与提供方验证
+## 9. P0-06 工程与提供方验证
 
-已验收 P0-05 在 main 提交为 6340f0ffad0b76418d60228a555bbbaa9b28134d。本期工程经 [独立审查](reviews/P0-06-代码审查报告.md) 发现模型边界两项 P2 OPEN，仍待验收，已验收 6/23，P0-07 未开始；实际结果/限制见 [实施报告](implementation-reports/P0-06-实施报告.md)。当前 head 为 **0004_execution_usage**，旧 0001～0003 和原表/卷保留。此前章节的旧 head/测试数量是分期历史，当前完整回归 **439 项**，包含原 370 项；本期 69 项真实 HTTP 桩/执行层专项。
+当前迁移 head 为 **0004_execution_usage**。本轮验收使用隔离 PostgreSQL、Redis 与环回 HTTP 桩，通过 **516 项**后端测试和 10 个独立探针。前述章节中的迁移和测试数量记录各期状态。[验收记录](reviews/evidence/P0-06-acceptance.json)
 
 ```powershell
 # 根目录；不会调用外部服务或花费 API 额度
@@ -311,7 +311,7 @@ uv sync --frozen
 uv run --frozen alembic upgrade head
 uv run --frozen alembic current
 uv run --frozen alembic check
-uv run --frozen pytest tests/test_execution.py tests/test_providers.py -q --tb=short
+uv run --frozen pytest tests/test_execution.py tests/test_providers.py tests/test_provider_review_fixes.py -q --tb=short
 uv run --frozen pytest -q --tb=short
 Pop-Location
 docker compose --profile full build backend
@@ -321,6 +321,6 @@ docker compose --profile full up -d --no-deps --wait backend
 
 五项可选提供方配置只从本项目 .env/进程环境读取；Compose 仅注入 backend，缺 Key 不影响已有健康/认证/历史 API。不要把 Key 或完整 .env 发到聊天、报告或前端。HTTPX 0.28.1 已是生产依赖，不依赖开发环境偶然已有包。
 
-真实验收脚本默认不运行，必须显式 --enable-live，且只使用先前已授权的小调用次数。此次 8+2 次已耗尽：`.local/p006-live-call-counts.json` 与 supplement 计数防止重跑自动发出额外请求，不删除它们来绕过额度。`--supplement` 只用于单独获授权的额外模型/Extract 验证，本次已执行，不能当普通回归命令重复运行。模型真实能力 FAIL，Web/高德覆盖 PARTIAL；修复网关权限并获新授权后才能补测，不自动切 FIXTURE 表示真实 PASS。
+真实验收脚本默认关闭，显式启用需使用已授权的额度。11 月 1 日的 8+2 次请求已执行，计数文件保存在本地，普通回归使用上面的 pytest 命令。12 月 1 日另行授权的一次模型调用通过严格结构化样例。Web 和高德覆盖仍为 PARTIAL。[11 月调用记录](validation/p0-06/live-summary.json) · [12 月模型结果](validation/p0-06/live-model-2026-12-01.json)
 
 受控现场使用真实注册/登录和专属 Redis 命名空间、新建临时 PG 库，经内部仓储创建验收 run；不开放任何用户规划提交入口，也不声称完整任务取消/调度已集成。默认 pytest 仅用环回 HTTP 桩与本项目 PG/Redis，测试库逐个 finally 清理，只清专属键，保留共享登录 IP 配额、其他项目和数据卷。

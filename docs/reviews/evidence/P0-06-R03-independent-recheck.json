@@ -1,0 +1,935 @@
+{
+  "review_date": "2026-12-01",
+  "branch": "codex/p0-06-r03",
+  "base_commit": "a10d8ae0085f20e5863b70c2b5dc54eb91032ef0",
+  "working_tree_sha256": {
+    "backend/app/providers/adapters.py": "a25e5189273856f1263181e71207fcb8caf99ab9641335b9bb245b31779c95df",
+    "backend/tests/test_provider_review_fixes.py": "928e0fea8c4edc0a1b4b69d56d2c5e87aca740f3135571dd2b963ce463216aac",
+    "docs/reviews/evidence/recheck_p0_06_model.py": "bb75998a4f80a11e3e925e9bb3ee83f9202245515bed20118ba92480fa8131eb"
+  },
+  "provider_transport": "loopback HTTP",
+  "live_provider_calls": 0,
+  "baseline_probe_exit": 1,
+  "baseline_mismatches": [
+    "requirements",
+    "stop"
+  ],
+  "unchanged_original_observations": [
+    "message_NoneType",
+    "message_list",
+    "message_bool",
+    "empty_choices",
+    "string_integer",
+    "bool_integer",
+    "integer",
+    "invalid_calendar_date"
+  ],
+  "fixed_probe_exit": 0,
+  "fixed_probe": {
+    "cases": [
+      {
+        "case": "message_NoneType",
+        "expected": "MODEL_INVALID_ENVELOPE",
+        "observed": "MODEL_INVALID_ENVELOPE",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "matches_expected": true
+      },
+      {
+        "case": "message_list",
+        "expected": "MODEL_INVALID_ENVELOPE",
+        "observed": "MODEL_INVALID_ENVELOPE",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "matches_expected": true
+      },
+      {
+        "case": "message_bool",
+        "expected": "MODEL_INVALID_ENVELOPE",
+        "observed": "MODEL_INVALID_ENVELOPE",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "matches_expected": true
+      },
+      {
+        "case": "empty_choices",
+        "expected": "MODEL_INVALID_ENVELOPE",
+        "observed": "MODEL_INVALID_ENVELOPE",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "matches_expected": true
+      },
+      {
+        "case": "string_integer",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": false,
+        "matches_expected": true
+      },
+      {
+        "case": "bool_integer",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": false,
+        "matches_expected": true
+      },
+      {
+        "case": "integer",
+        "expected": "hit",
+        "observed": "hit",
+        "status": "hit",
+        "error_code": null,
+        "candidate_null": false,
+        "http_requests": 1,
+        "usage_status": "SUCCEEDED",
+        "accepted": true,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": true,
+        "strict_python_error_fields": [],
+        "matches_expected": true
+      },
+      {
+        "case": "requirements",
+        "expected": "hit",
+        "observed": "hit",
+        "status": "hit",
+        "error_code": null,
+        "candidate_null": false,
+        "http_requests": 1,
+        "usage_status": "SUCCEEDED",
+        "accepted": true,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": true,
+        "strict_python_error_fields": [
+          {
+            "path": [
+              "start_date"
+            ],
+            "type": "date_type"
+          },
+          {
+            "path": [
+              "arrival_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "departure_at"
+            ],
+            "type": "datetime_type"
+          }
+        ],
+        "matches_expected": true
+      },
+      {
+        "case": "stop",
+        "expected": "hit",
+        "observed": "hit",
+        "status": "hit",
+        "error_code": null,
+        "candidate_null": false,
+        "http_requests": 1,
+        "usage_status": "SUCCEEDED",
+        "accepted": true,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": true,
+        "strict_python_error_fields": [
+          {
+            "path": [
+              "stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "start_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "end_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "recommendation_evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          }
+        ],
+        "matches_expected": true
+      },
+      {
+        "case": "invalid_calendar_date",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": false,
+        "matches_expected": true
+      }
+    ],
+    "redis_clean": true,
+    "database_clean": true,
+    "live_provider_calls": 0
+  },
+  "additional_controls_exit": 0,
+  "additional_controls": {
+    "cases": [
+      {
+        "case": "whole_itinerary",
+        "expected": "hit",
+        "observed": "hit",
+        "status": "hit",
+        "error_code": null,
+        "candidate_null": false,
+        "http_requests": 1,
+        "usage_status": "SUCCEEDED",
+        "accepted": true,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": true,
+        "strict_python_error_fields": [
+          {
+            "path": [
+              "requirements",
+              "start_date"
+            ],
+            "type": "date_type"
+          },
+          {
+            "path": [
+              "requirements",
+              "arrival_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "requirements",
+              "departure_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "date"
+            ],
+            "type": "date_type"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "stops",
+              0,
+              "stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "stops",
+              0,
+              "start_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "stops",
+              0,
+              "end_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "stops",
+              0,
+              "evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "stops",
+              0,
+              "recommendation_evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "stops",
+              1,
+              "stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "stops",
+              1,
+              "start_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "stops",
+              1,
+              "end_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "stops",
+              1,
+              "evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "stops",
+              1,
+              "recommendation_evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "route_legs",
+              0,
+              "leg_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "route_legs",
+              0,
+              "from_stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "route_legs",
+              0,
+              "to_stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              0,
+              "route_legs",
+              0,
+              "evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "date"
+            ],
+            "type": "date_type"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "stops",
+              0,
+              "stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "stops",
+              0,
+              "start_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "stops",
+              0,
+              "end_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "stops",
+              0,
+              "evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "stops",
+              0,
+              "recommendation_evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "stops",
+              1,
+              "stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "stops",
+              1,
+              "start_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "stops",
+              1,
+              "end_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "stops",
+              1,
+              "evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "stops",
+              1,
+              "recommendation_evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "route_legs",
+              0,
+              "leg_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "route_legs",
+              0,
+              "from_stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "route_legs",
+              0,
+              "to_stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              1,
+              "route_legs",
+              0,
+              "evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "date"
+            ],
+            "type": "date_type"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "stops",
+              0,
+              "stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "stops",
+              0,
+              "start_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "stops",
+              0,
+              "end_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "stops",
+              0,
+              "evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "stops",
+              0,
+              "recommendation_evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "stops",
+              1,
+              "stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "stops",
+              1,
+              "start_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "stops",
+              1,
+              "end_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "stops",
+              1,
+              "evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "stops",
+              1,
+              "recommendation_evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "route_legs",
+              0,
+              "leg_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "route_legs",
+              0,
+              "from_stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "route_legs",
+              0,
+              "to_stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "days",
+              2,
+              "route_legs",
+              0,
+              "evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          }
+        ],
+        "matches_expected": true
+      },
+      {
+        "case": "utc_timestamp",
+        "expected": "hit",
+        "observed": "hit",
+        "status": "hit",
+        "error_code": null,
+        "candidate_null": false,
+        "http_requests": 1,
+        "usage_status": "SUCCEEDED",
+        "accepted": true,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": true,
+        "strict_python_error_fields": [
+          {
+            "path": [
+              "stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "start_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "end_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "recommendation_evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          }
+        ],
+        "matches_expected": true
+      },
+      {
+        "case": "uuid_compact",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": false,
+        "matches_expected": true
+      },
+      {
+        "case": "no_offset",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": true,
+        "matches_expected": true
+      },
+      {
+        "case": "invalid_offset",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": true,
+        "matches_expected": true
+      },
+      {
+        "case": "extra_field",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": false,
+        "matches_expected": true
+      },
+      {
+        "case": "nested_integer_float",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": true,
+        "matches_expected": true
+      },
+      {
+        "case": "nested_integer_bool",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": false,
+        "matches_expected": true
+      },
+      {
+        "case": "nested_integer_str",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": false,
+        "matches_expected": true
+      },
+      {
+        "case": "unknown_cost_with_amount",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": true,
+        "matches_expected": true
+      }
+    ],
+    "redis_clean": true,
+    "database_clean": true,
+    "live_provider_calls": 0
+  },
+  "pytest_exit": 0,
+  "pytest_summary": "516 passed, 1 warning in 97.51s (0:01:37)",
+  "model_regression_tests": 77,
+  "suite_test_db_count": 4,
+  "suite_test_db_cleanup": true
+}

@@ -8,11 +8,31 @@ from datetime import datetime,timedelta,timezone
 from decimal import Decimal,InvalidOperation
 
 from pydantic import ValidationError
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator,FormatChecker,validators
 from jsonschema.exceptions import ValidationError as SchemaValidationError
 from app.execution.contracts import Observation
 from app.providers.http import JsonHttp,ProviderFailure
 from app.providers.security import display_url,scoped_place
+
+
+# JSON Schema treats 7.0 as an integer; model candidates require a JSON integer token.
+ModelOutputValidator = validators.extend(
+    Draft202012Validator,
+    type_checker=Draft202012Validator.TYPE_CHECKER.redefine('integer', lambda _, value: type(value) is int),
+)
+MODEL_OUTPUT_FORMATS = FormatChecker()
+
+
+# The locked jsonschema dependencies do not register the optional date-time checker.
+@MODEL_OUTPUT_FORMATS.checks('date-time', raises=ValueError)
+def rfc3339_datetime(value):
+    if not isinstance(value, str):
+        return True
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?'
+                        r'(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)', value, re.ASCII | re.IGNORECASE):
+        return False
+    datetime.fromisoformat(value.upper())
+    return True
 
 
 def number(value):
@@ -190,18 +210,17 @@ class StructuredChat(Adapter):
                 raise ProviderFailure('INVALID_RESPONSE',category='MODEL_INVALID_ENVELOPE')
             try: candidate=json.loads(content,parse_constant=lambda _:(_ for _ in ()).throw(ValueError()))
             except (TypeError,ValueError): raise ProviderFailure('INVALID_RESPONSE',category='MODEL_INVALID_JSON') from None
-            # Reject coercion, then validate the exact JSON value returned after
-            # redaction. Pydantic validators may transform values; their success
-            # alone cannot prove that the original JSON satisfies the request.
-            candidate=cleaned(candidate,self.key)
-            p['output_model'].model_validate(candidate,strict=True)
-            Draft202012Validator(p['schema']).validate(candidate)
+            observation=self.observation(operation,candidate,model=actual_model,input_tokens=input_tokens,output_tokens=output_tokens,
+                billing={'cost':None,'currency':None,'requested_model':self.model,'pricing_version':None})
+            # Check the exact redacted JSON first, then let the domain model parse
+            # JSON date, timestamp and UUID strings and run its custom validators.
+            ModelOutputValidator(p['schema'],format_checker=MODEL_OUTPUT_FORMATS).validate(observation.data)
+            p['output_model'].model_validate_json(json.dumps(observation.data))
         except (ValidationError,SchemaValidationError): failure=ProviderFailure('INVALID_RESPONSE',category='MODEL_INVALID_SCHEMA')
         except ProviderFailure as error: failure=error
         except (KeyError,IndexError,TypeError): failure=ProviderFailure('INVALID_RESPONSE',category='MODEL_INVALID_ENVELOPE')
         else:
-            return self.observation(operation,candidate,model=actual_model,input_tokens=input_tokens,output_tokens=output_tokens,
-                billing={'cost':None,'currency':None,'requested_model':self.model,'pricing_version':None})
+            return observation
         # Even invalid/refused/truncated output may have billable actual usage.
         failure.input_tokens,failure.output_tokens,failure.model=input_tokens,output_tokens,actual_model
         raise failure from None

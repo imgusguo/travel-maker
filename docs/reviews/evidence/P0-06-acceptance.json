@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-01",
+  "node": "P0-06",
+  "decision": "accepted for the documented provider subset",
+  "base_commit": "a10d8ae0085f20e5863b70c2b5dc54eb91032ef0",
+  "branch": "codex/p0-06-r03",
+  "adapter_sha256": "a25e5189273856f1263181e71207fcb8caf99ab9641335b9bb245b31779c95df",
+  "source_evidence_sha256": {
+    "docs/reviews/evidence/P0-06-R03-independent-recheck.json": "82530b8a3b37c5971a574bb126e40d66b4c225a994c6ae621b05a25e2e0eff9c",
+    "docs/validation/p0-06/live-summary.json": "5b3d20b54d3760df2107f068f2d089282e693d4ca4da3f4b2d2650f88e9d04ef",
+    "docs/validation/p0-06/live-model-2026-12-01.json": "714662d98fa7d50a65dbb6f00bfbd70daeb89f30a0159b1084f364c9fbfec947"
+  },
+  "pytest": "516 passed, 1 warning in 100.65s (0:01:40)",
+  "pytest_exit": 0,
+  "passed_by_test_file": {
+    "tests/domain/test_fact_fixes.py": 50,
+    "tests/domain/test_rules.py": 121,
+    "tests/test_auth.py": 42,
+    "tests/test_business.py": 55,
+    "tests/test_config.py": 18,
+    "tests/test_execution.py": 26,
+    "tests/test_health_integration.py": 3,
+    "tests/test_persistence.py": 72,
+    "tests/test_persistence_review_fixes.py": 9,
+    "tests/test_provider_review_fixes.py": 77,
+    "tests/test_providers.py": 43
+  },
+  "temporary_test_databases": 4,
+  "test_database_cleanup": true,
+  "model_probe_passed": 10,
+  "model_probe_redis_and_database_cleanup": true,
+  "scenario_results": {
+    "C22": "PASS",
+    "C23": "PASS",
+    "C24": "tests/test_execution.py::test_real_chain_cache_evidence_scope_and_route_mapping"
+  },
+  "compose_build": [
+    "backend",
+    "frontend"
+  ],
+  "alembic_current": "0004_execution_usage",
+  "alembic_check": "No new upgrade operations detected.",
+  "matching_container_app_files": 37,
+  "http_status": {
+    "18000/live": 200,
+    "18000/ready": 200,
+    "8080/live": 200,
+    "8080/ready": 200
+  },
+  "new_live_calls": 0,
+  "prior_live_calls": 11
+}

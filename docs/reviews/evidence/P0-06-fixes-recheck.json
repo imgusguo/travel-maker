@@ -1,0 +1,230 @@
+{
+  "date": "2026-12-01",
+  "commit": "a10d8ae0085f20e5863b70c2b5dc54eb91032ef0",
+  "pytest": {
+    "summary": "509 passed, 1 warning in 93.76s (0:01:33)",
+    "exit": 0,
+    "fix_cases_passed": 70,
+    "database_cleanup_complete": true,
+    "databases_created": 4
+  },
+  "probe_exit": 1,
+  "probes": {
+    "cases": [
+      {
+        "case": "message_NoneType",
+        "expected": "MODEL_INVALID_ENVELOPE",
+        "observed": "MODEL_INVALID_ENVELOPE",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "matches_expected": true
+      },
+      {
+        "case": "message_list",
+        "expected": "MODEL_INVALID_ENVELOPE",
+        "observed": "MODEL_INVALID_ENVELOPE",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "matches_expected": true
+      },
+      {
+        "case": "message_bool",
+        "expected": "MODEL_INVALID_ENVELOPE",
+        "observed": "MODEL_INVALID_ENVELOPE",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "matches_expected": true
+      },
+      {
+        "case": "empty_choices",
+        "expected": "MODEL_INVALID_ENVELOPE",
+        "observed": "MODEL_INVALID_ENVELOPE",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "matches_expected": true
+      },
+      {
+        "case": "string_integer",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": false,
+        "matches_expected": true
+      },
+      {
+        "case": "bool_integer",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": false,
+        "matches_expected": true
+      },
+      {
+        "case": "integer",
+        "expected": "hit",
+        "observed": "hit",
+        "status": "hit",
+        "error_code": null,
+        "candidate_null": false,
+        "http_requests": 1,
+        "usage_status": "SUCCEEDED",
+        "accepted": true,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": true,
+        "strict_python_error_fields": [],
+        "matches_expected": true
+      },
+      {
+        "case": "requirements",
+        "expected": "hit",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": true,
+        "strict_python_error_fields": [
+          {
+            "path": [
+              "start_date"
+            ],
+            "type": "date_type"
+          },
+          {
+            "path": [
+              "arrival_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "departure_at"
+            ],
+            "type": "datetime_type"
+          }
+        ],
+        "matches_expected": false
+      },
+      {
+        "case": "stop",
+        "expected": "hit",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": true,
+        "strict_python_error_fields": [
+          {
+            "path": [
+              "stop_id"
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "start_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "end_at"
+            ],
+            "type": "datetime_type"
+          },
+          {
+            "path": [
+              "evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          },
+          {
+            "path": [
+              "recommendation_evidence_ids",
+              0
+            ],
+            "type": "is_instance_of"
+          }
+        ],
+        "matches_expected": false
+      },
+      {
+        "case": "invalid_calendar_date",
+        "expected": "MODEL_INVALID_SCHEMA",
+        "observed": "MODEL_INVALID_SCHEMA",
+        "status": "error",
+        "error_code": "INVALID_RESPONSE",
+        "candidate_null": true,
+        "http_requests": 1,
+        "usage_status": "FAILED",
+        "accepted": false,
+        "sent": true,
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "source_schema_valid": false,
+        "matches_expected": true
+      }
+    ],
+    "redis_clean": true,
+    "database_clean": true,
+    "live_provider_calls": 0
+  }
+}

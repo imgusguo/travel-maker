@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-12-01T10:17:49+08:00",
+  "scope": "EXT-LLM only; real gateway, isolated PG/Redis, no fixture fallback",
+  "max_output_tokens": 1024,
+  "retry_count": 0,
+  "http_requests_started": 1,
+  "http_status": 200,
+  "elapsed_ms": 3700,
+  "status": "hit",
+  "error": null,
+  "schema_valid": true,
+  "expected_city_and_days": true,
+  "expected_summary": true,
+  "verified_candidate": {
+    "city": "杭州",
+    "days": 1,
+    "summary": "西湖一日游"
+  },
+  "ledger": {
+    "dispatch": "OUTBOUND",
+    "attempt": 1,
+    "status": "SUCCEEDED",
+    "accepted": true,
+    "sent": true,
+    "input_tokens": 228,
+    "output_tokens": 56,
+    "reserved_output_tokens": 1024,
+    "result_and_ledger_match": true
+  },
+  "result": "PASS",
+  "redis_cleanup": true,
+  "database_cleanup": true,
+  "requested_model": "kimi-k3.1-pro",
+  "requested_response_format": {
+    "type": "json_schema",
+    "strict": true,
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "title": "City",
+          "type": "string"
+        },
+        "days": {
+          "title": "Days",
+          "type": "integer"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "city",
+        "days",
+        "summary"
+      ],
+      "title": "SmokeOutput",
+      "type": "object"
+    }
+  },
+  "adapter_sha256": "a25e5189273856f1263181e71207fcb8caf99ab9641335b9bb245b31779c95df"
+}
