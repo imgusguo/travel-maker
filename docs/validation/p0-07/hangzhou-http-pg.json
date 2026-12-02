@@ -1,0 +1,135 @@
+{
+  "accepted": {
+    "run_id": "fd12de52-b2fd-454f-942b-9ae0358a4baf",
+    "thread_id": "e52ffd0d-c7b8-42e9-9fea-bbf56b14bc68",
+    "status": "QUEUED",
+    "message_id": "c9047ef6-393b-4108-9455-77781eab0baf",
+    "status_url": "/api/runs/fd12de52-b2fd-454f-942b-9ae0358a4baf"
+  },
+  "poll": {
+    "run_id": "fd12de52-b2fd-454f-942b-9ae0358a4baf",
+    "thread_id": "e52ffd0d-c7b8-42e9-9fea-bbf56b14bc68",
+    "kind": "GENERATE",
+    "status": "SUCCEEDED",
+    "stage": "FINISHED",
+    "requirements_version": 1,
+    "result": {
+      "kind": "TRIP_DRAFT",
+      "trip_id": "4e2acd10-c76c-459b-9e97-1d85103079f2",
+      "revision": 1,
+      "proposal_id": null
+    },
+    "error": null,
+    "usage": {
+      "model_calls": 6,
+      "tool_calls": 17,
+      "input_tokens": 72,
+      "output_tokens": 48,
+      "estimated_cost_minor": null,
+      "currency": "CNY",
+      "accounting_status": "PARTIAL"
+    },
+    "created_at": "2026-12-01T07:15:32.684170Z",
+    "updated_at": "2026-12-01T07:15:33.460323Z"
+  },
+  "message_ids": [
+    "c9047ef6-393b-4108-9455-77781eab0baf",
+    "73a5709b-36a2-4698-90a3-df1a904385ee"
+  ],
+  "pg": {
+    "run_id": "fd12de52-b2fd-454f-942b-9ae0358a4baf",
+    "message_ids": [
+      "c9047ef6-393b-4108-9455-77781eab0baf",
+      "73a5709b-36a2-4698-90a3-df1a904385ee"
+    ],
+    "revision_id": "de9b8421-17fc-4ea7-ba2c-ee08b19938e3",
+    "trip_id": "4e2acd10-c76c-459b-9e97-1d85103079f2",
+    "evidence_ids": [
+      "01da30aa-339f-4a12-8dda-c072b41de2fd",
+      "41428079-4eb7-4645-a475-459afa5e22c2",
+      "883abab6-b738-48e4-9fa6-a949da01ea73",
+      "4a4adf2a-4930-4c05-a210-c4c2da31a409",
+      "c69fd608-5b9c-4bf4-9d84-83f0f916fbe5",
+      "0b55653e-9d21-4231-818c-63f337880872",
+      "ffc1fe4b-0e09-43ae-a912-da7588a029c5",
+      "ec3065c1-3523-48b5-bb43-0efb0d932e66",
+      "c7359d12-0ef5-47e7-8804-6490ee9d1bb3",
+      "f32db265-b3b0-47d6-a706-cd58a228a38e",
+      "174174da-9779-4606-9cfd-d7dc54cc19bc",
+      "bdc29084-ad7c-420d-abd6-973dea349d2d",
+      "18c5a288-44d6-4aff-befc-ea1498f552ca",
+      "ca07984c-bc50-4413-a463-5bcb0bfe11c1",
+      "95bcbafc-d916-4ecb-85bf-2a8f668026b7",
+      "4065c807-16a5-4072-85a4-d77080c2d004",
+      "d9d30fe5-f0c5-4839-9700-0735bf9b0a42"
+    ],
+    "snapshot_ids": [
+      "70828f6e-eae5-465b-9515-56ab1f0b9b5b",
+      "3c2aa3a2-26fd-4171-807f-b9d3849b42c9",
+      "eb218b71-1c59-4137-be01-0d955ef7fb06",
+      "34ff27fb-dd9a-4ad8-be9b-248542a2e1a0",
+      "ac0e6e49-0aff-43d7-83ea-4676d00be0ee",
+      "5dcc34f3-249d-49fd-bda9-aef3e16eda25"
+    ],
+    "usage_ids": [
+      "c103b34e-b414-48f1-8595-2fdd20d64281",
+      "fba05209-8ce9-4b11-8119-1ec38368213a",
+      "04fa20bc-2665-41e1-9fa8-c676774e58fd",
+      "3d25a854-7a9d-4788-b2c0-c1f526452c5a",
+      "92f95ffe-756c-4660-8487-f4f2f8a27826",
+      "2793bbba-366a-4da1-83ee-4e86c16cdae1",
+      "8b6886c7-b88b-4187-a9f1-a04a7af8b8a3",
+      "38e7947b-76d2-4003-9b11-26fc456cb44b",
+      "396380ac-d890-478d-ab19-49b8e4aa20f2",
+      "4f284fda-3dca-4130-a53b-a4cb6c535ce8",
+      "81a94cc3-bae3-49f8-9689-e40afd1eaebc",
+      "883ea4ac-1d05-417b-9e1a-48805efa30c7",
+      "45a11ecb-bb99-4e3b-b562-fe480101cad5",
+      "7dc6efc2-17e4-4fb8-a838-f6565cdc4e00",
+      "94f52f84-5588-4845-9390-417253f46af1",
+      "f6dcb91d-26ee-440a-abbb-1a3a00ebd1ef",
+      "1d141d58-4f63-420e-ba5c-f0d0290c91c8",
+      "4205a2f9-dfa8-4a16-a765-02516329ee18",
+      "171a6f60-60e0-43d0-833c-12ae719a1841",
+      "70b6d2c4-926c-4f6e-ac84-e940fd8aee93",
+      "93e8c6df-6b29-4f4d-b568-feb98a92d391",
+      "ea36a285-3ba3-45ee-b585-d5a04c48e57e",
+      "3ea4bc7f-fb9a-4f78-a939-4d1fae766561"
+    ],
+    "events": [
+      "run.started",
+      "stage.changed",
+      "stage.changed",
+      "stage.changed",
+      "stage.changed",
+      "stage.changed",
+      "stage.changed",
+      "day.ready",
+      "day.ready",
+      "day.ready",
+      "stage.changed",
+      "stage.changed",
+      "verification.completed",
+      "run.completed"
+    ]
+  },
+  "reference_time": "2026-10-29T02:00:00+00:00",
+  "origin": "FIXTURE",
+  "stops": 6,
+  "routes": 3,
+  "cost_summary": {
+    "known_minor": 0,
+    "estimated_minor": 39000,
+    "unknown_item_count": 3,
+    "currency": "CNY",
+    "basis": "PER_PERSON"
+  },
+  "issue_codes": [
+    "BUDGET_INCOMPLETE",
+    "COST_UNVERIFIED",
+    "OPENING_UNKNOWN",
+    "ROUTE_UNKNOWN",
+    "WALK_INCOMPLETE"
+  ],
+  "live_provider_calls": 0
+}

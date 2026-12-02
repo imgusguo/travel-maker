@@ -1,0 +1,41 @@
+{
+  "cancel_before_publish": {
+    "pass": true,
+    "status": "CANCELLED",
+    "revisions": 0,
+    "final_replies": 0,
+    "last_event": "run.cancelled",
+    "usage_rows": 23
+  },
+  "rollback_during_publish": {
+    "pass": true,
+    "status": "FAILED",
+    "revisions": 0,
+    "final_replies": 0,
+    "last_event": "run.failed",
+    "usage_rows": 23
+  },
+  "lost_owner_session": {
+    "pass": true,
+    "old_process_alive": true,
+    "old_request_still_in_flight": true,
+    "old_run_status": "RUNNING",
+    "old_run_error": null,
+    "second_submit_http": 503,
+    "second_run_status": null
+  },
+  "conflicting_travel_modes": {
+    "pass": true,
+    "status": "FAILED",
+    "error": "CLARIFICATION_REQUIRED",
+    "draft_saved": false,
+    "model_calls": 1
+  },
+  "invalid_timestamp": {
+    "pass": true,
+    "input_arrival_at": "1793581200",
+    "http": 422,
+    "status": null,
+    "loopback_requests": 0
+  }
+}

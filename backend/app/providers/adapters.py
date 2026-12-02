@@ -10,6 +10,7 @@ from decimal import Decimal,InvalidOperation
 from pydantic import ValidationError
 from jsonschema import Draft202012Validator,FormatChecker,validators
 from jsonschema.exceptions import ValidationError as SchemaValidationError
+from app.domain.contracts import parse_rfc3339
 from app.execution.contracts import Observation
 from app.providers.http import JsonHttp,ProviderFailure
 from app.providers.security import display_url,scoped_place
@@ -28,10 +29,7 @@ MODEL_OUTPUT_FORMATS = FormatChecker()
 def rfc3339_datetime(value):
     if not isinstance(value, str):
         return True
-    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?'
-                        r'(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)', value, re.ASCII | re.IGNORECASE):
-        return False
-    datetime.fromisoformat(value.upper())
+    parse_rfc3339(value)
     return True
 
 

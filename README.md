@@ -5,8 +5,8 @@
 ## 当前状态
 
 - 文档版本 v0.4，实施状态更新于 2026-12-01。
-- P0-00～P0-06 已验收（7/23）。主模型已通过严格结构化样例，Web 与高德按实测范围接入。下一节点是 P0-07 规划基线与上下文。[P0-06 节点验收报告](docs/reviews/P0-06-节点验收报告.md)
-- 已建立独立 PG/Redis、15 张业务表、认证及归属仓储；新增手动偏好、幂等创建会话、原始消息及行程/版本历史查询 API。前端仍为连接状态页，未开放消息/run 提交、规划或 Agent；已有受控真实提供方调用，能力部分通过，见 P0-06 报告。
+- P0-00～P0-07 已验收（8/23）。主模型已通过严格结构化样例，Web 与高德按实测范围接入。杭州规划草稿已通过固定样例和进程故障验证。[P0-07 验收](docs/reviews/P0-07-节点验收报告.md) · [P0-06 节点验收报告](docs/reviews/P0-06-节点验收报告.md)
+- 已建立独立 PG/Redis、15 张业务表、认证及归属仓储；新增手动偏好、幂等创建会话、原始消息及行程/版本历史查询 API。P0-07 接通规划 run 提交、查询、取消与草稿历史。前端仍为连接状态页。
 - 已确定方向：Python、LangChain / LangGraph、FastAPI、JavaScript / TypeScript；账密账户、历史行程与偏好；Redis；本机与 Docker；三线协作与受控 Leader–Worker，后续可能部署 Render。
 - 新增工程目标：薄 Harness、统一工具执行与应用级授权、上下文压缩、父子预算、调用账本、执行轨迹工作台与可重复评测。
 - 本版补齐：P0 原始聊天消息持久化，P1 摘要不删除业务原文，P2 精选资源受控导入、审核发布与版本更新。
@@ -60,9 +60,9 @@ docker compose exec -T backend alembic current
 Invoke-RestMethod http://localhost:8080/api/health/ready
 ```
 
-打开 [连接状态页面](http://localhost:8080)，页面真实读取健康 API。存活检查 `/api/health/live` 返回 200；就绪检查 `/api/health/ready` 实际查询 PG/Redis，依赖失败返回 503。当前 head 为 `0004_execution_usage`，在既有 15 张业务表上增加最小用量预占与审计字段；冻结 0001～0003；认证、偏好与历史 API 已验收，规划执行尚未实现。停止用 `docker compose --profile full stop`，保留独立数据卷。两条路径的运行说明见 [08](docs/08-本地开发与Compose运行.md)。
+打开 [连接状态页面](http://localhost:8080)，页面真实读取健康 API。存活检查 `/api/health/live` 返回 200；就绪检查 `/api/health/ready` 实际查询 PG/Redis，依赖失败返回 503。当前 head 为 `0005_planning_execution_guard`，在既有 15 张业务表之外增加单行规划锁归属表。认证、偏好与历史 API 已验收。规划执行的固定样例验证见 [P0-07 实施报告](docs/implementation-reports/P0-07-实施报告.md)。停止用 `docker compose --profile full stop`，保留独立数据卷。两条路径的运行说明见 [08](docs/08-本地开发与Compose运行.md)。
 
-P0-06 工具执行层、提供方适配器与 R01/R02 修复的提交为 `a10d8ae`。包含 R03 修复的工作区通过 516 项后端测试及 10 个独立探针。累计 11 次受控实调覆盖模型、搜索、正文提取、地点及路线，已测能力与缺口见[节点验收报告](docs/reviews/P0-06-节点验收报告.md)。
+包含 R03 修复与验收材料的 P0-06 本地基线为 `43bb1cf`，验收通过 516 项后端测试及 10 个独立探针。累计 11 次受控实调覆盖模型、搜索、正文提取、地点及路线，已测能力与缺口见[节点验收报告](docs/reviews/P0-06-节点验收报告.md)。
 
 启动前重新执行 `./scripts/setup-local.ps1`，为被忽略的 `.env` 追加缺少的独立游标签名密钥，既有口令不变。历史查询使用明确投影、owner 条件与签名 keyset 游标，消息按 sequence；质量来自已保存的结构/事实报告，FIXTURE 保留标记。不会因 GET 触发生成或体检。完整复现见 [08 第 7 节](docs/08-本地开发与Compose运行.md)。
 
@@ -101,7 +101,7 @@ Agent Worker 是逻辑角色，后台 Python Worker 是运行进程；多个子 
 
 P0 完成业务基线、已用执行接口、基础轨迹与评测；P1 完成最小 Leader + Web 子 Agent、上下文压缩、持久执行与工作台，达成第一里程碑。P2 接入私有历史经验和精选资料 RAG、确认后记忆及独立 Planning Worker，完成三类 Worker 的协作与对照评测。只读分享、行中增强和 MCP 后续扩展。
 
-已验收 7/23 个核心节点。P0-07 尚未开始，目标是把已有工具和领域校验接成首个杭州规划流程。Embedding 在 P2 验证。[唯一进度看板](docs/05-开发里程碑与进度追踪.md)
+已验收 8/23 个核心节点。下一项为 P0-08 局部修改与版本提交。Embedding 在 P2 验证。[唯一进度看板](docs/05-开发里程碑与进度追踪.md)
 
 ## 设计原则
 

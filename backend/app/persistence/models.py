@@ -419,3 +419,10 @@ class IdempotencyRecord(Owned, Base):
         versioned("response_json", "ck_idempotency_response"),
         CK("tm_request_safe(response_json)", name="ck_idempotency_no_credentials"),
     )
+
+
+class PlanningExecutionGuard(Base):
+    __tablename__ = "planning_execution_guard"
+    singleton = Column(Boolean, primary_key=True)
+    lock_scope = Column(String(32), nullable=False)
+    __table_args__ = (CK("singleton", name="ck_planning_guard_singleton"),)

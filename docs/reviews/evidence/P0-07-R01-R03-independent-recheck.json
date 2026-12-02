@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-02",
+  "base_commit": "43bb1cfd12786b4f1ecdd81ebfd1bc84506ea0ea",
+  "pytest": "549 passed, 1 warning in 130.66s (0:02:10)",
+  "test_db_cleanup": true,
+  "original_probe": {
+    "cancel_before_publish": {
+      "pass": true,
+      "status": "CANCELLED",
+      "revisions": 0,
+      "final_replies": 0,
+      "last_event": "run.cancelled",
+      "usage_rows": 23
+    },
+    "rollback_during_publish": {
+      "pass": true,
+      "status": "FAILED",
+      "revisions": 0,
+      "final_replies": 0,
+      "last_event": "run.failed",
+      "usage_rows": 23
+    },
+    "lost_owner_session": {
+      "pass": true,
+      "old_process_alive": true,
+      "old_request_still_in_flight": true,
+      "old_run_status": "RUNNING",
+      "old_run_error": null,
+      "second_submit_http": 503,
+      "second_run_status": null
+    },
+    "conflicting_travel_modes": {
+      "pass": true,
+      "status": "FAILED",
+      "error": "CLARIFICATION_REQUIRED",
+      "draft_saved": false,
+      "model_calls": 1
+    },
+    "invalid_timestamp": {
+      "pass": true,
+      "input_arrival_at": "1793581200",
+      "http": 422,
+      "status": null,
+      "loopback_requests": 0
+    }
+  },
+  "model_recheck": 10,
+  "http": {
+    "18000/live": 200,
+    "18000/ready": 200,
+    "8080/live": 200,
+    "8080/ready": 200
+  },
+  "upgrade": {
+    "upgrade": "0004 -> 0005",
+    "legacy_run": "FAILED",
+    "original_message_preserved": true,
+    "terminal_events": [
+      "run.failed"
+    ],
+    "provider_requests": 0
+  },
+  "lodging": [
+    {
+      "case": "same",
+      "status": "FAILED",
+      "error": "CLARIFICATION_REQUIRED",
+      "stored_reply": "需要补充或确认旅行条件。\n文字需求与面板有冲突，请确认住宿。",
+      "saved_lodging": null,
+      "pass": false
+    },
+    {
+      "case": "text_only",
+      "status": "FAILED",
+      "error": "CLARIFICATION_REQUIRED",
+      "stored_reply": "需要补充或确认旅行条件。\n请核对日期、抵离时间及出行人数是否一致。",
+      "saved_lodging": null,
+      "pass": false
+    },
+    {
+      "case": "panel_only",
+      "status": "SUCCEEDED",
+      "error": null,
+      "stored_reply": "FIXTURE：已保存杭州行程样例草稿。",
+      "saved_lodging": {
+        "label": "西湖测试酒店",
+        "place_ref": null
+      },
+      "pass": true
+    }
+  ],
+  "real_provider_calls": 0,
+  "source_hashes": {
+    "backend/app/planning/owner.py": "95c7529cd1d77c169ad72b8c311fd73a01a9af056551378036f6ee751fc69bce",
+    "backend/app/planning/store.py": "1c427021f2e1de4cca94f942825a58de1fffe065cec38c1a7fcdd8389e970241",
+    "backend/app/planning/normalize.py": "efc0fdf863740e5fb221f2b4040c1f43183ae485ddd2821fbac51af6df4588d4",
+    "backend/app/planning/contracts.py": "0920838a33d7b920bf796a2bdd598a75bd44614c0a75e9c0cc85893ef3c5fe09",
+    "backend/app/domain/contracts.py": "c9ba624fab8b153fe8c6fa6d33443a9dce7055f702905a1416d750be74f46aeb",
+    "docs/reviews/evidence/recheck_p0_07.py": "29fdcb7d5c387ceaed7a5f6948f5b3234e49c8ac5e47308d57e96703535874a9",
+    "docs/reviews/evidence/recheck_p0_07_lodging.py": "524aa53a2fbbdfcb5b49e3c133c540589928d5ec89a31841049c667baf8542da"
+  }
+}

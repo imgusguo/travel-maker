@@ -1,0 +1,96 @@
+{
+  "branch": "codex/p0-07",
+  "baseline_sha": "43bb1cfd12786b4f1ecdd81ebfd1bc84506ea0ea",
+  "pytest": {
+    "exit": 0,
+    "summary": "530 passed, 1 warning in 114.62s (0:01:54)",
+    "baseline": 516,
+    "p0_07_cases": [
+      "tests/test_planning.py::test_hangzhou_main_path",
+      "tests/test_planning.py::test_context_preserves_hard_constraints_and_audits_trimming",
+      "tests/test_planning.py::test_concurrent_admission_cross_user_and_late_cancel",
+      "tests/test_planning.py::test_queue_cap_and_queued_cancel",
+      "tests/test_planning.py::test_generate_rate_limit_and_replay",
+      "tests/test_planning.py::test_failed_runs_remain_visible[invalid-model-INVALID_MODEL_OUTPUT]",
+      "tests/test_planning.py::test_failed_runs_remain_visible[exhausted-BUDGET_EXHAUSTED]",
+      "tests/test_planning.py::test_failed_runs_remain_visible[context-too-small-BUDGET_EXHAUSTED]",
+      "tests/test_planning.py::test_failed_runs_remain_visible[no-progress-INVALID_MODEL_OUTPUT]",
+      "tests/test_planning.py::test_failed_runs_remain_visible[conflicting-CLARIFICATION_REQUIRED]",
+      "tests/test_planning.py::test_final_change_rechecks_adjacent_routes_and_keeps_provider_gaps",
+      "tests/test_planning.py::test_cancellation_and_publish_share_atomic_boundary",
+      "tests/test_planning.py::test_process_restart_reconciles_and_refuses_live_owner",
+      "tests/test_planning.py::test_reconcile_existing_publication_without_emitting_again"
+    ],
+    "created_databases": 4,
+    "cleaned_databases": 4
+  },
+  "p0_06_probe": {
+    "exit": 0,
+    "passed": 10,
+    "total": 10,
+    "database_clean": true,
+    "redis_clean": true
+  },
+  "contract_check": {
+    "exit": 0,
+    "definitions": 47,
+    "valid_examples": 38,
+    "invalid_examples_rejected": 13
+  },
+  "alembic": {
+    "exit": 0,
+    "host": [
+      "No new upgrade operations detected.",
+      "0004_execution_usage (head)"
+    ],
+    "compose": [
+      "0004_execution_usage (head)",
+      "No new upgrade operations detected."
+    ]
+  },
+  "compose": {
+    "exit": 0,
+    "matching_app_files": 46,
+    "planning_routes_in_openapi": true,
+    "health": {
+      "direct/live": {
+        "http_status": 200,
+        "body": {
+          "status": "alive",
+          "app_env": "test",
+          "data_mode": "FIXTURE"
+        }
+      },
+      "direct/ready": {
+        "http_status": 200,
+        "body": {
+          "status": "ready",
+          "dependencies": {
+            "postgresql": "ok",
+            "redis": "ok"
+          }
+        }
+      },
+      "proxy/live": {
+        "http_status": 200,
+        "body": {
+          "status": "alive",
+          "app_env": "test",
+          "data_mode": "FIXTURE"
+        }
+      },
+      "proxy/ready": {
+        "http_status": 200,
+        "body": {
+          "status": "ready",
+          "dependencies": {
+            "postgresql": "ok",
+            "redis": "ok"
+          }
+        }
+      }
+    }
+  },
+  "live_provider_calls": 0,
+  "p0_c30": "NOT_RUN"
+}

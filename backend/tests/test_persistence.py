@@ -112,7 +112,7 @@ def test_complete_run_message_transaction(persistence_engine):
 
 def test_actual_schema_and_metadata_match(persistence_engine):
     inspector=inspect(persistence_engine)
-    assert len(inspector.get_table_names()) == 16
+    assert len(inspector.get_table_names()) == 17
     assert sum(len(inspector.get_foreign_keys(t)) for t in Base.metadata.tables) >= 30
     assert sum(len(inspector.get_check_constraints(t)) for t in Base.metadata.tables) >= 40
     names={index['name']:index for index in inspector.get_indexes('runs')}

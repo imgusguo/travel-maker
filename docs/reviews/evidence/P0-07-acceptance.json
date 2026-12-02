@@ -1,0 +1,291 @@
+{
+  "date": "2026-12-02",
+  "decision": "ACCEPTED",
+  "branch": "codex/p0-07",
+  "base_commit": "43bb1cfd12786b4f1ecdd81ebfd1bc84506ea0ea",
+  "pytest": "554 passed, 1 warning in 137.57s (0:02:17)",
+  "pytest_exit": 0,
+  "test_db_cleanup": true,
+  "lodging_probe": [
+    {
+      "case": "same",
+      "status": "SUCCEEDED",
+      "error": null,
+      "stored_reply": "FIXTURE：已保存杭州行程样例草稿。",
+      "saved_lodging": {
+        "label": "西湖测试酒店",
+        "place_ref": null
+      },
+      "pass": true
+    },
+    {
+      "case": "text_only",
+      "status": "SUCCEEDED",
+      "error": null,
+      "stored_reply": "FIXTURE：已保存杭州行程样例草稿。",
+      "saved_lodging": {
+        "label": "西湖测试酒店",
+        "place_ref": null
+      },
+      "pass": true
+    },
+    {
+      "case": "panel_only",
+      "status": "SUCCEEDED",
+      "error": null,
+      "stored_reply": "FIXTURE：已保存杭州行程样例草稿。",
+      "saved_lodging": {
+        "label": "西湖测试酒店",
+        "place_ref": null
+      },
+      "pass": true
+    }
+  ],
+  "identity_comparison": [
+    {
+      "same_place_id": true,
+      "status": "SUCCEEDED",
+      "error": null,
+      "model_calls": 6
+    },
+    {
+      "same_place_id": false,
+      "status": "FAILED",
+      "error": "CLARIFICATION_REQUIRED",
+      "model_calls": 1
+    }
+  ],
+  "original_probe": {
+    "cancel_before_publish": {
+      "pass": true,
+      "status": "CANCELLED",
+      "revisions": 0,
+      "final_replies": 0,
+      "last_event": "run.cancelled",
+      "usage_rows": 23
+    },
+    "rollback_during_publish": {
+      "pass": true,
+      "status": "FAILED",
+      "revisions": 0,
+      "final_replies": 0,
+      "last_event": "run.failed",
+      "usage_rows": 23
+    },
+    "lost_owner_session": {
+      "pass": true,
+      "old_process_alive": true,
+      "old_request_still_in_flight": true,
+      "old_run_status": "RUNNING",
+      "old_run_error": null,
+      "second_submit_http": 503,
+      "second_run_status": null
+    },
+    "conflicting_travel_modes": {
+      "pass": true,
+      "status": "FAILED",
+      "error": "CLARIFICATION_REQUIRED",
+      "draft_saved": false,
+      "model_calls": 1
+    },
+    "invalid_timestamp": {
+      "pass": true,
+      "input_arrival_at": "1793581200",
+      "http": 422,
+      "status": null,
+      "loopback_requests": 0
+    }
+  },
+  "hangzhou_main": {
+    "accepted": {
+      "run_id": "0df916c9-823b-4e81-b719-d4136f4b0ac2",
+      "thread_id": "89a81389-5bf0-432a-926d-4064a89fa31b",
+      "status": "QUEUED",
+      "message_id": "9bca0ccc-05f5-41ab-b7c5-a908a2f40841",
+      "status_url": "/api/runs/0df916c9-823b-4e81-b719-d4136f4b0ac2"
+    },
+    "poll": {
+      "run_id": "0df916c9-823b-4e81-b719-d4136f4b0ac2",
+      "thread_id": "89a81389-5bf0-432a-926d-4064a89fa31b",
+      "kind": "GENERATE",
+      "status": "SUCCEEDED",
+      "stage": "FINISHED",
+      "requirements_version": 1,
+      "result": {
+        "kind": "TRIP_DRAFT",
+        "trip_id": "404f7997-eb36-42c2-a54a-7037a180bda1",
+        "revision": 1,
+        "proposal_id": null
+      },
+      "error": null,
+      "usage": {
+        "model_calls": 6,
+        "tool_calls": 17,
+        "input_tokens": 72,
+        "output_tokens": 48,
+        "estimated_cost_minor": null,
+        "currency": "CNY",
+        "accounting_status": "PARTIAL"
+      },
+      "created_at": "2026-12-02T01:41:18.873247Z",
+      "updated_at": "2026-12-02T01:41:19.519742Z"
+    },
+    "message_ids": [
+      "9bca0ccc-05f5-41ab-b7c5-a908a2f40841",
+      "d954c9b5-7959-45f9-8b01-4a2b84ad9687"
+    ],
+    "pg": {
+      "run_id": "0df916c9-823b-4e81-b719-d4136f4b0ac2",
+      "message_ids": [
+        "9bca0ccc-05f5-41ab-b7c5-a908a2f40841",
+        "d954c9b5-7959-45f9-8b01-4a2b84ad9687"
+      ],
+      "revision_id": "b77fc31f-bfaf-4881-ad4d-9f85e037576e",
+      "trip_id": "404f7997-eb36-42c2-a54a-7037a180bda1",
+      "evidence_ids": [
+        "b3702d97-7565-483f-afe4-ba4f39a60f78",
+        "f9f319ca-5c22-4ce6-8443-28c5b63fa1ce",
+        "e5babee0-3ab5-418d-916b-477a193910e6",
+        "44377334-bf86-49d7-aa78-92dac698bf31",
+        "12cfd7c9-6646-4e3d-b8c1-152fea7d6d1a",
+        "66e9763a-1ae3-4cb3-97d5-a19ff2c60b75",
+        "9091bd38-57c1-4043-8460-7507e6a0f241",
+        "cefd7649-c160-4083-ad26-5ada16ecff49",
+        "83be2e44-b51b-4ebf-afdc-b850bd086dc6",
+        "f57ad557-984e-4451-b48c-6ec84cf6bdd0",
+        "3ce93522-4a82-401c-875e-05db4fcdacd9",
+        "1d70ca87-9ad9-45ac-a7ec-4d5dd81f9823",
+        "be9287c5-a1bd-47cc-bf6a-5ae60b60ee2a",
+        "8dfe50de-92a8-42f2-9018-bd95b07cf1aa",
+        "98678313-d3d4-4ea2-8f0f-171338ef3357",
+        "e4d0e0ca-2802-4759-8d76-b7355de4b184",
+        "4f0608c6-1ddf-4e4c-8ac6-29987fd3e602"
+      ],
+      "snapshot_ids": [
+        "3864cd26-8bfc-42d4-b99a-086c6922e6e9",
+        "03ff8982-4497-47c4-aa35-e984b9b7e812",
+        "21f6a851-bff4-4c76-847a-964f3d94b164",
+        "80ef78a2-41d3-4036-beb1-2f59770981a8",
+        "b81d6d87-29cb-4a98-9b33-61b4d5e1442f",
+        "713abf25-40bf-4127-bbbf-4c000997b6c3"
+      ],
+      "usage_ids": [
+        "e877eca7-f5a9-4244-8c60-e4958fd9599b",
+        "49de3c16-39ea-48a1-969b-13c0fd674785",
+        "2ff0fc04-426b-4df4-b636-ff405b9de213",
+        "4ae2973e-a7e1-4bc2-9325-86c6244923aa",
+        "5fcc4998-a128-4638-b6be-566afde19630",
+        "31584845-e8eb-4efb-a5d5-6f1078404470",
+        "c5d0053d-4216-461f-8067-e6f0998fa8e4",
+        "eef79d62-f1fc-4c0f-9580-7e39062392ed",
+        "69b7c28a-59c1-41ad-b047-1899775e59e4",
+        "997cd35e-d698-4d75-b3e4-6d0f545ee318",
+        "c6d25025-6471-4557-afae-d8e26843074d",
+        "8e7540ff-7971-43f1-a9c3-27d7103783f6",
+        "eded8617-c9cf-421b-9c8c-f3d18647f230",
+        "916c127d-7ba2-40ec-b6fd-cbcda63051e3",
+        "e6ee89e4-aad2-4fd3-a8fd-47533c3f5274",
+        "18040f07-a3ca-4a3c-b954-003fb5be8eec",
+        "dec7f439-0882-4e88-bc31-7759e3e1aca7",
+        "12bad36e-cc9f-4c81-863b-bd167bcdcdc1",
+        "d7f50795-d36c-4d4a-957d-4df5e41eafba",
+        "3f555aa9-0014-4f22-bfde-3a521fed2453",
+        "5eefc970-ea0c-40cb-a486-4e0d6c69d982",
+        "31163e5a-b96f-4e6c-8444-861e8a341c7a",
+        "6a9641cd-f8a6-420b-8943-c8ac5ff76f96"
+      ],
+      "events": [
+        "run.started",
+        "stage.changed",
+        "stage.changed",
+        "stage.changed",
+        "stage.changed",
+        "stage.changed",
+        "stage.changed",
+        "day.ready",
+        "day.ready",
+        "day.ready",
+        "stage.changed",
+        "stage.changed",
+        "verification.completed",
+        "run.completed"
+      ]
+    },
+    "reference_time": "2026-10-29T02:00:00+00:00",
+    "origin": "FIXTURE",
+    "stops": 6,
+    "routes": 3,
+    "cost_summary": {
+      "known_minor": 0,
+      "estimated_minor": 39000,
+      "unknown_item_count": 3,
+      "currency": "CNY",
+      "basis": "PER_PERSON"
+    },
+    "issue_codes": [
+      "BUDGET_INCOMPLETE",
+      "COST_UNVERIFIED",
+      "OPENING_UNKNOWN",
+      "ROUTE_UNKNOWN",
+      "WALK_INCOMPLETE"
+    ],
+    "live_provider_calls": 0
+  },
+  "image_source_sha256": {
+    "app/resources.py": "55edcce97c1e2122cec794abcbd2a863c77a787402b8b767cedfaab6471493d7",
+    "app/config.py": "0ec9be3e55748fb38f739d703b0708264ffdbeb35677cadf610072519028f100",
+    "app/health.py": "754f13813c90e866cde4f15a75644490304f4d53c184ea27b1e78563b8fcfe6a",
+    "app/__init__.py": "ad6290e0021f454dc08a94c9397692a28bf6314e2fd8dd0aad84c950da2a40a2",
+    "app/serve.py": "a892e09b033b16e93b936c59495aebb51034f2f89779b322d1764e7bfcc59add",
+    "app/main.py": "e385594f2dd832f48a31dcb16efb2b255aa97a375137996bcc850e25cc1b30c6",
+    "app/auth/limits.py": "d8d996c767c8bfdc6af87d1190416e477bd9479c2e0f3626a164a6407fc008bf",
+    "app/auth/security.py": "ddb8f4b52ef622ec61ea3b0a070ec322fca7c68897a881ef9e357617fd1ddb67",
+    "app/auth/service.py": "52f51391898383c53be36a8af7e451f6d59123d81e9d9151bbd339f29aa650c4",
+    "app/auth/__init__.py": "e816e6043f5a776fc230b435384adab162ff73a2f4e4eb6b924913c487611067",
+    "app/auth/routes.py": "8565cdb4f88fed9cebe600423544d12f0506ddd4d67280c9579462c7f48843d8",
+    "app/execution/contracts.py": "37032dc5e7f4bd1cc2fede04ae361264bd26a61303c2f232870ddfa114a81720",
+    "app/execution/executor.py": "1811c9ca5771b23d45dfdd7133902c0639a15daa75326411e336f5bfe999c8d3",
+    "app/execution/ledger.py": "5cac21503d60061b35a47be6caa78b35ed509f104d9851f370b77b0dabe19138",
+    "app/execution/__init__.py": "914a08a1c625eac3eca449f99d2f8609d66c7b222184ec9fb548d49b49c8ebd8",
+    "app/business/models.py": "d02d53d56f8a13e98293a28427fc26e84efa29b0a1013ee5c7b919f83acfea62",
+    "app/business/__init__.py": "934acc233799b274c44c6474eede90dfcf7bab83e277672df2586924c0c2df41",
+    "app/business/routes.py": "a7fb145a2dd105711ea6b246a102a04f16d922ac7837b16940e495a857413db8",
+    "app/business/cursors.py": "a61643223a2156488be14d285465ec39afaa47565b520c8a85baf9627e6dbace",
+    "app/persistence/repositories.py": "4adfd7dbf788cb42b5a80f9f6fbf679dfa753224514f93e950b765e8a72d806d",
+    "app/persistence/database.py": "d253ba9d5f2c9d96488f58099ffae403796f1f9befed2f99fec6169fb53923f7",
+    "app/persistence/types.py": "89934676355adfcc2d744a7fffd15c7a503e56a3e18885d41eff49fcb03094f8",
+    "app/persistence/models.py": "8827a537b7384bde4969d53e18be64cd1788c5f3afc148281f47d2a39379aaa6",
+    "app/persistence/__init__.py": "aef411d5e81b7457455ba38b122ac3ce83bc2174bb081c051030cfa3dc989bab",
+    "app/planning/contracts.py": "0920838a33d7b920bf796a2bdd598a75bd44614c0a75e9c0cc85893ef3c5fe09",
+    "app/planning/store.py": "1c427021f2e1de4cca94f942825a58de1fffe065cec38c1a7fcdd8389e970241",
+    "app/planning/context.py": "98e289d2e1d276510ea3e436479372544a1bd7e768ea8ea21ccc179f66a861a5",
+    "app/planning/grounding.py": "f3a20ddddb2f06b045207dd400b6a1b91e20fb876daaa7b10743b6f0dd0540bd",
+    "app/planning/pipeline.py": "fb7bc77a51b24fd1e14aa3702e3b7e5ab01fdb4197c775171870905e842dd69f",
+    "app/planning/service.py": "676841d6b8906cee8d71cae86b94b2dd3f718e6dcc5f1b28c795e8ddd5201b03",
+    "app/planning/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/planning/normalize.py": "05a35ff6beec743b9d23afd75f640d80d20de97d6c6d384a145712c51c533e42",
+    "app/planning/routes.py": "bfda01f5ff719726e40b436a13700d41f28e7b73ea7560a01a10cb4dc310f734",
+    "app/planning/owner.py": "95c7529cd1d77c169ad72b8c311fd73a01a9af056551378036f6ee751fc69bce",
+    "app/domain/contracts.py": "c9ba624fab8b153fe8c6fa6d33443a9dce7055f702905a1416d750be74f46aeb",
+    "app/domain/validation.py": "a475619adc59f42536184024fafe3a8d97361b2e269b188f8c902a1197003e2e",
+    "app/domain/verify.py": "cd3a7122a1dd25044c45702a65d99b743a8d54b14ac290f1938aa1e626e0efc9",
+    "app/domain/facts.py": "e6f2fb4782c6967180d57f66cb5b0d399eaf719cc63e5b40731f73ec0746f125",
+    "app/domain/repair.py": "175e84c490e21cf008a69f722bf427346e3b62addfaa99b0cadddab5c7b3d919",
+    "app/domain/__init__.py": "f677dee73ace125749a943c13dea58bccdfeb467ec39b850204325c1eddf3b0d",
+    "app/domain/costs.py": "363a817d5fbe3a11d95eb1e8009d1199c69e4e8fe424591f209a354bebc8be1a",
+    "app/providers/config.py": "baeae2272c9e2c19d8a939d52fdfab2ac85cac6c93ee1628475880d541f7e84c",
+    "app/providers/security.py": "c5d9588c1f280968ccc2181e4c78bb3ed669e156bb77724e3f784d4b80198b43",
+    "app/providers/http.py": "898aab63c801169be0b0325cdd4961ba6ec2c19b3d9522e15bc910468e11cbc5",
+    "app/providers/adapters.py": "6cc44c62caf55cf878492e5362eb6bd48a3c94d625c0a006fa110b358c00ade8",
+    "app/providers/domain_facts.py": "1eb6be65fa4ced655b7991a62e8ac9a2d5cf6326f782546542a85d505290e6e2",
+    "app/providers/__init__.py": "9b695703ad1680075649096797b90f5bf2e787e9a281df0f1f5f0793c8b5ba5f"
+  },
+  "http": {
+    "18000/live": 200,
+    "18000/ready": 200,
+    "8080/live": 200,
+    "8080/ready": 200
+  },
+  "real_provider_calls": 0,
+  "C30": "NOT_RUN"
+}

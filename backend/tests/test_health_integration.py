@@ -34,7 +34,8 @@ def test_real_health_and_cors():
             "/api/health/live", "/api/health/ready", "/api/auth/register",
             "/api/auth/login", "/api/auth/logout", "/api/me", "/api/me/password",
             "/api/me/memories", "/api/me/memories/{key}", "/api/threads",
-            "/api/threads/{thread_id}/messages", "/api/trips", "/api/trips/{trip_id}",
+            "/api/threads/{thread_id}/messages", "/api/threads/{thread_id}/runs",
+            "/api/runs/{run_id}", "/api/runs/{run_id}/cancel", "/api/trips", "/api/trips/{trip_id}",
             "/api/trips/{trip_id}/revisions", "/api/trips/{trip_id}/revisions/{revision}"}
 
 

@@ -7,7 +7,8 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY backend/app ./app
 COPY backend/alembic.ini ./
 COPY backend/migrations ./migrations
-RUN useradd --uid 10001 --create-home appuser
+RUN useradd --uid 10001 --create-home appuser \
+    && install -d -o appuser -g appuser -m 0700 /var/lib/travel-maker/planning-owner
 USER appuser
 ENV PATH="/app/.venv/bin:$PATH"
 CMD ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--no-proxy-headers", "--no-access-log"]

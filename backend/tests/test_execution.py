@@ -424,4 +424,4 @@ def test_0003_to_0004_preserves_existing_usage_and_installs_reservations():
             row=s.get(Usage,usage_id)
             assert row.status=='UNKNOWN' and row.dispatch_kind=='LEGACY' and row.input_tokens is None
             assert row.reserved_input_tokens==row.reserved_output_tokens==0 and row.audit_json is None
-            assert s.scalar(text('SELECT version_num FROM alembic_version'))=='0004_execution_usage'
+            assert s.scalar(text('SELECT version_num FROM alembic_version'))=='0005_planning_execution_guard'

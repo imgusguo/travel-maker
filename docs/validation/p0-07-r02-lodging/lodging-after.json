@@ -1,0 +1,35 @@
+[
+  {
+    "case": "same",
+    "status": "SUCCEEDED",
+    "error": null,
+    "stored_reply": "FIXTURE：已保存杭州行程样例草稿。",
+    "saved_lodging": {
+      "label": "西湖测试酒店",
+      "place_ref": null
+    },
+    "pass": true
+  },
+  {
+    "case": "text_only",
+    "status": "SUCCEEDED",
+    "error": null,
+    "stored_reply": "FIXTURE：已保存杭州行程样例草稿。",
+    "saved_lodging": {
+      "label": "西湖测试酒店",
+      "place_ref": null
+    },
+    "pass": true
+  },
+  {
+    "case": "panel_only",
+    "status": "SUCCEEDED",
+    "error": null,
+    "stored_reply": "FIXTURE：已保存杭州行程样例草稿。",
+    "saved_lodging": {
+      "label": "西湖测试酒店",
+      "place_ref": null
+    },
+    "pass": true
+  }
+]

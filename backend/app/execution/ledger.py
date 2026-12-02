@@ -22,8 +22,9 @@ def sha(value): return hashlib.sha256(canonical(value).encode()).hexdigest()
 
 
 class Ledger:
-    def __init__(self,auth,policy,allowed,*,clock=utcnow):
+    def __init__(self,auth,policy,allowed,*,clock=utcnow,boundary=None):
         self.auth,self.policy,self.allowed,self.clock=auth,policy,tuple(sorted(allowed)),clock
+        self.boundary=boundary
         self.secret=secrets.token_bytes(32)
 
     @contextmanager
@@ -40,6 +41,7 @@ class Ledger:
         with self.authorized(principal) as (s,*_):
             run=s.scalar(select(Run).where(Run.run_id==run_id,Run.user_id==principal.user_id).with_for_update())
             self._run(run,principal)
+            if self.boundary: self.boundary(s,run)
             deadline=(run.started_at or run.created_at)+timedelta(seconds=self.policy.deadline_seconds)
             if deadline<=self.clock(): raise ExecutionRejected('DEADLINE_EXCEEDED')
             return ExecutionContext(principal,run_id,deadline,self.allowed,self._stamp(principal,run_id,deadline,self.allowed))
@@ -58,6 +60,7 @@ class Ledger:
         self.verify_context(ctx)
         run=session.scalar(select(Run).where(Run.run_id==ctx.run_id,Run.user_id==ctx.principal.user_id).with_for_update())
         self._run(run,ctx.principal)
+        if self.boundary: self.boundary(session,run)
         if min(ctx.deadline,(run.started_at or run.created_at)+timedelta(seconds=self.policy.deadline_seconds))<=self.clock():
             raise ExecutionRejected('DEADLINE_EXCEEDED')
         return run

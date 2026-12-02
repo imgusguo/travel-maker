@@ -273,7 +273,8 @@ class UserResources:
 
     def record_run_submission(self, thread_id, client_message_id, idempotency_key, request_hash,
                               content, request_payload, session_digest, auth_version,
-                              *, kind="GENERATE", target_trip_id=None, base_revision=None):
+                              *, kind="GENERATE", target_trip_id=None, base_revision=None,
+                              execution_owner_id=None, admit=None):
         # This only records the accepted unit. No authentication, queue or execution.
         if request_payload.get("text") != content or request_hash != request_fingerprint(request_payload):
             raise PersistenceError("INVALID_REQUEST", 422, "Request fingerprint does not match its validated payload")
@@ -290,8 +291,10 @@ class UserResources:
             if existing_message.request_hash != request_hash or existing_message.run_id is None:
                 raise conflict("IDEMPOTENCY_CONFLICT")
             row = self.get_run(existing_message.run_id)
-            self._remember(operation, idempotency_key, request_hash, row.run_id, "RUN", {"run_id": str(row.run_id)})
+            self._remember(operation, idempotency_key, request_hash, row.run_id, "RUN", self.run_acceptance(row))
             return row, True
+        if admit is not None:
+            admit(self.session, self.scope.user_id)
         sequence, version = self.session.execute(update(Thread).where(
             Thread.thread_id == thread_id, Thread.user_id == self.scope.user_id).values(
                 next_message_sequence=Thread.next_message_sequence+1,
@@ -300,15 +303,27 @@ class UserResources:
         run_id, message_id = uuid4(), uuid4()
         row = Run(run_id=run_id, user_id=self.scope.user_id, thread_id=thread_id, kind=kind,
                   requirements_version=version, request_json=snapshot(request_payload), input_message_id=message_id,
-                  auth_version=auth_version, session_digest=session_digest, target_trip_id=target_trip_id, base_revision=base_revision)
+                  auth_version=auth_version, session_digest=session_digest, target_trip_id=target_trip_id,
+                  base_revision=base_revision, execution_owner_id=execution_owner_id)
         self.session.add(row)
         self.session.flush()
         self.session.add(Message(message_id=message_id, user_id=self.scope.user_id,
             thread_id=thread_id, sequence=sequence-1, role="user", content=content,
             client_message_id=client_message_id, request_hash=request_hash, run_id=run_id))
-        self._remember(operation, idempotency_key, request_hash, run_id, "RUN", {"run_id": str(run_id)})
+        self._remember(operation, idempotency_key, request_hash, run_id, "RUN", self.run_acceptance(row))
         self.session.flush()
         return row, False
+
+    @staticmethod
+    def run_acceptance(row):
+        return {'run_id': str(row.run_id), 'thread_id': str(row.thread_id), 'status': 'QUEUED',
+                'message_id': str(row.input_message_id), 'status_url': f'/api/runs/{row.run_id}'}
+
+    def lock_thread_run(self, run_id):
+        run = self.get_run(run_id)
+        self._get(Thread, Thread.thread_id, run.thread_id, lock=True)
+        return self.session.scalar(select(Run).where(Run.run_id == run_id, Run.user_id == self.scope.user_id)
+                                   .with_for_update().execution_options(populate_existing=True))
 
     def append_assistant_message(self, run_id, emission_key, content, references=None):
         run = self.get_run(run_id)
@@ -426,6 +441,12 @@ class UserResources:
         self.session.add(row)
         self.session.flush()
         return row
+
+    def recent_messages(self, thread_id, before_sequence, limit=8):
+        self.get_thread(thread_id)
+        return list(self.session.scalars(select(Message).where(Message.user_id == self.scope.user_id,
+            Message.thread_id == thread_id, Message.sequence < before_sequence)
+            .order_by(Message.sequence.desc()).limit(limit)))
 
     def record_context(self, run_id, model_ref, prompt_version, policy_version, message_ids, evidence_ids,
                        preferences, token_budget, input_hash, redacted_input):

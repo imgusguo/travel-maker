@@ -1,8 +1,8 @@
 # Travel Maker 本地开发与 Compose 运行
 
-更新日期 2026-12-01 ｜ 本地运行范围已覆盖 P0-01～P0-06。
+更新日期 2026-12-02 ｜ 本地运行范围已覆盖 P0-01～P0-07。
 
-P0-06 已验收，当前迁移为 `0004_execution_usage`。前端仍为连接状态页，P0-07 将接入规划流程。后端回归与容器复验见第 9 节，真实提供方的通过范围与缺口见[节点验收报告](reviews/P0-06-节点验收报告.md)。
+当前迁移为 `0005_planning_execution_guard`。杭州规划草稿的后端流程已验收，前端仍为连接状态页。[P0-07 验收](reviews/P0-07-节点验收报告.md) 后端回归与容器复验见第 9 节，真实提供方的通过范围与缺口见[节点验收报告](reviews/P0-06-节点验收报告.md)。
 
 ## 1. 前置条件与配置
 
@@ -324,3 +324,8 @@ docker compose --profile full up -d --no-deps --wait backend
 真实验收脚本默认关闭，显式启用需使用已授权的额度。11 月 1 日的 8+2 次请求已执行，计数文件保存在本地，普通回归使用上面的 pytest 命令。12 月 1 日另行授权的一次模型调用通过严格结构化样例。Web 和高德覆盖仍为 PARTIAL。[11 月调用记录](validation/p0-06/live-summary.json) · [12 月模型结果](validation/p0-06/live-model-2026-12-01.json)
 
 受控现场使用真实注册/登录和专属 Redis 命名空间、新建临时 PG 库，经内部仓储创建验收 run；不开放任何用户规划提交入口，也不声称完整任务取消/调度已集成。默认 pytest 仅用环回 HTTP 桩与本项目 PG/Redis，测试库逐个 finally 清理，只清专属键，保留共享登录 IP 配额、其他项目和数据卷。
+
+
+## P0-07 执行权与迁移
+
+升级至 `0005_planning_execution_guard` 前先停止旧 API 并确认退出，再迁移并启动单实例。宿主 API 使用 `.local/planning-owner`，可用绝对路径 `PLANNING_LOCK_DIR` 指定同一部署的持久目录。Compose 的 `planning-owner` 卷需要保留。正常停机会释放执行权；异常退出或 PG 锁会话中断后，使用原锁目录或原卷重新启动对账。PG 中仍有归属记录且无法取得同一把文件锁时，新 API 拒绝规划写入并返回 503。[P0-07 修复报告](implementation-reports/P0-07-R01-R03-修复报告.md)

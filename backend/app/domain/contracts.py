@@ -29,6 +29,15 @@ def explicit_time(value):
     return value
 
 
+def parse_rfc3339(value):
+    if not isinstance(value, str) or not re.fullmatch(
+        r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?'
+        r'(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)', value, re.ASCII | re.IGNORECASE,
+    ):
+        raise ValueError('Expected an RFC3339 timestamp with an explicit timezone')
+    return datetime.fromisoformat(value.upper())
+
+
 def explicit_date(value):
     if type(value) is date or (type(value) is str and re.fullmatch(r'\d{4}-\d{2}-\d{2}', value)):
         return value
@@ -48,6 +57,7 @@ DataOrigin = Literal['REAL', 'FIXTURE']
 Ids20 = Annotated[list[UUID], Field(max_length=20, json_schema_extra={"uniqueItems": True}), AfterValidator(unique)]
 Ids10 = Annotated[list[UUID], Field(max_length=10, json_schema_extra={"uniqueItems": True}), AfterValidator(unique)]
 Mode = Literal['walk', 'public_transit', 'taxi']
+TravelModes = Annotated[list[Mode], Field(min_length=1, max_length=3, json_schema_extra={"uniqueItems": True}), AfterValidator(unique)]
 Category = Literal['local_transport', 'attractions', 'meals', 'lodging']
 
 
@@ -92,7 +102,7 @@ class TripRequirements(StrictModel):
     party: Party
     budget: Budget
     lodging: LocationHint | None
-    travel_modes: Annotated[list[Mode], Field(min_length=1, max_length=3, json_schema_extra={"uniqueItems": True}), AfterValidator(unique)]
+    travel_modes: TravelModes
     constraints: Constraints
 
 

@@ -1,0 +1,35 @@
+{
+  "branch": "codex/p0-07",
+  "base_commit": "43bb1cfd12786b4f1ecdd81ebfd1bc84506ea0ea",
+  "exit_codes": {
+    "before": 1,
+    "recheck_p0_07_lodging": 0,
+    "recheck_p0_07": 0,
+    "focused": 0,
+    "pytest": 0,
+    "spec": 0
+  },
+  "probe_matches": {
+    "lodging_before": "1/3",
+    "lodging_after": "3/3",
+    "original": "5/5"
+  },
+  "pytest": {
+    "summary": "554 passed, 1 warning in 136.80s (0:02:16)",
+    "baseline": 549,
+    "new_cases": [
+      "tests/test_planning.py::test_lodging_preserves_nullable_place_reference[same]",
+      "tests/test_planning.py::test_lodging_preserves_nullable_place_reference[text_only]",
+      "tests/test_planning.py::test_lodging_preserves_nullable_place_reference[panel_only]",
+      "tests/test_planning.py::test_lodging_preserves_nullable_place_reference[omitted]",
+      "tests/test_planning.py::test_lodging_preserves_nullable_place_reference[panel_null]"
+    ],
+    "created_databases": 4,
+    "cleaned_databases": 4
+  },
+  "focused": {
+    "passed": 10
+  },
+  "real_provider_calls": 0,
+  "P0-C30": "NOT_RUN"
+}

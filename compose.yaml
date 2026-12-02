@@ -46,6 +46,9 @@ services:
       SESSION_ABSOLUTE_SECONDS: ${SESSION_ABSOLUTE_SECONDS:-604800}
       SESSION_IDLE_SECONDS: ${SESSION_IDLE_SECONDS:-1800}
       CURSOR_SIGNING_KEY: ${CURSOR_SIGNING_KEY:?Run scripts/setup-local.ps1}
+      PLANNING_LOCK_DIR: /var/lib/travel-maker/planning-owner
+      CONTEXT_TOKEN_BUDGET: ${CONTEXT_TOKEN_BUDGET:-12000}
+      MODEL_CONTEXT_WINDOW_TOKENS: ${MODEL_CONTEXT_WINDOW_TOKENS:-16096}
       LLM_BASE_URL: ${LLM_BASE_URL:-}
       LLM_MODEL: ${LLM_MODEL:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
@@ -54,6 +57,7 @@ services:
       DATABASE_URL: postgresql+psycopg://travel_maker:${POSTGRES_PASSWORD:?Run setup}@postgres:5432/travel_maker
       REDIS_URL: redis://:${REDIS_PASSWORD:?Run setup}@redis:6379/0
     ports: ["127.0.0.1:18000:8000"]
+    volumes: ["planning-owner:/var/lib/travel-maker/planning-owner"]
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -77,3 +81,4 @@ volumes:
     name: travel-maker-pgdata
   redisdata:
     name: travel-maker-redisdata
+  planning-owner:

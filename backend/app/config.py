@@ -20,6 +20,9 @@ class Settings(BaseSettings):
 
     app_env: Literal["development", "test", "production"] = "development"
     data_mode: Literal["FIXTURE", "REAL"] = "REAL"
+    planning_lock_dir: Path = ROOT / ".local" / "planning-owner"
+    context_token_budget: int = Field(default=12000, ge=1, le=12000)
+    model_context_window_tokens: int = Field(default=16096, ge=1)
     api_port: int = Field(default=8000, ge=1, le=65535)
     frontend_origin: str = "http://localhost:5173"
     database_url: SecretStr

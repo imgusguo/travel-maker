@@ -373,7 +373,9 @@ def test_cors_writes_unknown_fields_and_forbidden_future_routes(api):
     api.call('POST', '/api/threads', expected=422, headers={'Idempotency-Key': str(uuid4())},
         json={'title': '[FIXTURE] rejected owner', 'user_id': str(api.users[1].actor.user_id)})
     paths = api.client.get('/openapi.json').json()['paths']
-    assert len(paths) == 15 and all('/runs' not in path for path in paths)
+    assert {path for path in paths if '/runs' in path} == {
+        '/api/threads/{thread_id}/runs', '/api/runs/{run_id}', '/api/runs/{run_id}/cancel'}
+    assert not any('/proposals' in path or '/checks' in path for path in paths)
     for path in ['/api/threads', '/api/me/memories/{key}', '/api/trips/{trip_id}']:
         for operation in paths[path].values():
             assert all(str(status) in operation['responses'] for status in (401, 403, 422, 429, 503))

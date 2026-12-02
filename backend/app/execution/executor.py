@@ -14,10 +14,10 @@ from app.providers.security import addresses,public_url
 
 
 class ToolExecutor:
-    def __init__(self,auth,adapters,*,policy=None,resolver=addresses):
+    def __init__(self,auth,adapters,*,policy=None,resolver=addresses,boundary=None):
         self.auth,self.adapters=auth,dict(adapters)
         self.policy=policy or Policy()
-        self.ledger=Ledger(auth,self.policy,self.adapters)
+        self.ledger=Ledger(auth,self.policy,self.adapters,boundary=boundary)
         self.resolver=resolver
         self.prefix=auth.prefix+'tool_cache:'
         self.inflight={}
