@@ -1,0 +1,68 @@
+{
+  "branch": "codex/p0-08",
+  "baseline": "d8063c2fd88c3335c6a6f329263c3e5ac5a6bca9",
+  "exit_codes": {
+    "pytest": 0,
+    "socket": 0,
+    "spec": 0,
+    "compose": 0,
+    "recheck_p0_07": 0,
+    "recheck_p0_07_lodging": 0
+  },
+  "pytest": {
+    "baseline": 554,
+    "summary": "572 passed, 1 warning in 165.97s (0:02:45)",
+    "cases": [
+      "tests/test_modifications.py::test_hangzhou_modify_and_confirm",
+      "tests/test_modifications.py::test_proposal_retries_and_competing_base[double_click]",
+      "tests/test_modifications.py::test_proposal_retries_and_competing_base[lost_response]",
+      "tests/test_modifications.py::test_fixture_proposal_hash_agrees_with_contract",
+      "tests/test_modifications.py::test_confirmation_guards[wrong_hash-REVISION_CONFLICT]",
+      "tests/test_modifications.py::test_confirmation_guards[wrong_base-REVISION_CONFLICT]",
+      "tests/test_modifications.py::test_confirmation_guards[expired-PROPOSAL_EXPIRED]",
+      "tests/test_modifications.py::test_confirmation_guards[hard_conflict-PROPOSAL_BLOCKED]",
+      "tests/test_modifications.py::test_confirmation_guards[unknown-None]",
+      "tests/test_modifications.py::test_confirmation_guards[foreign-NOT_FOUND]",
+      "tests/test_modifications.py::test_confirmation_guards[csrf-FORBIDDEN]",
+      "tests/test_modifications.py::test_c31_whole_trip_recheck_blocks_confirm[2-\\u6d4b\\u8bd5\\u666f\\u70b9B-350000-DUPLICATE_PLACE]",
+      "tests/test_modifications.py::test_c31_whole_trip_recheck_blocks_confirm[1-\\u6d4b\\u8bd5\\u666f\\u70b9G-1500-MUST_VISIT_MISSING]",
+      "tests/test_modifications.py::test_modify_publication_is_atomic[cancel]",
+      "tests/test_modifications.py::test_modify_publication_is_atomic[rollback]",
+      "tests/test_modifications.py::test_confirmation_rollback_allows_same_key_retry",
+      "tests/test_modifications.py::test_competing_proposals_serialize_head_change",
+      "tests/test_modifications.py::test_modify_rejects_replacement_outside_target_day"
+    ],
+    "created_databases": 4,
+    "cleaned_databases": 4
+  },
+  "prior_probes": {
+    "p0_07": "5/5",
+    "p0_07_lodging": "3/3"
+  },
+  "contracts": {
+    "definitions": 47,
+    "valid_examples": 38,
+    "invalid_examples_rejected": 13,
+    "result": "PASS"
+  },
+  "migration": {
+    "host": [
+      "No new upgrade operations detected.",
+      "0005_planning_execution_guard (head)"
+    ],
+    "compose": "0005_planning_execution_guard (head)",
+    "compose_check": "No new upgrade operations detected."
+  },
+  "compose": {
+    "matching_app_python_files": 49,
+    "health_http": {
+      "direct/live": 200,
+      "direct/ready": 200,
+      "proxy/live": 200,
+      "proxy/ready": 200
+    },
+    "proposal_routes_openapi": true
+  },
+  "real_provider_calls": 0,
+  "P0-C30": "NOT_RUN"
+}

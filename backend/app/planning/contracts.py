@@ -1,11 +1,11 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import Field, StrictInt, field_validator
+from pydantic import AfterValidator, Field, StrictInt, field_validator
 
 from app.domain.contracts import (
-    Budget, Category, Constraints, DayDate, LocationHint, Mode, Nonnegative, Party,
-    Pace, StrictModel, Text100, Text200, Timestamp, TravelModes, WalkMinutes, parse_rfc3339,
+    Budget, Category, Constraints, DayDate, Itinerary, LocationHint, Mode, Nonnegative, Party,
+    Pace, StrictModel, Text100, Text200, Timestamp, TravelModes, WalkMinutes, VerificationReport, parse_rfc3339, unique,
 )
 from app.health import ApiError
 
@@ -40,6 +40,44 @@ class GenerateRequest(StrictModel):
     client_message_id: UUID
     text: Annotated[str, Field(strict=True, min_length=1, max_length=4000)]
     requirements: RequirementsInput
+
+
+class ModifyRequest(StrictModel):
+    kind: Literal['MODIFY']
+    client_message_id: UUID
+    text: Annotated[str, Field(strict=True, min_length=1, max_length=4000)]
+    trip_id: UUID
+    expected_revision: Annotated[StrictInt, Field(ge=1, le=2147483647)]
+    target_days: Annotated[list[Days], Field(min_length=1, max_length=3), AfterValidator(unique)]
+
+
+RunRequest = Annotated[GenerateRequest | ModifyRequest, Field(discriminator='kind')]
+
+
+class ConfirmRequest(StrictModel):
+    expected_revision: Annotated[StrictInt, Field(ge=1, le=2147483647)]
+    content_hash: Annotated[str, Field(strict=True, pattern='^[0-9a-f]{64}$')]
+
+
+class Confirmed(StrictModel):
+    trip_id: UUID
+    revision: int
+    proposal_id: UUID
+
+
+class ProposalView(StrictModel):
+    proposal_id: UUID
+    trip_id: UUID
+    base_revision: int
+    source_run_id: UUID
+    status: Literal['READY', 'CONFIRMED', 'EXPIRED', 'REJECTED']
+    content_hash: str
+    impact_days: list[int]
+    itinerary: Itinerary
+    verification_report: VerificationReport
+    expires_at: Timestamp
+    confirmed_revision: int | None
+    diff_json: dict
 
 
 class Accepted(StrictModel):
@@ -141,3 +179,17 @@ class Connection(StrictModel):
 class DayDraft(StrictModel):
     stops: Annotated[list[StopDraft], Field(min_length=1, max_length=6)]
     connections: Annotated[list[Connection], Field(max_length=5)]
+
+
+class CostEdit(Estimate):
+    cost_index: Annotated[StrictInt, Field(ge=0, le=9)] | None = None
+
+
+class StopReplacement(StopDraft):
+    stop_id: UUID
+    costs: Annotated[list[CostEdit], Field(max_length=4)]
+
+
+class DayEdits(StrictModel):
+    replacements: Annotated[list[StopReplacement], Field(max_length=12)]
+    questions: Annotated[list[Text200], Field(max_length=5)]

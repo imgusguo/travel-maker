@@ -1,0 +1,37 @@
+{
+  "unsupported_indoor": {
+    "pass": true,
+    "place_ref": null,
+    "evidence_ids": [],
+    "recommendation_ids": [],
+    "proposal_environment": "UNKNOWN",
+    "confirm_http": 200
+  },
+  "untouched_taxi": {
+    "pass": true,
+    "first_day_unchanged": true,
+    "base_warnings": [
+      "出租车时长来自高德驾车估算。每人车费未知。"
+    ],
+    "proposal_warnings": [
+      "出租车时长来自高德驾车估算。每人车费未知。"
+    ],
+    "revision_2_warnings": [
+      "出租车时长来自高德驾车估算。每人车费未知。"
+    ]
+  },
+  "time_only": {
+    "pass": true,
+    "before_stop_amounts": [
+      5000
+    ],
+    "after_stop_amounts": [
+      5000
+    ],
+    "confirm_http": 200,
+    "estimated_delta": {
+      "direction": "UNCHANGED",
+      "amount_minor": 0
+    }
+  }
+}

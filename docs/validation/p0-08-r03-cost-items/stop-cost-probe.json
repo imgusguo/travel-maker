@@ -1,0 +1,35 @@
+[
+  {
+    "shift_start": true,
+    "requested_minor": null,
+    "old_minor": 5000,
+    "status": "SUCCEEDED",
+    "error": null,
+    "revision": 2,
+    "saved_minor": 5000,
+    "start_minute": "09:50",
+    "pass": true
+  },
+  {
+    "shift_start": false,
+    "requested_minor": 3000,
+    "old_minor": 5000,
+    "status": "SUCCEEDED",
+    "error": null,
+    "revision": 2,
+    "saved_minor": 3000,
+    "start_minute": "10:00",
+    "pass": true
+  },
+  {
+    "shift_start": true,
+    "requested_minor": 3000,
+    "old_minor": 5000,
+    "status": "SUCCEEDED",
+    "error": null,
+    "revision": 2,
+    "saved_minor": 3000,
+    "start_minute": "09:50",
+    "pass": true
+  }
+]

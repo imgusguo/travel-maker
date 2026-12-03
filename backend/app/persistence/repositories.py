@@ -76,14 +76,14 @@ class UserResources:
     def get_run(self, run_id):
         return self._get(Run, Run.run_id, run_id)
 
-    def get_trip(self, trip_id):
-        return self._get(Trip, Trip.trip_id, trip_id)
+    def get_trip(self, trip_id, *, lock=False):
+        return self._get(Trip, Trip.trip_id, trip_id, lock=lock)
 
     def get_message(self, message_id):
         return self._get(Message, Message.message_id, message_id)
 
-    def get_proposal(self, proposal_id):
-        return self._get(Proposal, Proposal.proposal_id, proposal_id)
+    def get_proposal(self, proposal_id, *, lock=False):
+        return self._get(Proposal, Proposal.proposal_id, proposal_id, lock=lock)
 
     def get_evidence(self, evidence_id):
         return self._get(Evidence, Evidence.evidence_id, evidence_id)
@@ -421,6 +421,14 @@ class UserResources:
         self.session.add(row)
         self.session.flush()
         return row
+
+    def proposal_for_run(self, run_id):
+        return self.session.scalar(select(Proposal).where(Proposal.user_id == self.scope.user_id,
+            Proposal.source_run_id == run_id, Proposal.creation_key == "create_proposal"))
+
+    def evidence_rows(self, ids):
+        return list(self.session.scalars(select(Evidence).where(
+            Evidence.user_id == self.scope.user_id, Evidence.evidence_id.in_(ids))))
 
     def record_evidence(self, run_id, kind, provider, observed_at, expires_at, data_origin, normalized, source_url=None, raw_excerpt=None):
         self.get_run(run_id)

@@ -2,13 +2,15 @@
 import asyncio
 from datetime import timedelta
 
+from app.domain.contracts import Itinerary
 from app.domain.repair import repair
 from app.domain.verify import verify, fingerprint
 from app.execution.ledger import utcnow
 from app.planning.context import ContextBuilder
-from app.planning.contracts import DayDraft, NormalizedInput, Outline
+from app.planning.contracts import DayDraft, DayEdits, NormalizedInput, Outline
 from app.planning.grounding import Grounding, verify_outline
 from app.planning.normalize import requirements
+from app.planning.modification import apply_day, compact_stop, rebuild_facts, referenced_evidence
 from app.planning.store import PlanningFailure
 
 
@@ -56,6 +58,9 @@ class Pipeline:
         self.raw_message = {'role': 'user', 'content': payload['text']}
         self.messages = [(key, {'role': role, 'content': content}) for key, role, content in history]
         self.required = {'received_at': received_at.isoformat(), 'requirements_version': version}
+        if payload['kind'] == 'MODIFY':
+            await self.modify(payload)
+            return
         extracted = await self.model('normalize',
             '提取当前用户文字中的显式条件。只归一化文字已有的信息，缺失字段用 null。'
             '按 received_at 和杭州时区解析相对日期。日期有歧义、城市不支持或文字与面板冲突时提出补充问题。'
@@ -117,15 +122,72 @@ class Pipeline:
                 raise PlanningFailure('INVALID_MODEL_OUTPUT')
 
         plan.cost_summary = report.cost_summary
-        gaps = [f"{row['operation']}: {row['status']} ({row['error']})" if row.get('error') else
-                f"{row['operation']}: {row['status']}" for row in self.grounding.outcomes if row['status'] != 'hit']
-        if any(row and row.data.get('profile') == 'driving_estimate_not_taxi_dispatch'
-               for row in self.grounding.routes.values()):
-            gaps.append('出租车时长来自高德驾车估算。每人车费未知。')
-        report.unverified_items = sorted(set([*report.unverified_items, *gaps]))[:100]
+        self.add_gaps(report)
         await self.phase('SAVING')
         await asyncio.to_thread(self.store.publish, self.principal, self.run_id, plan, report,
             sorted(self.grounding.references, key=str), self.ctx.deadline)
+
+    async def modify(self, payload):
+        source = await asyncio.to_thread(self.store.modification_base, self.principal, self.run_id)
+        base = Itinerary.model_validate(source)
+        req = base.requirements
+        req_json = req.model_dump(mode='json')
+        await self.phase('READING_PREFERENCES')
+        await asyncio.to_thread(self.store.save_requirements, self.principal, self.run_id, req_json, {})
+        self.required.update(requirements=req_json, request=self.raw_message, base_revision=payload['expected_revision'])
+        days = sorted(payload['target_days'])
+        await self.phase('RESEARCHING')
+        await self.grounding.research()
+        await self.phase('GROUNDING')
+        await self.phase('BUILDING_CONTEXT')
+        await self.phase('PLANNING')
+        plan = base.model_copy(deep=True)
+        impact_days = []
+        for index in days:
+            day = plan.days[index - 1]
+            edits = await self.model('modify_day',
+                '只替换用户明确要求修改的停靠点。用给定 stop_id 指明该日的原停靠点。'
+                '保留其余活动和时间。同一活动的 costs 只列出用户明确要求更新的费用条目。'
+                '已有费用用原 costs 中的 cost_index 定位，索引从 0 开始，每笔位置独立。'
+                '同类有多笔时必须给出明确位置，有歧义则提问。新增类别或更换活动的费用省略 cost_index。'
+                '仅改时间或未要求更新费用时返回空 costs。'
+                '费用金额是每人分计的估算。0 表示零元，明确要求将某项设为未知时用 null。'
+                '更换活动时提供新活动的估算，缺失用 null。'
+                '有歧义则提出问题。与当天无关时返回空 replacements。',
+                DayEdits, {'day_index': index, 'date': str(day.date),
+                           'stops': [compact_stop(stop) for stop in day.stops]}, initializing=True)
+            if edits.questions:
+                raise PlanningFailure('CLARIFICATION_REQUIRED', edits.questions)
+            updated = await apply_day(day, edits.replacements, req, self.grounding)
+            if updated != day:
+                plan.days[index - 1] = updated
+                impact_days.append(index)
+                await asyncio.to_thread(self.store.provisional_day, self.principal, self.run_id,
+                                        index, updated.model_dump(mode='json'))
+        if not impact_days:
+            raise PlanningFailure('CLARIFICATION_REQUIRED', ['请说明需要变更的停靠点或活动。'])
+
+        if self.origin == 'FIXTURE':
+            plan.data_origin = 'FIXTURE'
+        await self.phase('CHECKING')
+        rows = await asyncio.to_thread(self.store.evidence_rows, self.principal, self.run_id, referenced_evidence(plan))
+        facts, taxi_estimate = rebuild_facts(plan, rows)
+        report = verify(plan, facts, utcnow())
+        plan.cost_summary = report.cost_summary
+        self.add_gaps(report, taxi_estimate=taxi_estimate)
+        await self.phase('SAVING')
+        await asyncio.to_thread(self.store.publish, self.principal, self.run_id, plan, report,
+            sorted(self.grounding.references, key=str), self.ctx.deadline, impact_days=impact_days)
+
+    def add_gaps(self, report, *, taxi_estimate=None):
+        gaps = [f"{row['operation']}: {row['status']} ({row['error']})" if row.get('error') else
+                f"{row['operation']}: {row['status']}" for row in self.grounding.outcomes if row['status'] != 'hit']
+        if taxi_estimate is None:
+            taxi_estimate = any(row and row.data.get('profile') == 'driving_estimate_not_taxi_dispatch'
+                                for row in self.grounding.routes.values())
+        if taxi_estimate:
+            gaps.append('出租车时长来自高德驾车估算。每人车费未知。')
+        report.unverified_items = sorted(set([*report.unverified_items, *gaps]))[:100]
 
     async def make_day(self, req, day, *, previous=None, report=None):
         date = req.start_date + timedelta(days=day.day_index - 1)

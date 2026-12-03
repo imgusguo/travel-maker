@@ -57,7 +57,7 @@ def create_app(settings=None, *, planning_options=None) -> FastAPI:
     @app.middleware('http')
     async def no_auth_cache(request, call_next):
         response = await call_next(request)
-        if request.url.path.startswith(('/api/auth/', '/api/me', '/api/threads', '/api/trips', '/api/runs')):
+        if request.url.path.startswith(('/api/auth/', '/api/me', '/api/threads', '/api/trips', '/api/runs', '/api/proposals')):
             response.headers['Cache-Control'] = 'no-store'
             response.headers['Pragma'] = 'no-cache'
         return response

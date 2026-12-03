@@ -155,6 +155,13 @@ class Amap(Adapter):
             items=[x for x in items if (x['adcode'] is None or x['adcode'].startswith('3301'))
                 and (x['location'] is None or (119.8<=x['location'][0]<=120.5 and 30.0<=x['location'][1]<=30.5))]
             if operation=='get_place_details' and any(x['place_id']!=p['place_id'] for x in items): raise ProviderFailure('INVALID_RESPONSE')
+            if operation == 'get_place_details' and self.origin == 'FIXTURE':
+                # The isolated detail simulator can provide explicit environment facts.
+                environments = {x['id']: x.get('environment') for x in raw['pois']}
+                for item in items:
+                    environment = environments[item['place_id']]
+                    if environment in ('INDOOR', 'OUTDOOR', 'MIXED'):
+                        item['environment'] = environment
             return self.observation(operation,{'items':items,'scope':'Hangzhou urban bounding box; incomplete candidates cannot route'},status='hit' if items else 'miss')
         mode=p['mode']
         path={'walk':'walking','public_transit':'transit/integrated','taxi':'driving'}[mode]

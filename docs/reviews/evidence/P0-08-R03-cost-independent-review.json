@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-03",
+  "baseline": "d8063c2",
+  "R03": "OPEN",
+  "pytest": "584 passed, 1 warning in 184.67s (0:03:04)",
+  "pytest_exit": 0,
+  "test_db_cleanup": true,
+  "original_probes": {
+    "unsupported_indoor": {
+      "pass": true,
+      "place_ref": null,
+      "evidence_ids": [],
+      "recommendation_ids": [],
+      "proposal_environment": "UNKNOWN",
+      "confirm_http": 200
+    },
+    "untouched_taxi": {
+      "pass": true,
+      "first_day_unchanged": true,
+      "base_warnings": [
+        "出租车时长来自高德驾车估算。每人车费未知。"
+      ],
+      "proposal_warnings": [
+        "出租车时长来自高德驾车估算。每人车费未知。"
+      ],
+      "revision_2_warnings": [
+        "出租车时长来自高德驾车估算。每人车费未知。"
+      ]
+    },
+    "time_only": {
+      "pass": true,
+      "before_stop_amounts": [
+        5000
+      ],
+      "after_stop_amounts": [
+        5000
+      ],
+      "confirm_http": 200,
+      "estimated_delta": {
+        "direction": "UNCHANGED",
+        "amount_minor": 0
+      }
+    }
+  },
+  "stop_cost": [
+    {
+      "shift_start": true,
+      "requested_minor": null,
+      "old_minor": 5000,
+      "status": "SUCCEEDED",
+      "error": null,
+      "revision": 2,
+      "saved_minor": 5000,
+      "start_minute": "09:50",
+      "pass": true
+    },
+    {
+      "shift_start": false,
+      "requested_minor": 3000,
+      "old_minor": 5000,
+      "status": "SUCCEEDED",
+      "error": null,
+      "revision": 2,
+      "saved_minor": 3000,
+      "start_minute": "10:00",
+      "pass": true
+    },
+    {
+      "shift_start": true,
+      "requested_minor": 3000,
+      "old_minor": 5000,
+      "status": "SUCCEEDED",
+      "error": null,
+      "revision": 2,
+      "saved_minor": 3000,
+      "start_minute": "09:50",
+      "pass": true
+    }
+  ],
+  "multi_revision": {
+    "versions": [
+      {
+        "revision": 2,
+        "amount_minor": 3000,
+        "status": "ESTIMATED",
+        "estimated": 37000,
+        "unknown": 3
+      },
+      {
+        "revision": 3,
+        "amount_minor": 0,
+        "status": "ESTIMATED",
+        "estimated": 34000,
+        "unknown": 3
+      },
+      {
+        "revision": 4,
+        "amount_minor": null,
+        "status": "UNKNOWN",
+        "estimated": 34000,
+        "unknown": 4
+      }
+    ],
+    "first_confirmation_replay": 2,
+    "current_after_replay": 4
+  },
+  "same_category_items": {
+    "before": [
+      5000,
+      2000
+    ],
+    "after": [
+      3000
+    ],
+    "diff": {
+      "direction": "DECREASE",
+      "amount_minor": 4000
+    },
+    "pass": false
+  },
+  "same_category_probe_exit": 1,
+  "compose_http": {
+    "18000/live": 200,
+    "18000/ready": 200,
+    "8080/live": 200,
+    "8080/ready": 200
+  },
+  "live_provider_calls": 0,
+  "sha256": {
+    "backend/app/planning/modification.py": "50dd47cc355fce7eb6737d8858154012f34faefbdcae29f8eecf80b4c21b677e",
+    "backend/app/planning/pipeline.py": "320c31633ca0b36b9a4ac300bd1e4925b85134136f32287df7a96cf3ed3a5e69",
+    "docs/reviews/evidence/recheck_p0_08_cost_items.py": "d63f69b7fba8c4e715a0e72d8920956784dffac7e99fd6171c8da8f432f6f31b",
+    "docs/reviews/evidence/recheck_p0_08_stop_cost.py": "34c36684b588078369fafc6a73379d0af7bf63e88d88bc364b1ece2c66746951",
+    "docs/reviews/evidence/recheck_p0_08.py": "050a7db826bb0b5aecaf1b9cdbc3780d56e65855a60b8c026ad9a5817d186bd8"
+  }
+}

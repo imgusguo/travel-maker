@@ -1,0 +1,45 @@
+{
+  "branch": "codex/p0-08",
+  "baseline": "d8063c2fd88c3335c6a6f329263c3e5ac5a6bca9",
+  "exit_codes": {
+    "before": 1,
+    "after": 0,
+    "focused": 0,
+    "pytest": 0,
+    "spec": 0,
+    "recheck_p0_06_model": 0,
+    "recheck_p0_07": 0,
+    "recheck_p0_07_lodging": 0
+  },
+  "probe_matches": {
+    "before": "0/3",
+    "after": "3/3"
+  },
+  "pytest": {
+    "summary": "579 passed, 1 warning in 177.09s (0:02:57)",
+    "new_cases": [
+      "tests/test_modifications.py::test_replacement_environment_requires_matching_detail[explicit-detail]",
+      "tests/test_modifications.py::test_replacement_environment_requires_matching_detail[detail-without-environment]",
+      "tests/test_modifications.py::test_replacement_environment_requires_matching_detail[place-miss]",
+      "tests/test_modifications.py::test_taxi_estimate_note_follows_retained_route_evidence[retain-last-estimate]",
+      "tests/test_modifications.py::test_taxi_estimate_note_follows_retained_route_evidence[remove-last-estimate]",
+      "tests/test_modifications.py::test_time_edit_keeps_activity_and_only_requeries_affected_route[start-only]",
+      "tests/test_modifications.py::test_time_edit_keeps_activity_and_only_requeries_affected_route[departure-changed]"
+    ],
+    "created_databases": 4,
+    "cleaned_databases": 4
+  },
+  "focused": 25,
+  "prior_probes": {
+    "p0_06": "10/10",
+    "p0_07": "5/5",
+    "p0_07_lodging": "3/3"
+  },
+  "spec": {
+    "result": "PASS",
+    "definitions": 47,
+    "valid_examples": 38,
+    "invalid_examples_rejected": 13
+  },
+  "real_provider_calls": 0
+}

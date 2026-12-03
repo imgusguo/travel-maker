@@ -93,7 +93,7 @@ class PlanningService:
         except (ExecutionRejected, AuthError, PersistenceError, RedisError) as exc:
             logger.info('Planning boundary stopped run %s (%s)', run_id, getattr(exc, 'code', type(exc).__name__))
             code = {'BUDGET_EXHAUSTED': 'BUDGET_EXHAUSTED', 'DEADLINE_EXCEEDED': 'UPSTREAM_TIMEOUT',
-                    'AUTH_REQUIRED': 'AUTH_REQUIRED', 'DEPENDENCY_UNAVAILABLE': 'DEPENDENCY_UNAVAILABLE',
+                    'AUTH_REQUIRED': 'AUTH_REQUIRED', 'REVISION_CONFLICT': 'REVISION_CONFLICT', 'DEPENDENCY_UNAVAILABLE': 'DEPENDENCY_UNAVAILABLE',
                     'CANCELLED': 'EXECUTION_INTERRUPTED', 'FORBIDDEN': 'AUTH_REQUIRED'}.get(
                         getattr(exc, 'code', 'DEPENDENCY_UNAVAILABLE'), 'UPSTREAM_ERROR')
             questions = ()

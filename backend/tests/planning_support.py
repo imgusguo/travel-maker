@@ -67,6 +67,8 @@ class Hangzhou:
                     'adcode': '330106'}
             self.by_label[label] = item
             self.by_id[item['id']] = item
+        # Explicit environment on the replacement POI is fixture evidence, not a model label.
+        self.by_label['测试景点G']['environment'] = 'INDOOR'
         stub.handler = self.handle
 
     def outline(self):

@@ -1,0 +1,164 @@
+{
+  "trip_id": "a9034a99-6c4d-4b36-8317-c16316035cc1",
+  "run_id": "597c4e66-da24-446f-9533-a10b660ffacf",
+  "proposal_id": "5a3fd45e-b64e-4ef7-978f-9a73a7c0bc40",
+  "content_hash": "35d1f95ddc5cb20017d6cc5b30865358fcedbc2f079bf9e803c5efa1ac032e76",
+  "revised_stop_id": "b77c92c5-dea9-5aa6-8d30-ef00263b4545",
+  "impacted_days": [
+    2
+  ],
+  "confirm": {
+    "trip_id": "a9034a99-6c4d-4b36-8317-c16316035cc1",
+    "revision": 2,
+    "proposal_id": "5a3fd45e-b64e-4ef7-978f-9a73a7c0bc40"
+  },
+  "revision_evidence_ids": [
+    "25c23572-4022-4cc9-96c2-550f2cf20857",
+    "4a7ad8fc-6495-4ccf-8385-da31f19fdcfe",
+    "a2363188-d1fd-4665-9ee5-9b61e49f0dd5",
+    "ad3ada96-8aef-486d-806e-73398d24b095",
+    "bba027e6-9b9c-4bc3-ac09-d8af1ad1c333",
+    "c7ce34e5-dc3e-479c-b24e-92cfc89cdb00",
+    "dc48fb32-4e5f-4d8c-8a88-1ddd845afe68",
+    "df93c218-9928-4c1f-9482-81b06159b8d6",
+    "e5499acb-8925-482f-89b0-b768a6a2657e"
+  ],
+  "cost_diff": {
+    "after": {
+      "basis": "PER_PERSON",
+      "currency": "CNY",
+      "known_minor": 0,
+      "estimated_minor": 34500,
+      "unknown_item_count": 4
+    },
+    "before": {
+      "basis": "PER_PERSON",
+      "currency": "CNY",
+      "known_minor": 0,
+      "estimated_minor": 39000,
+      "unknown_item_count": 3
+    }
+  },
+  "issues": [
+    "BUDGET_INCOMPLETE",
+    "COST_UNVERIFIED",
+    "OPENING_UNKNOWN",
+    "ROUTE_UNKNOWN",
+    "WALK_INCOMPLETE"
+  ],
+  "pg_ready": {
+    "proposal": "READY",
+    "confirmed": null,
+    "current": 1,
+    "versions": [
+      [
+        1,
+        "create_draft"
+      ]
+    ],
+    "messages": [
+      null,
+      "proposal_ready"
+    ],
+    "events": [
+      "run.started",
+      "stage.changed",
+      "stage.changed",
+      "stage.changed",
+      "stage.changed",
+      "stage.changed",
+      "stage.changed",
+      "day.ready",
+      "stage.changed",
+      "stage.changed",
+      "verification.completed",
+      "proposal.ready",
+      "run.completed"
+    ],
+    "usage": 8,
+    "artifacts": [
+      "CONTEXT_SNAPSHOT",
+      "EVIDENCE",
+      "EVIDENCE",
+      "EVIDENCE",
+      "EVIDENCE",
+      "EVIDENCE",
+      "EVIDENCE",
+      "EVIDENCE",
+      "PROPOSAL",
+      "REQUIREMENTS",
+      "USAGE",
+      "USAGE",
+      "USAGE",
+      "USAGE",
+      "USAGE",
+      "USAGE",
+      "USAGE",
+      "USAGE",
+      "VERIFICATION_REPORT"
+    ],
+    "idempotency_responses": 0
+  },
+  "pg_confirmed": {
+    "proposal": "CONFIRMED",
+    "confirmed": 2,
+    "current": 2,
+    "versions": [
+      [
+        1,
+        "create_draft"
+      ],
+      [
+        2,
+        "confirm:5a3fd45e-b64e-4ef7-978f-9a73a7c0bc40"
+      ]
+    ],
+    "messages": [
+      null,
+      "proposal_ready",
+      "confirm:5a3fd45e-b64e-4ef7-978f-9a73a7c0bc40"
+    ],
+    "events": [
+      "run.started",
+      "stage.changed",
+      "stage.changed",
+      "stage.changed",
+      "stage.changed",
+      "stage.changed",
+      "stage.changed",
+      "day.ready",
+      "stage.changed",
+      "stage.changed",
+      "verification.completed",
+      "proposal.ready",
+      "run.completed"
+    ],
+    "usage": 8,
+    "artifacts": [
+      "CONTEXT_SNAPSHOT",
+      "EVIDENCE",
+      "EVIDENCE",
+      "EVIDENCE",
+      "EVIDENCE",
+      "EVIDENCE",
+      "EVIDENCE",
+      "EVIDENCE",
+      "PROPOSAL",
+      "REQUIREMENTS",
+      "TRIP_REVISION",
+      "USAGE",
+      "USAGE",
+      "USAGE",
+      "USAGE",
+      "USAGE",
+      "USAGE",
+      "USAGE",
+      "USAGE",
+      "VERIFICATION_REPORT",
+      "VERIFICATION_REPORT"
+    ],
+    "idempotency_responses": 1
+  },
+  "confirm_provider_calls": 0,
+  "live_provider_calls": 0
+}

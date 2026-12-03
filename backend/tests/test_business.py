@@ -375,7 +375,9 @@ def test_cors_writes_unknown_fields_and_forbidden_future_routes(api):
     paths = api.client.get('/openapi.json').json()['paths']
     assert {path for path in paths if '/runs' in path} == {
         '/api/threads/{thread_id}/runs', '/api/runs/{run_id}', '/api/runs/{run_id}/cancel'}
-    assert not any('/proposals' in path or '/checks' in path for path in paths)
+    assert {path for path in paths if '/proposals' in path} == {
+        '/api/proposals/{proposal_id}', '/api/proposals/{proposal_id}/confirm'}
+    assert not any('/checks' in path for path in paths)
     for path in ['/api/threads', '/api/me/memories/{key}', '/api/trips/{trip_id}']:
         for operation in paths[path].values():
             assert all(str(status) in operation['responses'] for status in (401, 403, 422, 429, 503))

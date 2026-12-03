@@ -1,0 +1,37 @@
+{
+  "branch": "codex/p0-08",
+  "baseline": "d8063c2fd88c3335c6a6f329263c3e5ac5a6bca9",
+  "exit_codes": {
+    "recheck_p0_08_stop_cost-before": 1,
+    "recheck_p0_08-before": 0,
+    "recheck_p0_08_stop_cost-after": 0,
+    "recheck_p0_08-after": 0,
+    "focused": 0,
+    "pytest": 0,
+    "spec": 0
+  },
+  "probes": {
+    "stop_cost_before": "1/3",
+    "stop_cost_after": "3/3",
+    "original": "3/3"
+  },
+  "pytest": {
+    "summary": "584 passed, 1 warning in 184.43s (0:03:04)",
+    "new_cases": [
+      "tests/test_modifications.py::test_same_stop_fee_patch_preserves_other_costs_and_routes[fee-only]",
+      "tests/test_modifications.py::test_same_stop_fee_patch_preserves_other_costs_and_routes[fee-and-time]",
+      "tests/test_modifications.py::test_same_stop_fee_patch_preserves_other_costs_and_routes[zero-estimate]",
+      "tests/test_modifications.py::test_same_stop_fee_patch_preserves_other_costs_and_routes[explicit-unknown]",
+      "tests/test_modifications.py::test_same_stop_fee_patch_preserves_other_costs_and_routes[no-fee-edit]"
+    ],
+    "created_databases": 4,
+    "cleaned_databases": 4
+  },
+  "focused": 7,
+  "spec": {
+    "result": "PASS",
+    "valid_examples": 38,
+    "invalid_examples_rejected": 13
+  },
+  "real_provider_calls": 0
+}

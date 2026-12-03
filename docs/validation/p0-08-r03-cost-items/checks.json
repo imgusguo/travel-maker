@@ -1,0 +1,38 @@
+{
+  "branch": "codex/p0-08",
+  "baseline": "d8063c2fd88c3335c6a6f329263c3e5ac5a6bca9",
+  "exit_codes": {
+    "before": 1,
+    "recheck_p0_08_cost_items-after": 0,
+    "recheck_p0_08_stop_cost-after": 0,
+    "recheck_p0_08-after": 0,
+    "focused": 0,
+    "pytest": 0,
+    "spec": 0
+  },
+  "probes": {
+    "new_before": "FAIL",
+    "new_after": "CLARIFICATION_REQUIRED",
+    "prior_cost": "3/3",
+    "original": "3/3"
+  },
+  "pytest": {
+    "summary": "589 passed, 1 warning in 195.11s (0:03:15)",
+    "new_cases": [
+      "tests/test_modifications.py::test_cost_item_edit_uses_base_array_position[first-item]",
+      "tests/test_modifications.py::test_cost_item_edit_uses_base_array_position[second-item-equal-amount]",
+      "tests/test_modifications.py::test_cost_item_edit_uses_base_array_position[ambiguous-category]",
+      "tests/test_modifications.py::test_cost_item_edit_uses_base_array_position[wrong-category]",
+      "tests/test_modifications.py::test_cost_item_edit_uses_base_array_position[out-of-range]"
+    ],
+    "created_databases": 4,
+    "cleaned_databases": 4
+  },
+  "focused": 10,
+  "spec": {
+    "result": "PASS",
+    "valid_examples": 38,
+    "invalid_examples_rejected": 13
+  },
+  "real_provider_calls": 0
+}

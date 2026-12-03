@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-02",
+  "baseline": "d8063c2",
+  "decision": "pending fixes",
+  "pytest": "572 passed, 1 warning in 165.37s (0:02:45)",
+  "pytest_exit": 0,
+  "pytest_databases_cleaned": true,
+  "probes": {
+    "unsupported_indoor": {
+      "pass": false,
+      "place_ref": null,
+      "evidence_ids": [],
+      "recommendation_ids": [],
+      "proposal_environment": "INDOOR",
+      "confirm_http": 200
+    },
+    "untouched_taxi": {
+      "pass": false,
+      "first_day_unchanged": true,
+      "base_warnings": [
+        "出租车时长来自高德驾车估算。每人车费未知。"
+      ],
+      "proposal_warnings": [],
+      "revision_2_warnings": []
+    },
+    "time_only": {
+      "pass": false,
+      "before_stop_amounts": [
+        5000
+      ],
+      "after_stop_amounts": [
+        null
+      ],
+      "confirm_http": 200,
+      "estimated_delta": {
+        "direction": "DECREASE",
+        "amount_minor": 6000
+      }
+    }
+  },
+  "probe_exit": 1,
+  "confirmed_replay_after_rev3": {
+    "replay_returned_revision": 2,
+    "current_revision": 3,
+    "all_versions": [
+      1,
+      2,
+      3
+    ],
+    "new_calls_on_replay": 0
+  },
+  "compose_http": {
+    "18000/live": 200,
+    "18000/ready": 200,
+    "8080/live": 200,
+    "8080/ready": 200
+  },
+  "alembic_check": "PASS",
+  "live_provider_calls": 0,
+  "source_sha256": {
+    "backend/app/planning/modification.py": "39aa676342ebdef2999b295cde89f5c0344350e612e92d3fa685522bd8d06000",
+    "backend/app/planning/pipeline.py": "ad27854ae2a49d79a020aaf4c4db130f3d35e01fbee5dedc226e39efe32cb06c",
+    "backend/app/planning/proposals.py": "194e3473673e81ec4dbc9e54837663dea0a392c0c2a84d68221a10324bcd77a2",
+    "docs/reviews/evidence/recheck_p0_08.py": "050a7db826bb0b5aecaf1b9cdbc3780d56e65855a60b8c026ad9a5817d186bd8"
+  }
+}

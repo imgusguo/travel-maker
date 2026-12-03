@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-02",
+  "baseline": "d8063c2",
+  "R01": "CLOSED",
+  "R02": "CLOSED",
+  "R03": "OPEN",
+  "pytest": "579 passed, 1 warning in 178.00s (0:02:58)",
+  "pytest_exit": 0,
+  "test_db_cleanup": true,
+  "original_probe": {
+    "unsupported_indoor": {
+      "pass": true,
+      "place_ref": null,
+      "evidence_ids": [],
+      "recommendation_ids": [],
+      "proposal_environment": "UNKNOWN",
+      "confirm_http": 200
+    },
+    "untouched_taxi": {
+      "pass": true,
+      "first_day_unchanged": true,
+      "base_warnings": [
+        "出租车时长来自高德驾车估算。每人车费未知。"
+      ],
+      "proposal_warnings": [
+        "出租车时长来自高德驾车估算。每人车费未知。"
+      ],
+      "revision_2_warnings": [
+        "出租车时长来自高德驾车估算。每人车费未知。"
+      ]
+    },
+    "time_only": {
+      "pass": true,
+      "before_stop_amounts": [
+        5000
+      ],
+      "after_stop_amounts": [
+        5000
+      ],
+      "confirm_http": 200,
+      "estimated_delta": {
+        "direction": "UNCHANGED",
+        "amount_minor": 0
+      }
+    }
+  },
+  "stop_cost": [
+    {
+      "shift_start": true,
+      "requested_minor": null,
+      "old_minor": 5000,
+      "status": "SUCCEEDED",
+      "error": null,
+      "revision": 2,
+      "saved_minor": 5000,
+      "start_minute": "09:50",
+      "pass": true
+    },
+    {
+      "shift_start": false,
+      "requested_minor": 3000,
+      "old_minor": 5000,
+      "status": "FAILED",
+      "error": "CLARIFICATION_REQUIRED",
+      "pass": false
+    },
+    {
+      "shift_start": true,
+      "requested_minor": 3000,
+      "old_minor": 5000,
+      "status": "SUCCEEDED",
+      "error": null,
+      "revision": 2,
+      "saved_minor": 5000,
+      "start_minute": "09:50",
+      "pass": false
+    }
+  ],
+  "stop_cost_probe_exit": 1,
+  "p006_passed": 10,
+  "p007_passed": 5,
+  "p007_lodging_passed": 3,
+  "compose_http": {
+    "18000/live": 200,
+    "18000/ready": 200,
+    "8080/live": 200,
+    "8080/ready": 200
+  },
+  "live_provider_calls": 0,
+  "sha256": {
+    "backend/app/planning/modification.py": "588104efed570b4001887f60b906236ecd928c9e96ea603570cd4286336eff61",
+    "backend/app/planning/pipeline.py": "da315ccda1ebe00ebc2d928b8e0cb2e84d624981424fd90d06f3fc80019294c3",
+    "backend/app/providers/adapters.py": "eeed445a0e070e66d21a18d3efd5522b8b54b4f8e8e20bfab776cc17d16d0a4f",
+    "docs/reviews/evidence/recheck_p0_08.py": "050a7db826bb0b5aecaf1b9cdbc3780d56e65855a60b8c026ad9a5817d186bd8",
+    "docs/reviews/evidence/recheck_p0_08_stop_cost.py": "34c36684b588078369fafc6a73379d0af7bf63e88d88bc364b1ece2c66746951"
+  }
+}

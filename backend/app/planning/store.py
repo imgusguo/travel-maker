@@ -1,5 +1,6 @@
 """Transactional boundaries for one process owner and one run."""
 from contextlib import contextmanager
+from datetime import timedelta
 from uuid import uuid4
 
 from sqlalchemy import delete, func, select, text
@@ -18,6 +19,7 @@ from app.persistence.repositories import UserResources, UserScope, request_finge
 from app.persistence.types import snapshot
 from app.planning.contracts import RunView, UsageView
 from app.planning.owner import process_lock
+from app.planning import proposals
 
 OWNER_LOCK = 734183206071307
 TERMINAL = ('SUCCEEDED', 'FAILED', 'CANCELLED')
@@ -28,6 +30,7 @@ ERROR_MESSAGES = {
     'UPSTREAM_TIMEOUT': '规划服务超时，请重试。',
     'UPSTREAM_ERROR': '规划服务暂时不可用，请重试。',
     'EXECUTION_INTERRUPTED': '规划进程已中断，请重新提交。',
+    'REVISION_CONFLICT': '行程版本已更新，请重新发起修改。',
     'AUTH_REQUIRED': '提交规划的会话已失效。',
     'DEPENDENCY_UNAVAILABLE': '规划依赖暂时不可用，请重试。',
 }
@@ -129,9 +132,17 @@ class RunStore:
 
     def submit(self, principal, thread_id, key, body):
         payload = body.model_dump(mode='json', exclude_unset=True)
+        modifying = body.kind == 'MODIFY'
 
         def admit(session, user_id):
             self.owns_execution(session)
+            if modifying:
+                trip = repo.get_trip(body.trip_id, lock=True)
+                if trip.current_revision != body.expected_revision:
+                    raise conflict('REVISION_CONFLICT')
+                base = repo.get_trip_revision(body.trip_id, body.expected_revision)
+                if max(body.target_days) > len(base.itinerary_json['days']):
+                    raise PersistenceError('INVALID_REQUEST', 422, 'Target day is outside the base itinerary')
             # Serialize admission across different users. Replays bypass all new-run gates.
             session.execute(text('SELECT pg_advisory_xact_lock(:key)'), {'key': OWNER_LOCK + 1})
             if session.scalar(select(Run.run_id).where(Run.user_id == user_id, text(ACTIVE)).limit(1)):
@@ -144,9 +155,27 @@ class RunStore:
         with self.authorized(principal) as repo:
             row, replay = repo.record_run_submission(
                 thread_id, body.client_message_id, key, request_fingerprint(payload), body.text, payload,
-                principal.session_digest, principal.auth_version, execution_owner_id=self.owner, admit=admit,
+                principal.session_digest, principal.auth_version, execution_owner_id=self.owner, admit=admit, kind=body.kind,
+                target_trip_id=body.trip_id if modifying else None,
+                base_revision=body.expected_revision if modifying else None,
             )
             return repo.run_acceptance(row), replay
+
+    def proposal(self, principal, proposal_id, key=None, request=None):
+        with self.authorized(principal) as repo:
+            return proposals.view(repo, proposal_id) if request is None else proposals.confirm(repo, proposal_id, key, request)
+
+    def modification_base(self, principal, run_id):
+        with self.active(principal, run_id) as (repo, row):
+            trip = repo.get_trip(row.target_trip_id)
+            if trip.current_revision != row.base_revision:
+                raise PlanningFailure('REVISION_CONFLICT')
+            revision = repo.get_trip_revision(trip.trip_id, row.base_revision)
+            return revision.itinerary_json
+
+    def evidence_rows(self, principal, run_id, references):
+        with self.active(principal, run_id) as (repo, _):
+            return repo.evidence_rows(references)
 
     def view(self, principal, run_id):
         with self.authorized(principal) as repo:
@@ -239,11 +268,17 @@ class RunStore:
             event = repo.append_event(run_id, 'day.ready', {'day_index': index, 'provisional': True, 'day': draft})
             event.payload = snapshot({**event.payload, 'artifact_ref': str(event.event_id)})
 
-    def publish(self, principal, run_id, plan, report, references, deadline):
+    def publish(self, principal, run_id, plan, report, references, deadline, *, impact_days=None):
         itinerary, verification = plan.model_dump(mode='json'), report.model_dump(mode='json')
         with self.authorized(principal) as repo:
             row = repo.lock_thread_run(run_id)
             if row.status == 'SUCCEEDED':
+                if row.kind == 'MODIFY':
+                    proposal = repo.proposal_for_run(run_id)
+                    if (proposal is None or proposal.itinerary_json != itinerary or
+                            proposal.report_json != snapshot(verification) or proposal.impact_days != impact_days):
+                        raise conflict('IDEMPOTENCY_CONFLICT')
+                    return plain(row.result_ref)
                 revision = repo._revision_replay(run_id, 'create_draft', None, itinerary, verification, references)
                 if revision is None:
                     raise conflict('IDEMPOTENCY_CONFLICT')
@@ -254,6 +289,8 @@ class RunStore:
             self.owns_execution(repo.session)
             if utcnow() >= deadline:
                 raise PlanningFailure('UPSTREAM_TIMEOUT')
+            if row.kind == 'MODIFY':
+                return self.publish_proposal(repo, row, itinerary, verification, references, impact_days)
             if report.structure_status == 'FAIL' or report.fact_status == 'CONFLICT':
                 raise PlanningFailure('INVALID_MODEL_OUTPUT')
             repo.require_reference_owners([('EVIDENCE', x, None) for x in references])
@@ -264,17 +301,52 @@ class RunStore:
                 {'kind': 'TRIP_REVISION', 'id': str(revision.trip_id), 'revision': 1}])
             repo.record_artifact(run_id, 'TRIP_REVISION', revision.revision_id, sha(itinerary))
             repo.record_artifact(run_id, 'VERIFICATION_REPORT', revision.revision_id, sha(verification))
-            for evidence_id in references:
-                evidence = repo.get_evidence(evidence_id)
-                if evidence.run_id != run_id:
-                    raise conflict('IDEMPOTENCY_CONFLICT')
-                repo.record_artifact(run_id, 'EVIDENCE', evidence_id, sha(evidence.normalized_json))
+            self.record_evidence_artifacts(repo, run_id, references)
             repo.append_event(run_id, 'verification.completed', {'report_id': str(report.report_id),
                 'structure_status': report.structure_status, 'fact_status': report.fact_status})
             result = {'kind': 'TRIP_DRAFT', 'trip_id': str(revision.trip_id), 'revision': 1, 'proposal_id': None}
             row.result_ref = snapshot(result)
             self.finish(repo, row, 'SUCCEEDED', 'run.completed', {'result': result})
             return result
+
+    def publish_proposal(self, repo, row, itinerary, report, references, impact_days):
+        trip = repo.get_trip(row.target_trip_id, lock=True)
+        if trip.current_revision != row.base_revision:
+            raise PlanningFailure('REVISION_CONFLICT')
+        base = repo.get_trip_revision(trip.trip_id, row.base_revision)
+        changes = [index for index, (before, after) in enumerate(
+            zip(base.itinerary_json['days'], itinerary['days'], strict=True), 1) if before != after]
+        if (not changes or changes != impact_days or not set(changes) <= set(row.request_json['target_days']) or
+                itinerary['requirements'] != base.itinerary_json['requirements']):
+            raise PlanningFailure('INVALID_MODEL_OUTPUT')
+        proposals.evidence_ids(repo, itinerary, report)
+        expires_at = utcnow() + timedelta(days=1)
+        content_hash = proposals.proposal_hash(trip.trip_id, row.base_revision, itinerary, report, changes, expires_at)
+        proposal = repo.record_proposal(row.run_id, trip.trip_id, row.base_revision, content_hash, itinerary, report,
+            proposals.diff_preview(base.itinerary_json, itinerary, base.report_json, report, changes), changes, expires_at)
+        reply = '已生成修改提案，请查看差异和体检结果后确认。'
+        if itinerary['data_origin'] == 'FIXTURE':
+            reply = 'FIXTURE：' + reply
+        repo.append_assistant_message(row.run_id, 'proposal_ready', reply, [proposals.reference_for(proposal)])
+        repo.record_artifact(row.run_id, 'PROPOSAL', proposal.proposal_id, content_hash)
+        repo.record_artifact(row.run_id, 'VERIFICATION_REPORT', proposal.proposal_id, sha(report))
+        self.record_evidence_artifacts(repo, row.run_id, references)
+        repo.append_event(row.run_id, 'verification.completed', {'report_id': report['report_id'],
+            'structure_status': report['structure_status'], 'fact_status': report['fact_status']})
+        repo.append_event(row.run_id, 'proposal.ready', {'proposal_id': str(proposal.proposal_id),
+            'base_revision': row.base_revision, 'content_hash': content_hash})
+        result = proposals.result_for(proposal)
+        row.result_ref = snapshot(result)
+        self.finish(repo, row, 'SUCCEEDED', 'run.completed', {'result': result})
+        return result
+
+    @staticmethod
+    def record_evidence_artifacts(repo, run_id, references):
+        for evidence_id in references:
+            evidence = repo.get_evidence(evidence_id)
+            if evidence.run_id != run_id:
+                raise conflict('IDEMPOTENCY_CONFLICT')
+            repo.record_artifact(run_id, 'EVIDENCE', evidence_id, sha(evidence.normalized_json))
 
     def finish(self, repo, row, status, event_type, payload):
         row.status, row.stage, row.finished_at = status, 'FINISHED', utcnow()
@@ -320,19 +392,29 @@ class RunStore:
             self.fail(run_id, user_id, 'EXECUTION_INTERRUPTED', recovering=True)
 
     def reconcile_publication(self, repo, row):
+        if row.status != 'RUNNING':
+            return False
+        if row.kind == 'MODIFY':
+            proposal = repo.proposal_for_run(row.run_id)
+            if proposal is None:
+                return False
+            return self.reconcile_result(repo, row, 'proposal_ready', proposals.reference_for(proposal),
+                                         proposal.proposal_id, proposals.result_for(proposal))
         revision = repo.session.scalar(select(TripRevision).where(TripRevision.source_run_id == row.run_id,
             TripRevision.user_id == row.user_id, TripRevision.submission_key == 'create_draft', TripRevision.revision == 1))
-        if revision is None or row.status != 'RUNNING':
+        if revision is None:
             return False
-        reply = repo.session.scalar(select(Message).where(Message.run_id == row.run_id,
-            Message.user_id == row.user_id, Message.emission_key == 'final_answer'))
-        report = repo.session.scalar(select(Artifact).where(Artifact.run_id == row.run_id,
-            Artifact.user_id == row.user_id, Artifact.kind == 'VERIFICATION_REPORT',
-            Artifact.ref_id == revision.revision_id))
-        if report is None or reply is None or reply.references_json != [
-                {'kind': 'TRIP_REVISION', 'id': str(revision.trip_id), 'revision': 1}]:
-            return False
+        trip_ref = {'kind': 'TRIP_REVISION', 'id': str(revision.trip_id), 'revision': 1}
         result = {'kind': 'TRIP_DRAFT', 'trip_id': str(revision.trip_id), 'revision': 1, 'proposal_id': None}
+        return self.reconcile_result(repo, row, 'final_answer', trip_ref, revision.revision_id, result)
+
+    def reconcile_result(self, repo, row, emission, reference, report_ref, result):
+        reply = repo.session.scalar(select(Message).where(Message.run_id == row.run_id,
+            Message.user_id == row.user_id, Message.emission_key == emission))
+        report = repo.session.scalar(select(Artifact).where(Artifact.run_id == row.run_id,
+            Artifact.user_id == row.user_id, Artifact.kind == 'VERIFICATION_REPORT', Artifact.ref_id == report_ref))
+        if report is None or reply is None or reply.references_json != [reference]:
+            return False
         done = repo.session.scalar(select(RunEvent).where(RunEvent.run_id == row.run_id, RunEvent.type == 'run.completed'))
         row.result_ref = snapshot(result)
         if done is None:
